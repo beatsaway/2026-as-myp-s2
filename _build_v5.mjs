@@ -22,6 +22,55 @@ function safeHtml(raw) {
     (_, en) => `<p>${en}</p>`);
 }
 
+// ── Y9 pre-rendered quiz parser ───────────────────────────────────────────────
+// Y9 quizzes are pre-rendered v4 HTML strings with radio buttons.
+// This converts them into v5 qblock objects so renderMcBlock/renderTfBlock can use them.
+
+function parseY9QuizHtml(html) {
+  if (!html || typeof html !== "string") return null;
+
+  if (html.includes("mc-exercise")) {
+    // Extract question (strip Chinese after " · ")
+    const qMatch = html.match(/class="check-title">([^<]+)/);
+    const rawQ = qMatch ? qMatch[1].trim() : "";
+    const question = rawQ.split(" · ")[0].trim();
+
+    // Extract options (mc-text spans)
+    const options = [];
+    const optRe = /class="mc-text">([^<]+)</g;
+    let m;
+    while ((m = optRe.exec(html)) !== null) {
+      options.push(m[1].trim());
+    }
+
+    // Extract correct index from onclick="checkMCAnswer('...', N)"
+    const correctMatch = html.match(/checkMCAnswer\([^,]+,\s*(\d+)\)/);
+    const correct = correctMatch ? parseInt(correctMatch[1], 10) : 1;
+
+    // Extract explain from quiz-explain paragraph
+    const explainMatch = html.match(/class="quiz-explain"><strong>Why:<\/strong>\s*([\s\S]*?)<\/p>/);
+    const explain = explainMatch ? explainMatch[1].replace(/<[^>]+>/g, "").trim() : "";
+
+    return { type: "mc", question, options, correct, explain };
+
+  } else if (html.includes("tf-exercise")) {
+    // Extract statement (strip Chinese after " · ")
+    const stMatch = html.match(/class="tf-statement">([^<]+)/);
+    const rawS = stMatch ? stMatch[1].trim() : "";
+    const statement = rawS.split(" · ")[0].trim();
+
+    // Extract correct from onclick="checkTFAnswer('...', true/false)"
+    const tfMatch = html.match(/checkTFAnswer\([^,]+,\s*(true|false)\)/);
+    const answer = tfMatch ? tfMatch[1] === "true" : true;
+
+    const explainMatch = html.match(/class="quiz-explain"><strong>Why:<\/strong>\s*([\s\S]*?)<\/p>/);
+    const explain = explainMatch ? explainMatch[1].replace(/<[^>]+>/g, "").trim() : "";
+
+    return { type: "tf", statement, answer, explain };
+  }
+  return null;
+}
+
 // ── Quiz renderers ────────────────────────────────────────────────────────────
 
 const LETTERS = ["a","b","c","d","e","f"];
@@ -130,31 +179,43 @@ ${overviewQ}
 </div>`
   });
 
+  // ── Resolve quiz data (handles both Y7/Y8 objects and Y9 pre-rendered strings) ──
+  function resolveQuiz(raw) {
+    if (!raw) return null;
+    if (typeof raw === "object") return raw;          // Y7/Y8: already a plain object
+    if (typeof raw === "string") return parseY9QuizHtml(raw); // Y9: parse HTML → object
+    return null;
+  }
+  const mcQ = resolveQuiz(lesson.quizzes?.mc);  // may be null
+  const tfQ = resolveQuiz(lesson.quizzes?.tf);  // may be null
+
+  // Fallback read-confirmation block (used when no mc/tf available for a section check)
+  function fallbackConfirm(id) {
+    return `<div class="qblock" data-correct="a" id="${id}">
+  <p class="qblock-question"><span class="qnum">Q1.</span> I have read and understood this section.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Yes — I am ready to continue.</button>
+    <button class="opt-btn" data-opt="b" type="button">Not yet — I need to re-read.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Great — carry on!" data-err="Take your time — go back and read the section."></div>
+</div>`;
+  }
+
   // ── Panels 1..s: Content sections ─────────────────────────────────────────
   (lesson.sections || []).forEach((sec, si) => {
     const secHtml = safeHtml(sec.html || "");
-    // Every section gets 2 questions: one generic + one adapted from lesson quizzes if available.
-    // For sections 0: use lesson.quizzes.mc (if object) as a check question here.
-    // For sections 1+: use lesson.quizzes.tf.
-    // If pre-rendered strings, generate a simple 2-option q.
     let secQ = "";
-    const mcQ = (typeof lesson.quizzes?.mc === "object" && lesson.quizzes.mc?.options) ? lesson.quizzes.mc : null;
-    const tfQ = (typeof lesson.quizzes?.tf === "object" && lesson.quizzes.tf?.statement) ? lesson.quizzes.tf : null;
 
-    if (si === 0 && mcQ) {
+    if (si === 0 && mcQ && mcQ.type !== "tf") {
+      // First section: use the MC question as a check
       secQ = renderMcBlock(mcQ, 1, si+1, 0);
     } else if (tfQ) {
+      // Later sections: use the TF question
       secQ = renderTfBlock(tfQ, 1, si+1, 0);
+    } else if (mcQ) {
+      secQ = renderMcBlock(mcQ, 1, si+1, 0);
     } else {
-      // fallback: a simple recall question
-      secQ = `<div class="qblock" data-correct="a" id="sec-${lesson.slug}-${si}">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
-    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
-</div>`;
+      secQ = fallbackConfirm(`sec-${lesson.slug}-${si}`);
     }
 
     panels.push({
@@ -176,22 +237,14 @@ ${secQ}
   const actHtml  = safeHtml(act.html || "");
   const actTool  = act.tool || "";
 
-  // Activity panel always uses the mcQ as the question (or tf as fallback),
-  // since the Activity is where students actually do the work.
-  let actQ = "";
-  const mcQ2 = (typeof lesson.quizzes?.mc === "object" && lesson.quizzes.mc?.options) ? lesson.quizzes.mc : null;
-  const tfQ2 = (typeof lesson.quizzes?.tf === "object" && lesson.quizzes.tf?.statement) ? lesson.quizzes.tf : null;
-
-  if (mcQ2) {
-    actQ = renderMcBlock(mcQ2, 1, panels.length, 0);
-  } else if (tfQ2) {
-    actQ = renderTfBlock(tfQ2, 1, panels.length, 0);
-  }
-
-  // Also add TF as Q2 if we used MC above
-  let actQ2 = "";
-  if (mcQ2 && tfQ2) {
-    actQ2 = renderTfBlock(tfQ2, 2, panels.length, 1);
+  let actQ = "", actQ2 = "";
+  if (mcQ && mcQ.type !== "tf") {
+    actQ = renderMcBlock(mcQ, 1, panels.length, 0);
+    if (tfQ) actQ2 = renderTfBlock(tfQ, 2, panels.length, 1);
+  } else if (tfQ) {
+    actQ = renderTfBlock(tfQ, 1, panels.length, 0);
+  } else {
+    actQ = fallbackConfirm(`act-${lesson.slug}`);
   }
 
   panels.push({
@@ -209,18 +262,14 @@ ${actQ2}
   });
 
   // ── Panel: Lesson Quiz ─────────────────────────────────────────────────────
-  // Final tab: both mc and tf as fresh questions (re-using the same data).
-  // These are pre-rendered HTML strings if y9 (passthrough), or objects (y7/y8).
   let finalQ1 = "", finalQ2 = "";
-  if (mcQ2) {
-    finalQ1 = renderMcBlock(mcQ2, 1, panels.length, 0);
-  } else if (typeof lesson.quizzes?.mc === "string") {
-    finalQ1 = lesson.quizzes.mc; // pre-rendered HTML from y9
+  if (mcQ && mcQ.type !== "tf") {
+    finalQ1 = renderMcBlock(mcQ, 1, panels.length, 0);
   }
-  if (tfQ2) {
-    finalQ2 = renderTfBlock(tfQ2, 2, panels.length, 1);
-  } else if (typeof lesson.quizzes?.tf === "string") {
-    finalQ2 = lesson.quizzes.tf;
+  if (tfQ) {
+    finalQ2 = renderTfBlock(tfQ, 2, panels.length, 1);
+  } else if (!finalQ1 && mcQ) {
+    finalQ1 = renderMcBlock(mcQ, 1, panels.length, 0);
   }
 
   panels.push({

@@ -84,13 +84,13 @@ Tokens:  ["Hello", " world"]   // 2 tokens</code></pre><p>Tokens let models hand
 <tr><td>Zero-shot (inference)</td><td>Uses pre-trained knowledge for new tasks</td><td>No — uses general understanding</td><td>Classify mission type with no space-specific training</td></tr></tbody></table></div><p>Transformers.js (used in L4) lets you run these large models directly in the browser using WebAssembly — no server, no API key, no data leaving your computer. This is a major privacy and accessibility advance.</p>
 <div class="quiz-section">
 <p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="a" id="sec-transformers-concepts-0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
-    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+<div class="qblock" data-correct="b" id="panel1-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is a 'token' in the context of large language models?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A unique user ID that grants access to an AI API.</button>
+<button class="opt-btn" data-opt="b" type="button">A word-fragment — the smallest unit of text that a language model processes.</button>
+<button class="opt-btn" data-opt="c" type="button">A type of AI that only understands one language.</button>
+<button class="opt-btn" data-opt="d" type="button">The reward signal used to train reinforcement learning models.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Language models split text into sub-word fragments called tokens before processing. 'spacecraft' might become ['space', '##craft']. This lets models handle new or rare words by combining familiar sub-word patterns." data-err="Not quite — try another option."></div>
 </div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
@@ -112,8 +112,22 @@ Tokens:  ["Hello", " world"]   // 2 tokens</code></pre><p>Tokens let models hand
             </ul></div></details>
 <div class="quiz-section">
 <p class="quiz-section-title">Before moving on — check what you learned</p>
-
-
+<div class="qblock" data-correct="b" id="panel2-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is a 'token' in the context of large language models?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A unique user ID that grants access to an AI API.</button>
+<button class="opt-btn" data-opt="b" type="button">A word-fragment — the smallest unit of text that a language model processes.</button>
+<button class="opt-btn" data-opt="c" type="button">A type of AI that only understands one language.</button>
+<button class="opt-btn" data-opt="d" type="button">The reward signal used to train reinforcement learning models.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Language models split text into sub-word fragments called tokens before processing. 'spacecraft' might become ['space', '##craft']. This lets models handle new or rare words by combining familiar sub-word patterns." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="panel2-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Transformers.js models run entirely in the browser using WebAssembly — no data is sent to a remote server.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Transformers.js uses WASM to run model inference locally in the browser. After the initial model download, it works fully offline. This is a major privacy advantage compared to cloud-based AI APIs." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
 </div>
@@ -122,29 +136,22 @@ Tokens:  ["Hello", " world"]   // 2 tokens</code></pre><p>Tokens let models hand
 <h2>Lesson Quiz</h2>
 <p>Answer both questions correctly to complete this lesson.</p>
 <div class="quiz-section">
-<div class="interactive-check mc-exercise">
-    <h4 class="check-title">What is a 'token' in the context of large language models? · 在大型語言模型的背景下，「令牌」是甚麼？</h4>
-    <div class="mc-options">
-      <label class="mc-option"><input type="radio" name="q-y9l3-mc" value="1"><span class="mc-text">A unique user ID that grants access to an AI API.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l3-mc" value="2"><span class="mc-text">A word-fragment — the smallest unit of text that a language model processes.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l3-mc" value="3"><span class="mc-text">A type of AI that only understands one language.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l3-mc" value="4"><span class="mc-text">The reward signal used to train reinforcement learning models.</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l3-mc', 2)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l3-mc-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> Language models split text into sub-word fragments called tokens before processing. 'spacecraft' might become ['space', '##craft']. This lets models handle new or rare words by combining familiar sub-word patterns.</p>
+<div class="qblock" data-correct="b" id="panel3-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is a 'token' in the context of large language models?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A unique user ID that grants access to an AI API.</button>
+<button class="opt-btn" data-opt="b" type="button">A word-fragment — the smallest unit of text that a language model processes.</button>
+<button class="opt-btn" data-opt="c" type="button">A type of AI that only understands one language.</button>
+<button class="opt-btn" data-opt="d" type="button">The reward signal used to train reinforcement learning models.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Language models split text into sub-word fragments called tokens before processing. 'spacecraft' might become ['space', '##craft']. This lets models handle new or rare words by combining familiar sub-word patterns." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="panel3-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Transformers.js models run entirely in the browser using WebAssembly — no data is sent to a remote server.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
   </div>
-<div class="interactive-check tf-exercise">
-    <h4 class="check-title">True or False? · 判斷對錯</h4>
-    <p class="tf-statement">Transformers.js models run entirely in the browser using WebAssembly — no data is sent to a remote server. · Transformers.js 模型完全在瀏覽器中使用 WebAssembly 運行——沒有數據發送到遠端伺服器。</p>
-    <div class="tf-options">
-      <label class="tf-option"><input type="radio" name="q-y9l3-tf" value="true"><span class="tf-text">True · 對</span></label>
-      <label class="tf-option"><input type="radio" name="q-y9l3-tf" value="false"><span class="tf-text">False · 錯</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l3-tf', true)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l3-tf-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> Transformers.js uses WASM to run model inference locally in the browser. After the initial model download, it works fully offline. This is a major privacy advantage compared to cloud-based AI APIs.</p>
-  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Transformers.js uses WASM to run model inference locally in the browser. After the initial model download, it works fully offline. This is a major privacy advantage compared to cloud-based AI APIs." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
 </div>

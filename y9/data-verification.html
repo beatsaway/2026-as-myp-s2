@@ -74,13 +74,13 @@
 <tr><td>Consistency check</td><td>Do values agree with each other?</td><td>Altitude of 400 km should match orbital period of ~92 min</td></tr></tbody></table></div><div class="callout callout-warn"><p class="callout-title">Why stale data is dangerous · 為甚麼過時數據很危險</p><p>The ISS moves at <strong>7.7 km/s</strong>. A position timestamp that is 60 seconds old means the ISS has since moved <strong>462 km</strong>. An AI collision prediction system using that position would be making decisions based on where the ISS <em>was</em>, not where it <em>is</em>. This could cause a false 'all clear' or a missed collision warning.</p></div><p>Verification is not about distrusting the API provider. Even reliable APIs can have sensor faults, transmission delays, or server issues. Verification is defensive engineering — assume things can go wrong.</p>
 <div class="quiz-section">
 <p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="a" id="sec-data-verification-0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
-    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+<div class="qblock" data-correct="b" id="panel1-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why is a timestamp that is 60 seconds old dangerous for an AI collision prediction system using ISS data?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because the data file is too large to process in time.</button>
+<button class="opt-btn" data-opt="b" type="button">Because the ISS has moved approximately 462 km since the data was recorded — the position is useless for real-time prediction.</button>
+<button class="opt-btn" data-opt="c" type="button">Because 60 seconds is longer than the API's cache time.</button>
+<button class="opt-btn" data-opt="d" type="button">Because timestamps older than 30 seconds are automatically deleted by the server.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The ISS moves at 7.7 km/s. After 60 seconds it has travelled 7.7 × 60 = 462 km. A collision-prediction AI using that position would be working from a location nearly 500 km from the ISS's actual current position." data-err="Not quite — try another option."></div>
 </div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
@@ -167,8 +167,22 @@ setInterval(fetchISS, 5000);
             </ul></div></details>
 <div class="quiz-section">
 <p class="quiz-section-title">Before moving on — check what you learned</p>
-
-
+<div class="qblock" data-correct="b" id="panel2-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why is a timestamp that is 60 seconds old dangerous for an AI collision prediction system using ISS data?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because the data file is too large to process in time.</button>
+<button class="opt-btn" data-opt="b" type="button">Because the ISS has moved approximately 462 km since the data was recorded — the position is useless for real-time prediction.</button>
+<button class="opt-btn" data-opt="c" type="button">Because 60 seconds is longer than the API's cache time.</button>
+<button class="opt-btn" data-opt="d" type="button">Because timestamps older than 30 seconds are automatically deleted by the server.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The ISS moves at 7.7 km/s. After 60 seconds it has travelled 7.7 × 60 = 462 km. A collision-prediction AI using that position would be working from a location nearly 500 km from the ISS's actual current position." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="panel2-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — AI models can automatically detect and reject bad input data without any explicit verification logic.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI models process whatever data they receive. Without explicit verification checks (range tests, freshness checks, etc.) written by a human engineer, bad data passes through and produces bad outputs." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
 </div>
@@ -177,29 +191,22 @@ setInterval(fetchISS, 5000);
 <h2>Lesson Quiz</h2>
 <p>Answer both questions correctly to complete this lesson.</p>
 <div class="quiz-section">
-<div class="interactive-check mc-exercise">
-    <h4 class="check-title">Why is a timestamp that is 60 seconds old dangerous for an AI collision prediction system using ISS data? · 為甚麼60秒前的時間戳對使用ISS數據的AI碰撞預測系統是危險的？</h4>
-    <div class="mc-options">
-      <label class="mc-option"><input type="radio" name="q-y9l2-mc" value="1"><span class="mc-text">Because the data file is too large to process in time.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l2-mc" value="2"><span class="mc-text">Because the ISS has moved approximately 462 km since the data was recorded — the position is useless for real-time prediction.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l2-mc" value="3"><span class="mc-text">Because 60 seconds is longer than the API's cache time.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l2-mc" value="4"><span class="mc-text">Because timestamps older than 30 seconds are automatically deleted by the server.</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l2-mc', 2)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l2-mc-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> The ISS moves at 7.7 km/s. After 60 seconds it has travelled 7.7 × 60 = 462 km. A collision-prediction AI using that position would be working from a location nearly 500 km from the ISS's actual current position.</p>
+<div class="qblock" data-correct="b" id="panel3-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why is a timestamp that is 60 seconds old dangerous for an AI collision prediction system using ISS data?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because the data file is too large to process in time.</button>
+<button class="opt-btn" data-opt="b" type="button">Because the ISS has moved approximately 462 km since the data was recorded — the position is useless for real-time prediction.</button>
+<button class="opt-btn" data-opt="c" type="button">Because 60 seconds is longer than the API's cache time.</button>
+<button class="opt-btn" data-opt="d" type="button">Because timestamps older than 30 seconds are automatically deleted by the server.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The ISS moves at 7.7 km/s. After 60 seconds it has travelled 7.7 × 60 = 462 km. A collision-prediction AI using that position would be working from a location nearly 500 km from the ISS's actual current position." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="panel3-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — AI models can automatically detect and reject bad input data without any explicit verification logic.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
   </div>
-<div class="interactive-check tf-exercise">
-    <h4 class="check-title">True or False? · 判斷對錯</h4>
-    <p class="tf-statement">AI models can automatically detect and reject bad input data without any explicit verification logic. · AI模型無需任何明確的驗證邏輯就能自動檢測並拒絕壞的輸入數據。</p>
-    <div class="tf-options">
-      <label class="tf-option"><input type="radio" name="q-y9l2-tf" value="true"><span class="tf-text">True · 對</span></label>
-      <label class="tf-option"><input type="radio" name="q-y9l2-tf" value="false"><span class="tf-text">False · 錯</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l2-tf', false)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l2-tf-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> AI models process whatever data they receive. Without explicit verification checks (range tests, freshness checks, etc.) written by a human engineer, bad data passes through and produces bad outputs.</p>
-  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI models process whatever data they receive. Without explicit verification checks (range tests, freshness checks, etc.) written by a human engineer, bad data passes through and produces bad outputs." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
 </div>

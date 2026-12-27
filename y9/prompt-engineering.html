@@ -76,13 +76,13 @@ User: What is orbital velocity?
 AI: Great question! Before I guide you — can you tell me which forces act on a satellite? Think about gravity and the satellite's sideways motion."</code></pre><p>Prompt engineering is a skill that transfers to every AI tool: coding assistants, search engines, image generators, tutors. It is fundamentally about communication precision — the more precisely you describe what you want, the better the result.</p>
 <div class="quiz-section">
 <p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="a" id="sec-prompt-engineering-0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
-    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+<div class="qblock" data-correct="b" id="panel1-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is a 'guardrail' in AI prompting?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A physical barrier around AI server hardware to prevent overheating.</button>
+<button class="opt-btn" data-opt="b" type="button">A constraint in a prompt that prevents the AI from producing certain types of outputs.</button>
+<button class="opt-btn" data-opt="c" type="button">A measure of how accurately the AI performs on a standard benchmark test.</button>
+<button class="opt-btn" data-opt="d" type="button">The process of training a new AI model on safety examples.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A guardrail is a constraint — typically in the system prompt — that restricts AI behaviour, such as preventing direct homework answers, harmful content, or off-topic responses." data-err="Not quite — try another option."></div>
 </div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
@@ -167,8 +167,22 @@ function send() {
             </ul></div></details>
 <div class="quiz-section">
 <p class="quiz-section-title">Before moving on — check what you learned</p>
-
-
+<div class="qblock" data-correct="b" id="panel2-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is a 'guardrail' in AI prompting?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A physical barrier around AI server hardware to prevent overheating.</button>
+<button class="opt-btn" data-opt="b" type="button">A constraint in a prompt that prevents the AI from producing certain types of outputs.</button>
+<button class="opt-btn" data-opt="c" type="button">A measure of how accurately the AI performs on a standard benchmark test.</button>
+<button class="opt-btn" data-opt="d" type="button">The process of training a new AI model on safety examples.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A guardrail is a constraint — typically in the system prompt — that restricts AI behaviour, such as preventing direct homework answers, harmful content, or off-topic responses." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="panel2-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Once you add guardrails to an AI prompt, the AI is completely prevented from ever violating those rules.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Guardrails reduce but do not eliminate rule violations. Adversarial prompts (prompt injection) can often bypass them. This is why human oversight and testing are always needed alongside prompt-based guardrails." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
 </div>
@@ -177,29 +191,22 @@ function send() {
 <h2>Lesson Quiz</h2>
 <p>Answer both questions correctly to complete this lesson.</p>
 <div class="quiz-section">
-<div class="interactive-check mc-exercise">
-    <h4 class="check-title">What is a 'guardrail' in AI prompting? · 在AI提示中，「護欄」是甚麼？</h4>
-    <div class="mc-options">
-      <label class="mc-option"><input type="radio" name="q-y9l5-mc" value="1"><span class="mc-text">A physical barrier around AI server hardware to prevent overheating.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l5-mc" value="2"><span class="mc-text">A constraint in a prompt that prevents the AI from producing certain types of outputs.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l5-mc" value="3"><span class="mc-text">A measure of how accurately the AI performs on a standard benchmark test.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l5-mc" value="4"><span class="mc-text">The process of training a new AI model on safety examples.</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l5-mc', 2)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l5-mc-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> A guardrail is a constraint — typically in the system prompt — that restricts AI behaviour, such as preventing direct homework answers, harmful content, or off-topic responses.</p>
+<div class="qblock" data-correct="b" id="panel3-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is a 'guardrail' in AI prompting?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A physical barrier around AI server hardware to prevent overheating.</button>
+<button class="opt-btn" data-opt="b" type="button">A constraint in a prompt that prevents the AI from producing certain types of outputs.</button>
+<button class="opt-btn" data-opt="c" type="button">A measure of how accurately the AI performs on a standard benchmark test.</button>
+<button class="opt-btn" data-opt="d" type="button">The process of training a new AI model on safety examples.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A guardrail is a constraint — typically in the system prompt — that restricts AI behaviour, such as preventing direct homework answers, harmful content, or off-topic responses." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="panel3-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Once you add guardrails to an AI prompt, the AI is completely prevented from ever violating those rules.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
   </div>
-<div class="interactive-check tf-exercise">
-    <h4 class="check-title">True or False? · 判斷對錯</h4>
-    <p class="tf-statement">Once you add guardrails to an AI prompt, the AI is completely prevented from ever violating those rules. · 一旦你在AI提示中添加了護欄，AI就被完全阻止違反這些規則。</p>
-    <div class="tf-options">
-      <label class="tf-option"><input type="radio" name="q-y9l5-tf" value="true"><span class="tf-text">True · 對</span></label>
-      <label class="tf-option"><input type="radio" name="q-y9l5-tf" value="false"><span class="tf-text">False · 錯</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l5-tf', false)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l5-tf-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> Guardrails reduce but do not eliminate rule violations. Adversarial prompts (prompt injection) can often bypass them. This is why human oversight and testing are always needed alongside prompt-based guardrails.</p>
-  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Guardrails reduce but do not eliminate rule violations. Adversarial prompts (prompt injection) can often bypass them. This is why human oversight and testing are always needed alongside prompt-based guardrails." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
 </div>

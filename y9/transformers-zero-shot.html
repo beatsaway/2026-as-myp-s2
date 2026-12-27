@@ -75,13 +75,13 @@
 <tr><td>Works offline?</td><td>Yes, after export</td><td>Yes, after first download</td></tr></tbody></table></div><div class="callout callout-warn"><p class="callout-title">⚠ Important limitation · 重要限制</p><p>A zero-shot model <strong>cannot abstain</strong>. It always distributes 100% of probability across your labels. If you give it nonsensical labels ('pizza delivery'), it still assigns a non-zero score. Zero-shot outputs must always be reviewed by a human — never trusted blindly.</p></div><p>Note: this lesson requires patience — the first run downloads ~90 MB. After that it works offline. Use Chrome or Edge (best WebAssembly support). Firefox also works.</p>
 <div class="quiz-section">
 <p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="a" id="sec-transformers-zero-shot-0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
-    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+<div class="qblock" data-correct="b" id="panel1-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is 'zero-shot classification' in the context of AI?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A model that always returns 0% confidence for all labels.</button>
+<button class="opt-btn" data-opt="b" type="button">Classifying text into novel categories using general language understanding, with no task-specific training examples.</button>
+<button class="opt-btn" data-opt="c" type="button">A model trained on exactly zero examples that learns from scratch at runtime.</button>
+<button class="opt-btn" data-opt="d" type="button">A type of classification that only works for binary (yes/no) decisions.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Zero-shot classification uses a pre-trained model's general language understanding to classify text into categories it has never seen specific examples of. The model uses semantic similarity between text and label descriptions." data-err="Not quite — try another option."></div>
 </div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
@@ -162,8 +162,22 @@ window.classify = async function() {
             </ul></div></details>
 <div class="quiz-section">
 <p class="quiz-section-title">Before moving on — check what you learned</p>
-
-
+<div class="qblock" data-correct="b" id="panel2-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is 'zero-shot classification' in the context of AI?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A model that always returns 0% confidence for all labels.</button>
+<button class="opt-btn" data-opt="b" type="button">Classifying text into novel categories using general language understanding, with no task-specific training examples.</button>
+<button class="opt-btn" data-opt="c" type="button">A model trained on exactly zero examples that learns from scratch at runtime.</button>
+<button class="opt-btn" data-opt="d" type="button">A type of classification that only works for binary (yes/no) decisions.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Zero-shot classification uses a pre-trained model's general language understanding to classify text into categories it has never seen specific examples of. The model uses semantic similarity between text and label descriptions." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="panel2-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — After the first download, Transformers.js models work without internet — the model is cached in the browser.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Transformers.js caches downloaded models in the browser's cache storage. After the initial ~90 MB download, subsequent runs load from cache and work fully offline." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
 </div>
@@ -172,29 +186,22 @@ window.classify = async function() {
 <h2>Lesson Quiz</h2>
 <p>Answer both questions correctly to complete this lesson.</p>
 <div class="quiz-section">
-<div class="interactive-check mc-exercise">
-    <h4 class="check-title">What is 'zero-shot classification' in the context of AI? · 在AI的背景下，甚麼是「零樣本分類」？</h4>
-    <div class="mc-options">
-      <label class="mc-option"><input type="radio" name="q-y9l4-mc" value="1"><span class="mc-text">A model that always returns 0% confidence for all labels.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l4-mc" value="2"><span class="mc-text">Classifying text into novel categories using general language understanding, with no task-specific training examples.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l4-mc" value="3"><span class="mc-text">A model trained on exactly zero examples that learns from scratch at runtime.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l4-mc" value="4"><span class="mc-text">A type of classification that only works for binary (yes/no) decisions.</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l4-mc', 2)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l4-mc-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> Zero-shot classification uses a pre-trained model's general language understanding to classify text into categories it has never seen specific examples of. The model uses semantic similarity between text and label descriptions.</p>
+<div class="qblock" data-correct="b" id="panel3-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is 'zero-shot classification' in the context of AI?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A model that always returns 0% confidence for all labels.</button>
+<button class="opt-btn" data-opt="b" type="button">Classifying text into novel categories using general language understanding, with no task-specific training examples.</button>
+<button class="opt-btn" data-opt="c" type="button">A model trained on exactly zero examples that learns from scratch at runtime.</button>
+<button class="opt-btn" data-opt="d" type="button">A type of classification that only works for binary (yes/no) decisions.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Zero-shot classification uses a pre-trained model's general language understanding to classify text into categories it has never seen specific examples of. The model uses semantic similarity between text and label descriptions." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="panel3-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — After the first download, Transformers.js models work without internet — the model is cached in the browser.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
   </div>
-<div class="interactive-check tf-exercise">
-    <h4 class="check-title">True or False? · 判斷對錯</h4>
-    <p class="tf-statement">After the first download, Transformers.js models work without internet — the model is cached in the browser. · 首次下載後，Transformers.js 模型無需互聯網即可工作——模型緩存在瀏覽器中。</p>
-    <div class="tf-options">
-      <label class="tf-option"><input type="radio" name="q-y9l4-tf" value="true"><span class="tf-text">True · 對</span></label>
-      <label class="tf-option"><input type="radio" name="q-y9l4-tf" value="false"><span class="tf-text">False · 錯</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l4-tf', true)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l4-tf-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> Transformers.js caches downloaded models in the browser's cache storage. After the initial ~90 MB download, subsequent runs load from cache and work fully offline.</p>
-  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Transformers.js caches downloaded models in the browser's cache storage. After the initial ~90 MB download, subsequent runs load from cache and work fully offline." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
 </div>

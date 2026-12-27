@@ -91,13 +91,13 @@ console.log(data.altitude);   // e.g. 412.3</code></pre><p><strong>JSON</strong>
 <tr><td>timestamp</td><td>When this data was recorded</td><td>Recent Unix timestamp</td></tr></tbody></table></div><p>Every AI system is fed by a data pipeline. If that pipeline has errors — missing values, wrong units, stale data — the AI output is unreliable. This is called 'Garbage In, Garbage Out.'</p>
 <div class="quiz-section">
 <p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="a" id="sec-live-data-apis-0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
-    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+<div class="qblock" data-correct="b" id="panel1-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'Garbage In, Garbage Out' mean for AI systems?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">AI systems produce physical waste that must be recycled.</button>
+<button class="opt-btn" data-opt="b" type="button">If the input data is incorrect or low quality, the AI's output will also be incorrect.</button>
+<button class="opt-btn" data-opt="c" type="button">AI can automatically detect and clean bad data before processing.</button>
+<button class="opt-btn" data-opt="d" type="button">It refers to memory management in computer systems.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI models process whatever data they receive. They cannot distinguish correct from incorrect inputs without explicit validation logic. Poor-quality data produces poor-quality outputs — no matter how sophisticated the model." data-err="Not quite — try another option."></div>
 </div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
@@ -161,8 +161,22 @@ setInterval(fetchISS, 5000); // auto-refresh every 5 seconds
             </ul></div></details>
 <div class="quiz-section">
 <p class="quiz-section-title">Before moving on — check what you learned</p>
-
-
+<div class="qblock" data-correct="b" id="panel2-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'Garbage In, Garbage Out' mean for AI systems?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">AI systems produce physical waste that must be recycled.</button>
+<button class="opt-btn" data-opt="b" type="button">If the input data is incorrect or low quality, the AI's output will also be incorrect.</button>
+<button class="opt-btn" data-opt="c" type="button">AI can automatically detect and clean bad data before processing.</button>
+<button class="opt-btn" data-opt="d" type="button">It refers to memory management in computer systems.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI models process whatever data they receive. They cannot distinguish correct from incorrect inputs without explicit validation logic. Poor-quality data produces poor-quality outputs — no matter how sophisticated the model." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="panel2-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — An API returns data in a structured format (like JSON) so that programs can automatically parse and use the values.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! JSON (JavaScript Object Notation) is the most common format for web APIs. Its key-value structure lets any programming language parse the data without special configuration." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
 </div>
@@ -171,29 +185,22 @@ setInterval(fetchISS, 5000); // auto-refresh every 5 seconds
 <h2>Lesson Quiz</h2>
 <p>Answer both questions correctly to complete this lesson.</p>
 <div class="quiz-section">
-<div class="interactive-check mc-exercise">
-    <h4 class="check-title">What does 'Garbage In, Garbage Out' mean for AI systems? · 「垃圾進，垃圾出」對AI系統意味著甚麼？</h4>
-    <div class="mc-options">
-      <label class="mc-option"><input type="radio" name="q-y9l1-mc" value="1"><span class="mc-text">AI systems produce physical waste that must be recycled.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l1-mc" value="2"><span class="mc-text">If the input data is incorrect or low quality, the AI's output will also be incorrect.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l1-mc" value="3"><span class="mc-text">AI can automatically detect and clean bad data before processing.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l1-mc" value="4"><span class="mc-text">It refers to memory management in computer systems.</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l1-mc', 2)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l1-mc-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> AI models process whatever data they receive. They cannot distinguish correct from incorrect inputs without explicit validation logic. Poor-quality data produces poor-quality outputs — no matter how sophisticated the model.</p>
+<div class="qblock" data-correct="b" id="panel3-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'Garbage In, Garbage Out' mean for AI systems?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">AI systems produce physical waste that must be recycled.</button>
+<button class="opt-btn" data-opt="b" type="button">If the input data is incorrect or low quality, the AI's output will also be incorrect.</button>
+<button class="opt-btn" data-opt="c" type="button">AI can automatically detect and clean bad data before processing.</button>
+<button class="opt-btn" data-opt="d" type="button">It refers to memory management in computer systems.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI models process whatever data they receive. They cannot distinguish correct from incorrect inputs without explicit validation logic. Poor-quality data produces poor-quality outputs — no matter how sophisticated the model." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="panel3-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — An API returns data in a structured format (like JSON) so that programs can automatically parse and use the values.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
   </div>
-<div class="interactive-check tf-exercise">
-    <h4 class="check-title">True or False? · 判斷對錯</h4>
-    <p class="tf-statement">An API returns data in a structured format (like JSON) so that programs can automatically parse and use the values. · API以結構化格式（如JSON）返回數據，以便程序可以自動解析和使用這些值。</p>
-    <div class="tf-options">
-      <label class="tf-option"><input type="radio" name="q-y9l1-tf" value="true"><span class="tf-text">True · 對</span></label>
-      <label class="tf-option"><input type="radio" name="q-y9l1-tf" value="false"><span class="tf-text">False · 錯</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l1-tf', true)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l1-tf-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> JSON (JavaScript Object Notation) is the most common format for web APIs. Its key-value structure lets any programming language parse the data without special configuration.</p>
-  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! JSON (JavaScript Object Notation) is the most common format for web APIs. Its key-value structure lets any programming language parse the data without special configuration." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
 </div>

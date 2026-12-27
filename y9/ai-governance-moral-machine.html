@@ -76,13 +76,13 @@
 <tr><td>User</td><td>Person using the AI</td><td>Verifying outputs, declaring AI use, not misusing the system</td></tr></tbody></table></div><p>No governance framework has 'correct' answers to Moral Machine-style dilemmas. What frameworks do is make the decision-making process transparent and accountable — so that when something goes wrong, we can ask: 'who decided this, and why?'</p>
 <div class="quiz-section">
 <p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="a" id="sec-ai-governance-moral-machine-0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
-    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+<div class="qblock" data-correct="b" id="panel1-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> In the three-layer AI responsibility framework, who is responsible for model accuracy and known biases?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The user — the person who triggered the AI output.</button>
+<button class="opt-btn" data-opt="b" type="button">The developer — the company or team that built and trained the AI.</button>
+<button class="opt-btn" data-opt="c" type="button">The operator — the school or company that deployed the AI.</button>
+<button class="opt-btn" data-opt="d" type="button">No one — AI systems are autonomous and not held responsible.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The developer is responsible for the model's accuracy, safety testing, and documentation of known limitations and biases. This is distinct from operator responsibilities (appropriate deployment) and user responsibilities (verifying outputs)." data-err="Not quite — try another option."></div>
 </div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
@@ -163,8 +163,22 @@ function generate() {
 &lt;/html&gt;</code></pre><p><strong>Class discussion questions:</strong></p><ol><li>Should an autonomous spacecraft have ethics rules hardcoded? Or should a human always make the final call?</li><li>Who decides those rules — engineers, governments, international bodies, or the crew?</li><li>What if the rules conflict with each other? (e.g. 'save the most people' vs 'do not discriminate')</li><li>The Moral Machine found that ethical preferences differ by country. If a spacecraft is built in one country, used by another country's crew, and operates in international space — whose ethics applies?</li></ol>
 <div class="quiz-section">
 <p class="quiz-section-title">Before moving on — check what you learned</p>
-
-
+<div class="qblock" data-correct="b" id="panel2-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> In the three-layer AI responsibility framework, who is responsible for model accuracy and known biases?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The user — the person who triggered the AI output.</button>
+<button class="opt-btn" data-opt="b" type="button">The developer — the company or team that built and trained the AI.</button>
+<button class="opt-btn" data-opt="c" type="button">The operator — the school or company that deployed the AI.</button>
+<button class="opt-btn" data-opt="d" type="button">No one — AI systems are autonomous and not held responsible.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The developer is responsible for the model's accuracy, safety testing, and documentation of known limitations and biases. This is distinct from operator responsibilities (appropriate deployment) and user responsibilities (verifying outputs)." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="panel2-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — There is one universally agreed definition of ethical AI decision-making that applies across all cultures.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The Moral Machine experiment (Nature, 2018) showed significant cross-cultural variation in ethical preferences. There is no universal consensus — this is why AI governance frameworks focus on process and accountability rather than prescribing specific ethical outcomes." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
 </div>
@@ -173,29 +187,22 @@ function generate() {
 <h2>Lesson Quiz</h2>
 <p>Answer both questions correctly to complete this lesson.</p>
 <div class="quiz-section">
-<div class="interactive-check mc-exercise">
-    <h4 class="check-title">In the three-layer AI responsibility framework, who is responsible for model accuracy and known biases? · 在三層AI責任框架中，誰負責模型準確性和已知偏見？</h4>
-    <div class="mc-options">
-      <label class="mc-option"><input type="radio" name="q-y9l6-mc" value="1"><span class="mc-text">The user — the person who triggered the AI output.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l6-mc" value="2"><span class="mc-text">The developer — the company or team that built and trained the AI.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l6-mc" value="3"><span class="mc-text">The operator — the school or company that deployed the AI.</span></label>
-      <label class="mc-option"><input type="radio" name="q-y9l6-mc" value="4"><span class="mc-text">No one — AI systems are autonomous and not held responsible.</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l6-mc', 2)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l6-mc-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> The developer is responsible for the model's accuracy, safety testing, and documentation of known limitations and biases. This is distinct from operator responsibilities (appropriate deployment) and user responsibilities (verifying outputs).</p>
+<div class="qblock" data-correct="b" id="panel3-q0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> In the three-layer AI responsibility framework, who is responsible for model accuracy and known biases?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The user — the person who triggered the AI output.</button>
+<button class="opt-btn" data-opt="b" type="button">The developer — the company or team that built and trained the AI.</button>
+<button class="opt-btn" data-opt="c" type="button">The operator — the school or company that deployed the AI.</button>
+<button class="opt-btn" data-opt="d" type="button">No one — AI systems are autonomous and not held responsible.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The developer is responsible for the model's accuracy, safety testing, and documentation of known limitations and biases. This is distinct from operator responsibilities (appropriate deployment) and user responsibilities (verifying outputs)." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="panel3-tf1">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — There is one universally agreed definition of ethical AI decision-making that applies across all cultures.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
   </div>
-<div class="interactive-check tf-exercise">
-    <h4 class="check-title">True or False? · 判斷對錯</h4>
-    <p class="tf-statement">There is one universally agreed definition of ethical AI decision-making that applies across all cultures. · 在所有文化中，對倫理AI決策有一個普遍認同的定義。</p>
-    <div class="tf-options">
-      <label class="tf-option"><input type="radio" name="q-y9l6-tf" value="true"><span class="tf-text">True · 對</span></label>
-      <label class="tf-option"><input type="radio" name="q-y9l6-tf" value="false"><span class="tf-text">False · 錯</span></label>
-    </div>
-    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l6-tf', false)">Check Answer · 檢查答案</button>
-    <div class="check-feedback" id="q-y9l6-tf-feedback" hidden></div>
-    <p class="quiz-explain"><strong>Why:</strong> The Moral Machine experiment (Nature, 2018) showed significant cross-cultural variation in ethical preferences. There is no universal consensus — this is why AI governance frameworks focus on process and accountability rather than prescribing specific ethical outcomes.</p>
-  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The Moral Machine experiment (Nature, 2018) showed significant cross-cultural variation in ethical preferences. There is no universal consensus — this is why AI governance frameworks focus on process and accountability rather than prescribing specific ethical outcomes." data-err="Not quite — try the other option."></div>
+</div>
 </div>
 <div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
 </div>
