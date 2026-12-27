@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural AI in the Browser: Concepts — Year 9</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 9 · Space AI & Data Scientist</span>
+  <span class="lesson-title">Neural AI in the Browser: Concepts</span>
+  <span class="lesson-num">Lesson 3 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Tokens: How AI Reads T</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Neural AI in the Browser: Concepts</h2>
+<p class="lesson-sub">How transformer models work — tokens, self-supervised learning, and why they're different from anything you've used before</p>
+<span class="tool-pill">🛠 HuggingFace Tokeniser Playground (external site, no install)</span>
+<p><a href="https://huggingface.co/spaces/Xenova/the-tokenizer-playground" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>Transformer models (GPT, BERT, Claude) are trained on billions of text tokens. A 'token' is a word-fragment. Transformers learn to predict the next token — from this one simple task emerges general language understanding. This is fundamentally different from supervised classification (Teachable Machine) — no human labels required.</p>
+<p><strong>EDB Strand:</strong> AI Literacy (LLMs, tokens, self-supervised learning) · K2 Programming Concepts</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain what a 'token' is and why language models process text as token sequences rather than words.</li><li>Describe how transformers use self-supervised learning — no human labels needed.</li><li>Distinguish zero-shot learning from supervised classification (Teachable Machine).</li><li>Use the HuggingFace tokeniser playground to count tokens for given phrases.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-transformers-concepts">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Transformer models (GPT, BERT, Claude) are trained on billions of text tokens.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Tokens: How AI Reads Text</h2>
+<div class="callout callout-info"><p class="callout-title">Quick Recap · 快速回顧</p><p>In Y7 you trained a 2-class image classifier (Teachable Machine) — that is <strong>supervised learning</strong> where you labelled every example. Transformers use <strong>self-supervised learning</strong> — they learn from raw text with no human labels at all.</p></div><p>Language models do not process text word by word. They first run text through a <strong>tokeniser</strong> — a function that splits text into sub-word fragments called <strong>tokens</strong>:</p><pre><code>Text:    "electromagnetic spectrum"
+Tokens:  ["electro", "##magnetic", " spectrum"]   // 3 tokens
+
+Text:    "ECLSS life support system"
+Tokens:  ["EC", "##L", "##SS", " life", " support", " system"]  // 6 tokens
+
+Text:    "Hello world"
+Tokens:  ["Hello", " world"]   // 2 tokens</code></pre><p>Tokens let models handle <em>new words</em> they've never seen: "ECLSS" (a NASA acronym) is broken into familiar letter-groups. The model hasn't learned "ECLSS" specifically, but it can combine knowledge of "EC", "L", "SS" fragments.</p><div class="table-wrap"><table class="data-table"><caption>Table 1. Token counts depend on the model's tokeniser. Try them at the HuggingFace playground.</caption><thead><tr><th scope="col">Phrase</th><th scope="col">~Tokens</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Hello world</td><td>2</td><td>Short, common words = few tokens</td></tr>
+<tr><td>electromagnetic spectrum</td><td>3–4</td><td>Long word split at morpheme boundaries</td></tr>
+<tr><td>ECLSS life support</td><td>5–7</td><td>Acronym + technical words = more fragments</td></tr>
+<tr><td>一個中文句子</td><td>4–8</td><td>Chinese often tokenises per character</td></tr>
+<tr><td>Your own name</td><td>1–3</td><td>Common names are single tokens; unusual names split</td></tr></tbody></table></div><div class="callout callout-key"><p class="callout-title">Self-supervised learning · 自監督學習</p><p>How does GPT learn without any labels? Simple: given "The rocket launches from", it must predict "Cape". Given "The astronaut floated in", it must predict "microgravity". Doing this correctly billions of times forces the model to understand grammar, facts, logic, and context — all from raw text with no human labelling.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 2. Supervised ML vs self-supervised LLM vs zero-shot comparison.</caption><thead><tr><th scope="col">Approach</th><th scope="col">How it learns</th><th scope="col">Labels needed?</th><th scope="col">Example</th></tr></thead><tbody><tr><td>Supervised ML</td><td>Human labels each example</td><td>Yes — thousands to millions</td><td>Teachable Machine: you labelled 'thumbs up' vs 'thumbs down'</td></tr>
+<tr><td>Self-supervised LLM</td><td>Predicts next token in raw text</td><td>No — learns from raw text</td><td>GPT trained on Wikipedia, books, the web</td></tr>
+<tr><td>Zero-shot (inference)</td><td>Uses pre-trained knowledge for new tasks</td><td>No — uses general understanding</td><td>Classify mission type with no space-specific training</td></tr></tbody></table></div><p>Transformers.js (used in L4) lets you run these large models directly in the browser using WebAssembly — no server, no API key, no data leaving your computer. This is a major privacy and accessibility advance.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="a" id="sec-transformers-concepts-0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
+    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Token Counting Exercise</h2>
+<span class="tool-pill">🛠 HuggingFace Tokeniser Playground (external site — no install, free)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> use the HuggingFace tokeniser playground to discover how the AI 'sees' text. Record your findings and discuss with a classmate. · <strong>目標（10分鐘）：</strong>使用 HuggingFace 令牌化器操場發現AI如何「看」文本。記錄你的發現並與同學討論。</p><p>Open: <a href="https://huggingface.co/spaces/Xenova/the-tokenizer-playground" target="_blank" rel="noreferrer"><strong>huggingface.co/spaces/Xenova/the-tokenizer-playground</strong> ↗</a></p>
+           <p>Select the tokeniser <strong>Xenova/gpt2</strong> from the dropdown. Then enter each phrase below and record how many tokens it uses:</p><div class="table-wrap"><table class="data-table"><caption>Record your token counts in this table.</caption><thead><tr><th scope="col">Phrase to try</th><th scope="col">My token count</th><th scope="col">Interesting observation</th></tr></thead><tbody><tr><td>Hello world</td><td>___ tokens</td><td></td></tr>
+<tr><td>electromagnetic spectrum</td><td>___ tokens</td><td></td></tr>
+<tr><td>ECLSS life support system</td><td>___ tokens</td><td></td></tr>
+<tr><td>Your own English name</td><td>___ tokens</td><td></td></tr>
+<tr><td>Your own Chinese name (romanised)</td><td>___ tokens</td><td></td></tr>
+<tr><td>A sentence you wrote yourself</td><td>___ tokens</td><td></td></tr></tbody></table></div><ol><li>Why does 'ECLSS' tokenise into more fragments than 'hello'? What does this tell you about what GPT has 'seen' during training?</li><li>Try the same phrases with tokeniser <code>Xenova/bert-base-uncased</code>. Do the counts differ? Why might different models use different tokenisers?</li><li>If a model charges per token, which phrase is cheapest? Which is most expensive? Why does this matter for real applications?</li><li>Discuss with a classmate: if a model is trained mostly on English text, how well do you think it understands Cantonese? What evidence could you use to test this?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul>
+              <li>ECLSS is a rare NASA acronym — GPT has seen it rarely, so it splits into sub-words. 'hello' appears billions of times, so it is a single token.</li>
+              <li>Different models use different tokenisers (BPE, WordPiece, SentencePiece) trained on different data, producing different splits for the same text.</li>
+              <li>Cantonese is underrepresented in most LLM training data — the models generally understand Mandarin (simplified Chinese) better. This is a data bias issue.</li>
+            </ul></div></details>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+
+
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="interactive-check mc-exercise">
+    <h4 class="check-title">What is a 'token' in the context of large language models? · 在大型語言模型的背景下，「令牌」是甚麼？</h4>
+    <div class="mc-options">
+      <label class="mc-option"><input type="radio" name="q-y9l3-mc" value="1"><span class="mc-text">A unique user ID that grants access to an AI API.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l3-mc" value="2"><span class="mc-text">A word-fragment — the smallest unit of text that a language model processes.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l3-mc" value="3"><span class="mc-text">A type of AI that only understands one language.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l3-mc" value="4"><span class="mc-text">The reward signal used to train reinforcement learning models.</span></label>
+    </div>
+    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l3-mc', 2)">Check Answer · 檢查答案</button>
+    <div class="check-feedback" id="q-y9l3-mc-feedback" hidden></div>
+    <p class="quiz-explain"><strong>Why:</strong> Language models split text into sub-word fragments called tokens before processing. 'spacecraft' might become ['space', '##craft']. This lets models handle new or rare words by combining familiar sub-word patterns.</p>
+  </div>
+<div class="interactive-check tf-exercise">
+    <h4 class="check-title">True or False? · 判斷對錯</h4>
+    <p class="tf-statement">Transformers.js models run entirely in the browser using WebAssembly — no data is sent to a remote server. · Transformers.js 模型完全在瀏覽器中使用 WebAssembly 運行——沒有數據發送到遠端伺服器。</p>
+    <div class="tf-options">
+      <label class="tf-option"><input type="radio" name="q-y9l3-tf" value="true"><span class="tf-text">True · 對</span></label>
+      <label class="tf-option"><input type="radio" name="q-y9l3-tf" value="false"><span class="tf-text">False · 錯</span></label>
+    </div>
+    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l3-tf', true)">Check Answer · 檢查答案</button>
+    <div class="check-feedback" id="q-y9l3-tf-feedback" hidden></div>
+    <p class="quiz-explain"><strong>Why:</strong> Transformers.js uses WASM to run model inference locally in the browser. After the initial model download, it works fully offline. This is a major privacy advantage compared to cloud-based AI APIs.</p>
+  </div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="data-verification.html">Previous</a>
+    <a class="next" href="transformers-zero-shot.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

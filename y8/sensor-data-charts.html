@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor Data & Anomaly Detection — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">Sensor Data & Anomaly Detection</span>
+  <span class="lesson-num">Lesson 5 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Time-Series Data and T</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Sensor Data & Anomaly Detection</h2>
+<p class="lesson-sub">Chart.js reveals the spike the data table hides</p>
+<span class="tool-pill">🛠 Chart.js v4 via CDN</span>
+<p><a href="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>Time-series charts reveal patterns and anomalies that tables hide. A threshold alert (IF temperature &gt; 25°C THEN alert) is rule-based — simple and transparent, but it misses gradual drift and multi-sensor patterns.</p>
+<p><strong>EDB Strand:</strong> K16 Information Processing · K2 Programming Concepts</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain the difference between time-series and snapshot data.</li><li>Use Chart.js to plot sensor data with threshold lines.</li><li>Identify anomalies visually in a chart and explain their likely cause.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-sensor-data-charts">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Time-series charts reveal patterns and anomalies that tables hide.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Time-Series Data and Thresholds</h2>
+<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>Chart.js from CDN — same as Y7 L4. Load it with <code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;</code>. This time we use it for a <strong>line chart</strong> (time-series) instead of a bar chart.</p></div><p>A threshold is the simplest form of anomaly detection: define a safe range, alert if exceeded. Spacecraft systems like the ISS have hundreds of thresholds defined by engineers. AI anomaly detection (L6) can go further by learning 'normal' patterns.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l5-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is the main limitation of a simple threshold alert system?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">It requires too much memory to run on a spacecraft computer.</button>
+<button class="opt-btn" data-opt="b" type="button">It cannot detect gradual drift or multi-sensor correlations — only instant threshold crossings.</button>
+<button class="opt-btn" data-opt="c" type="button">Chart.js does not support drawing horizontal threshold lines.</button>
+<button class="opt-btn" data-opt="d" type="button">Thresholds can only be used with bar charts, not line charts.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A threshold alert only triggers when a value crosses a fixed line. Gradual drift (21→22→23→24°C over 8 hours) or correlations between sensors are invisible to threshold rules." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>ISS Temperature Anomaly Chart</h2>
+<span class="tool-pill">🛠 Chart.js v4 (CDN — needs internet)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> build the chart and find both hidden anomalies by looking at the chart — then find them in the raw data array. · <strong>目標（10分鐘）：</strong>建立圖表，通過看圖表找到兩個隱藏的異常——然後在原始數據數組中找到它們。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;ISS Temperature Monitor 🌡&lt;/title&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; background:#0f172a; color:#e2e8f0;
+         max-width:750px; margin:2rem auto; padding:1rem; }
+  h2 { color:#60a5fa; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🌡 ISS Cabin Temperature — 12h Log&lt;/h2&gt;
+&lt;canvas id="chart" height="200"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+const hours = ['06:00','07:00','08:00','09:00','10:00','11:00',
+               '12:00','13:00','14:00','15:00','16:00','17:00'];
+
+// Two anomalies hidden here — can you find them in the chart?
+const temps = [21.4, 21.6, 22.0, 21.9, 22.3, 29.8,  // spike at 11:00 (index 5)
+               22.1, 21.8, 20.1, 21.5, 21.7, 22.0];  // dip at 14:00 (index 8)
+
+const UPPER = 25.0;  // upper safe limit
+const LOWER = 20.5;  // lower safe limit
+
+// Colour anomaly points red, normal points blue
+const ptColors = temps.map(t =&gt; (t &gt; UPPER || t &lt; LOWER) ? '#f43f5e' : '#60a5fa');
+
+new Chart(document.getElementById('chart'), {
+  type: 'line',
+  data: {
+    labels: hours,
+    datasets: [
+      { label: 'Cabin Temp (°C)', data: temps,
+        borderColor:'#60a5fa', backgroundColor:'rgba(96,165,250,0.1)',
+        fill:true, tension:0.3,
+        pointBackgroundColor: ptColors, pointRadius: 7 },
+      { label: 'Upper limit 25°C', data: Array(12).fill(UPPER),
+        borderColor:'#f43f5e', borderDash:[6,4], pointRadius:0, fill:false },
+      { label: 'Lower limit 20.5°C', data: Array(12).fill(LOWER),
+        borderColor:'#f59e0b', borderDash:[6,4], pointRadius:0, fill:false },
+    ]
+  },
+  options: {
+    animation: { duration:800 },
+    plugins: { legend: { labels: { color:'#e2e8f0' } } },
+    scales: {
+      x: { ticks:{ color:'#94a3b8' } },
+      y: { ticks:{ color:'#94a3b8' }, min:19, max:31,
+           title:{ display:true, text:'°C', color:'#94a3b8' } }
+    }
+  }
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. Without reading the array, identify both anomalies from the chart alone.</li><li>Now look at the temps array in the code. Find the two anomaly values. Were they obvious in the array? In the chart?</li><li>Change UPPER from 25.0 to 23.0. How many 'anomalies' appear now? Is this better or worse?</li><li>What real event could cause a temperature spike at 11:00? (hint: cooking? equipment? sunlight angle?)</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l5-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is the main limitation of a simple threshold alert system?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">It requires too much memory to run on a spacecraft computer.</button>
+<button class="opt-btn" data-opt="b" type="button">It cannot detect gradual drift or multi-sensor correlations — only instant threshold crossings.</button>
+<button class="opt-btn" data-opt="c" type="button">Chart.js does not support drawing horizontal threshold lines.</button>
+<button class="opt-btn" data-opt="d" type="button">Thresholds can only be used with bar charts, not line charts.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A threshold alert only triggers when a value crosses a fixed line. Gradual drift (21→22→23→24°C over 8 hours) or correlations between sensors are invisible to threshold rules." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y8l5-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Visualising sensor data as a chart before applying AI analysis helps engineers understand what 'normal' looks like.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Data visualisation is an essential first step. You cannot build good anomaly detection without first understanding what 'normal' patterns look like. EDB K16: 'present data to identify patterns.'" data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l5-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is the main limitation of a simple threshold alert system?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">It requires too much memory to run on a spacecraft computer.</button>
+<button class="opt-btn" data-opt="b" type="button">It cannot detect gradual drift or multi-sensor correlations — only instant threshold crossings.</button>
+<button class="opt-btn" data-opt="c" type="button">Chart.js does not support drawing horizontal threshold lines.</button>
+<button class="opt-btn" data-opt="d" type="button">Thresholds can only be used with bar charts, not line charts.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A threshold alert only triggers when a value crosses a fixed line. Gradual drift (21→22→23→24°C over 8 hours) or correlations between sensors are invisible to threshold rules." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y8l5-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Visualising sensor data as a chart before applying AI analysis helps engineers understand what 'normal' looks like.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Data visualisation is an essential first step. You cannot build good anomaly detection without first understanding what 'normal' patterns look like. EDB K16: 'present data to identify patterns.'" data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="ocr-mission-documents.html">Previous</a>
+    <a class="next" href="sensor-anomaly-voice-alert.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

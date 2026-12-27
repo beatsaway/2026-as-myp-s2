@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediaPipe Gesture-Controlled Spacecraft Throttle — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">MediaPipe Gesture-Controlled Spacecraft Throttle</span>
+  <span class="lesson-num">Lesson 2 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">ES Module Imports vs S</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>MediaPipe Gesture-Controlled Spacecraft Throttle</h2>
+<p class="lesson-sub">Thumbs up = more thrust · Fist = less thrust · Run it live in your browser</p>
+<span class="tool-pill">🛠 MediaPipe Hand Landmarker via CDN (@mediapipe/tasks-vision@0.10.21)</span>
+<p><a href="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>ES module imports (type='module') are another way to load CDN code. MediaPipe's model downloads once (~5MB) and then runs entirely in your browser — no cloud, no privacy concern for the camera feed.</p>
+<p><strong>EDB Strand:</strong> K2 Programming Concepts · AI Literacy (CV, Inference)</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Load a CDN library using ES module import syntax.</li><li>Run MediaPipe hand landmarker on a live webcam feed.</li><li>Implement the gesture logic rules designed in L1.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-mediapipe-gesture-control">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">ES module imports (type='module') are another way to load CDN code.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>ES Module Imports vs Script Tags</h2>
+<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>In Y7 you used <code>&lt;script src="https://cdn.jsdelivr.net/..."&gt;&lt;/script&gt;</code> to load Chart.js and COCO-SSD. MediaPipe uses a newer approach: <code>&lt;script type="module"&gt;</code> + <code>import { Thing } from 'https://...'</code>. Same idea — loading code from a CDN URL — but with ES module syntax that lets you pick exactly which parts to import.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. Two ways to load a CDN library.</caption><thead><tr><th scope="col">Method</th><th scope="col">Syntax</th><th scope="col">Requires type='module'?</th><th scope="col">Example libraries</th></tr></thead><tbody><tr><td>Script tag</td><td><code>&lt;script src="url"&gt;</code></td><td>No</td><td>Chart.js, COCO-SSD, ml5.js</td></tr>
+<tr><td>ES module import</td><td><code>import { X } from 'url'</code></td><td>Yes</td><td>MediaPipe, Transformers.js</td></tr></tbody></table></div><p>Both methods need internet on first run. After that, the browser caches the library file. MediaPipe's model (~5MB) downloads once and then works offline.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l2-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why does MediaPipe need internet on first run?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">To stream the webcam video to Google's servers for processing.</button>
+<button class="opt-btn" data-opt="b" type="button">To download the hand landmark model weights (~5MB) from CDN.</button>
+<button class="opt-btn" data-opt="c" type="button">To verify that the user has a webcam connected.</button>
+<button class="opt-btn" data-opt="d" type="button">To translate landmark coordinates into gesture names.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe downloads ~5MB of model weights from CDN on first run, then caches them. After that it works offline. The camera feed never leaves your device." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Gesture Spacecraft Throttle</h2>
+<span class="tool-pill">🛠 MediaPipe Hand Landmarker (CDN, ~5MB, requires Chrome/Edge + webcam)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> run the throttle controller, test your gesture rules, then try extending them. · <strong>目標（10分鐘）：</strong>運行推力控制器，測試你的手勢規則，然後嘗試擴展它們。</p><p><em>Requires Chrome/Edge, webcam permission, internet (~5MB model download once).</em></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Gesture Throttle 🚀&lt;/title&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; text-align:center; background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  #container { position:relative; display:inline-block; }
+  video, canvas { border-radius:12px; }
+  canvas { position:absolute; top:0; left:0; }
+  #bar-wrap { width:300px; height:20px; background:#334155; border-radius:10px;
+              margin:0.5rem auto; }
+  #fill { height:100%; border-radius:10px; background:#34d399; width:50%;
+          transition:width 0.15s; }
+  #status { color:#94a3b8; font-size:1rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🚀 Gesture Throttle Control&lt;/h2&gt;
+&lt;p&gt;👍 Thumbs up = Thrust UP &nbsp; ✊ Fist = Thrust DOWN &nbsp; ✋ Open = Hold&lt;/p&gt;
+&lt;div id="container"&gt;
+  &lt;video id="v" width="480" height="360" autoplay muted playsinline&gt;&lt;/video&gt;
+  &lt;canvas id="c" width="480" height="360"&gt;&lt;/canvas&gt;
+&lt;/div&gt;
+&lt;div id="bar-wrap"&gt;&lt;div id="fill"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p id="status"&gt;Loading model… (~5MB, needs internet once)&lt;/p&gt;
+
+&lt;script type="module"&gt;
+import { HandLandmarker, FilesetResolver } from
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs";
+
+const MODEL =
+  "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+
+let thrust = 50;
+
+const vision = await FilesetResolver.forVisionTasks(
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm");
+const landmarker = await HandLandmarker.createFromOptions(vision, {
+  baseOptions: { modelAssetPath: MODEL, delegate: "GPU" },
+  runningMode: "VIDEO", numHands: 1
+});
+
+const video = document.getElementById("v");
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const fill = document.getElementById("fill");
+const status = document.getElementById("status");
+
+video.srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
+await new Promise(r =&gt; video.onloadeddata = r);
+status.textContent = "✅ Ready — show a gesture!";
+
+function gesture(lm) {
+  // Thumbs up: thumb tip above its knuckle, other fingers bent down
+  const thumbUp = lm[4].y &lt; lm[3].y && lm[4].y &lt; lm[2].y;
+  const indexDown  = lm[8].y  &gt; lm[6].y;
+  const middleDown = lm[12].y &gt; lm[10].y;
+  if (thumbUp && indexDown && middleDown) return "THRUST+";
+  // Fist: all fingertips below their base knuckles
+  const allDown = [8,12,16,20].every(i =&gt; lm[i].y &gt; lm[i-2].y);
+  if (allDown) return "THRUST-";
+  return "HOLD";
+}
+
+function loop() {
+  const result = landmarker.detectForVideo(video, performance.now());
+  ctx.clearRect(0, 0, 480, 360);
+  if (result.landmarks.length &gt; 0) {
+    const lm = result.landmarks[0];
+    const g = gesture(lm);
+    if (g === "THRUST+") thrust = Math.min(100, thrust + 2);
+    if (g === "THRUST-") thrust = Math.max(0,   thrust - 2);
+    status.textContent = `${g} · Thrust: ${thrust}%`;
+    fill.style.width = thrust + "%";
+    // Draw landmarks as blue dots
+    for (const pt of lm) {
+      ctx.beginPath();
+      ctx.arc(pt.x * 480, pt.y * 360, 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#60a5fa"; ctx.fill();
+    }
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save, open in Chrome/Edge, allow webcam. Wait ~10s for the model to download.</li><li>Show thumbs up — does thrust go up? Show a fist — does it go down?</li><li>Compare to your L1 paper rules: did your logic work correctly?</li><li>Challenge: edit the code to add a 'peace sign' gesture (index + middle extended, others bent) that resets thrust to 50%.</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l2-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why does MediaPipe need internet on first run?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">To stream the webcam video to Google's servers for processing.</button>
+<button class="opt-btn" data-opt="b" type="button">To download the hand landmark model weights (~5MB) from CDN.</button>
+<button class="opt-btn" data-opt="c" type="button">To verify that the user has a webcam connected.</button>
+<button class="opt-btn" data-opt="d" type="button">To translate landmark coordinates into gesture names.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe downloads ~5MB of model weights from CDN on first run, then caches them. After that it works offline. The camera feed never leaves your device." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l2-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — MediaPipe detects gestures by streaming your camera feed to a cloud AI server.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe runs entirely in the browser — only the model download requires internet. The camera feed stays on your device." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l2-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why does MediaPipe need internet on first run?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">To stream the webcam video to Google's servers for processing.</button>
+<button class="opt-btn" data-opt="b" type="button">To download the hand landmark model weights (~5MB) from CDN.</button>
+<button class="opt-btn" data-opt="c" type="button">To verify that the user has a webcam connected.</button>
+<button class="opt-btn" data-opt="d" type="button">To translate landmark coordinates into gesture names.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe downloads ~5MB of model weights from CDN on first run, then caches them. After that it works offline. The camera feed never leaves your device." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l2-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — MediaPipe detects gestures by streaming your camera feed to a cloud AI server.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe runs entirely in the browser — only the model download requires internet. The camera feed stays on your device." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="mediapipe-concepts.html">Previous</a>
+    <a class="next" href="ocr-concepts.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

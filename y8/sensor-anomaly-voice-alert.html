@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor Anomaly: Voice Alert & Multiple Streams — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">Sensor Anomaly: Voice Alert & Multiple Streams</span>
+  <span class="lesson-num">Lesson 6 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Dual Y-Axes for Multi-</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Sensor Anomaly: Voice Alert & Multiple Streams</h2>
+<p class="lesson-sub">Add humidity, a second axis, and a voice alert for the temperature spike</p>
+<span class="tool-pill">🛠 Chart.js v4 (CDN) + Web Speech API (built-in)</span>
+
+<h3>Big Idea</h3>
+<p>Real mission control monitors multiple sensor streams simultaneously. Adding voice alerts creates a human-machine interface: when AI detects an anomaly, it triggers a human-readable action. TTS (built-in, no cloud) vs STT (cloud) — recapping Y7's privacy lesson.</p>
+<p><strong>EDB Strand:</strong> K16 · K2 · AI Literacy (AI-assisted monitoring)</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Add a second dataset and dual Y-axes to a Chart.js chart.</li><li>Use Web Speech API TTS to announce a detected anomaly.</li><li>Explain why TTS does not raise privacy concerns but STT does.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-sensor-anomaly-voice-alert">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Real mission control monitors multiple sensor streams simultaneously.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Dual Y-Axes for Multi-Sensor Data</h2>
+<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>Web Speech API TTS from Y7 L8 — no CDN needed, built into Chrome. Add <code>new SpeechSynthesisUtterance(text)</code> and <code>speechSynthesis.speak(utt)</code>. It runs locally — no data leaves your device. Chart.js is loaded from CDN same as L5.</p></div><p>When two datasets have different units (°C vs %), you need separate Y-axes. Chart.js supports this with yAxisID: 'y' and yAxisID: 'y2' — assign each dataset to its own axis, defined in the scales options.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l6-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'distribution shift' mean for an AI anomaly detection system?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The chart data points shift horizontally when new data arrives.</button>
+<button class="opt-btn" data-opt="b" type="button">The system encounters new sensor patterns outside its training data, causing false alarms or missed anomalies.</button>
+<button class="opt-btn" data-opt="c" type="button">The AI automatically resets its alert thresholds when it detects a shift.</button>
+<button class="opt-btn" data-opt="d" type="button">The sensor hardware physically moves to a different position.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! If a space station's normal operating conditions change (e.g., different mission phase, different crew activities), an AI trained on old 'normal' data may flag normal new patterns as anomalies — distribution shift." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Multi-Sensor Dashboard with Voice Alert</h2>
+<span class="tool-pill">🛠 Chart.js v4 (CDN) + Web Speech API (built-in, no CDN)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> extend L5 with a humidity line, dual axes and a voice alert button. · <strong>目標（10分鐘）：</strong>用濕度線、雙Y軸和語音警報按鈕擴展L5。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;ISS Multi-Sensor Monitor 🚀&lt;/title&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; background:#0f172a; color:#e2e8f0;
+         max-width:750px; margin:2rem auto; padding:1rem; }
+  h2 { color:#60a5fa; }
+  button { background:#1e40af; color:#fff; border:0; padding:0.5rem 1.2rem;
+           border-radius:8px; cursor:pointer; margin:0.5rem 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🛰 ISS Multi-Sensor Alert System&lt;/h2&gt;
+&lt;canvas id="chart" height="220"&gt;&lt;/canvas&gt;
+&lt;button onclick="readAlert()"&gt;🔊 Read Anomaly Alert&lt;/button&gt;
+&lt;script&gt;
+const hours = ['06:00','07:00','08:00','09:00','10:00','11:00',
+               '12:00','13:00','14:00','15:00'];
+const temps    = [21.4, 21.6, 22.0, 21.9, 22.3, 29.8, 22.1, 21.8, 20.1, 21.5];
+const humidity = [45,   46,   47,   46,   48,   52,   47,   44,   43,   45];
+
+const UPPER_TEMP = 25.0;
+const ptColors = temps.map(t =&gt; t &gt; UPPER_TEMP ? '#f43f5e' : '#60a5fa');
+
+new Chart(document.getElementById('chart'), {
+  type: 'line',
+  data: {
+    labels: hours,
+    datasets: [
+      { label:'Temperature (°C)', data:temps,
+        borderColor:'#60a5fa', backgroundColor:'rgba(96,165,250,0.08)',
+        fill:true, tension:0.3,
+        pointBackgroundColor:ptColors, pointRadius:7, yAxisID:'y' },
+      { label:'Humidity (%)', data:humidity,
+        borderColor:'#a78bfa', borderDash:[4,2],
+        fill:false, tension:0.3, pointRadius:4, yAxisID:'y2' },
+      { label:'Temp limit 25°C', data:Array(10).fill(UPPER_TEMP),
+        borderColor:'#f43f5e', borderDash:[6,4], pointRadius:0,
+        fill:false, yAxisID:'y' },
+    ]
+  },
+  options: {
+    plugins: { legend:{ labels:{ color:'#e2e8f0' } } },
+    scales: {
+      x:  { ticks:{ color:'#94a3b8' } },
+      y:  { type:'linear', position:'left',  ticks:{ color:'#94a3b8' }, min:19, max:32,
+            title:{ display:true, text:'°C', color:'#94a3b8' } },
+      y2: { type:'linear', position:'right', ticks:{ color:'#94a3b8' }, min:35, max:60,
+            title:{ display:true, text:'%',  color:'#94a3b8' },
+            grid:{ drawOnChartArea:false } }
+    }
+  }
+});
+
+function readAlert() {
+  const utt = new SpeechSynthesisUtterance(
+    "Warning: temperature spike detected at 11:00 hours. Reading: 29.8 degrees Celsius." +
+    " Above upper limit of 25 degrees. Please investigate cabin heating system.");
+  speechSynthesis.speak(utt);
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. Can you see both the temperature (solid) and humidity (dashed) lines?</li><li>Click Read Anomaly Alert — the browser speaks the warning.</li><li>Edit UPPER_TEMP from 25.0 to 22.5. How many temperature points are now 'anomalous'? Is this threshold too sensitive?</li><li>Add a third reading at '18:00' to both arrays (temp: 21.8, humidity: 46). How does the chart update?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><p>To add more data points: add '18:00' to <code>hours</code>, 21.8 to <code>temps</code>, and 46 to <code>humidity</code>. The chart updates automatically because it reads from the arrays.</p></div></details>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l6-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'distribution shift' mean for an AI anomaly detection system?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The chart data points shift horizontally when new data arrives.</button>
+<button class="opt-btn" data-opt="b" type="button">The system encounters new sensor patterns outside its training data, causing false alarms or missed anomalies.</button>
+<button class="opt-btn" data-opt="c" type="button">The AI automatically resets its alert thresholds when it detects a shift.</button>
+<button class="opt-btn" data-opt="d" type="button">The sensor hardware physically moves to a different position.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! If a space station's normal operating conditions change (e.g., different mission phase, different crew activities), an AI trained on old 'normal' data may flag normal new patterns as anomalies — distribution shift." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l6-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — AI anomaly detection can completely replace human monitoring of spacecraft life support systems.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI anomaly detection assists human monitoring — it cannot replace the contextual judgment, accountability and decision-making authority of human engineers for life-critical systems." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l6-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'distribution shift' mean for an AI anomaly detection system?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The chart data points shift horizontally when new data arrives.</button>
+<button class="opt-btn" data-opt="b" type="button">The system encounters new sensor patterns outside its training data, causing false alarms or missed anomalies.</button>
+<button class="opt-btn" data-opt="c" type="button">The AI automatically resets its alert thresholds when it detects a shift.</button>
+<button class="opt-btn" data-opt="d" type="button">The sensor hardware physically moves to a different position.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! If a space station's normal operating conditions change (e.g., different mission phase, different crew activities), an AI trained on old 'normal' data may flag normal new patterns as anomalies — distribution shift." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l6-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — AI anomaly detection can completely replace human monitoring of spacecraft life support systems.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI anomaly detection assists human monitoring — it cannot replace the contextual judgment, accountability and decision-making authority of human engineers for life-critical systems." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="sensor-data-charts.html">Previous</a>
+    <a class="next" href="ai-bias-fairness.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

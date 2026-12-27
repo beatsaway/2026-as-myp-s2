@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How AI Sees: Computer Vision Concepts — Year 7</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="lesson-title">How AI Sees: Computer Vision Concepts</span>
+  <span class="lesson-num">Lesson 6 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Images Are Numbers</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>How AI Sees: Computer Vision Concepts</h2>
+<p class="lesson-sub">Images are just grids of numbers — how a neural network learns to find patterns in them</p>
+<span class="tool-pill">🛠 No code this lesson — pixilart.com for pixel art activity</span>
+<p><a href="https://www.pixilart.com/draw" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>Every image is a grid of pixels. Each pixel stores three numbers: Red, Green, Blue brightness (0–255). A 100×100 image is 100×100×3 = 30,000 numbers. A neural network processes all those numbers to match patterns learned from millions of training examples.</p>
+<p><strong>EDB Strand:</strong> AI Literacy — How AI Works</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain that an image is stored as a grid of RGB pixel values (numbers, not meaning).</li><li>Calculate how many numbers are needed to store a small image.</li><li>Describe the ML training process: labelled examples → model learns weights → inference.</li><li>Explain what a 'confidence score' means and why it is not a guarantee of correctness.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-ai-computer-vision-concepts">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Every image is a grid of pixels.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Images Are Numbers</h2>
+<figure class="figure"><img alt="Astronaut working on a laptop aboard the ISS" loading="lazy" src="../../assets/images/v4/astronaut-laptop.jpg" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto"><figcaption class="img-cap">An astronaut on the ISS — to the computer, this photo is just millions of numbers. (NASA)</figcaption></figure><p>Your phone camera doesn't 'see' the world. It measures brightness: for every tiny spot (pixel), it records how much red, green, and blue light is there, as a number from 0 (none) to 255 (maximum).</p><div class="table-wrap"><table class="data-table"><caption>Table 1. How image size translates to raw numbers.</caption><thead><tr><th scope="col">Image size</th><th scope="col">Pixels</th><th scope="col">Numbers stored (×3 for RGB)</th></tr></thead><tbody><tr><td>4×4</td><td>16</td><td>48</td></tr>
+<tr><td>100×100</td><td>10,000</td><td>30,000</td></tr>
+<tr><td>1920×1080 (HD)</td><td>2,073,600</td><td>6,220,800</td></tr>
+<tr><td>4000×3000 (phone)</td><td>12,000,000</td><td>36,000,000</td></tr></tbody></table></div><div class="callout callout-key"><p class="callout-title">How a neural network learns · 神經網絡如何學習</p><ol>
+                <li><strong>Collect:</strong> gather millions of labelled images (e.g., 10,000 photos of dogs, each tagged 'dog').</li>
+                <li><strong>Train:</strong> show the network each image. Compare its guess to the label. Adjust millions of internal numbers (weights) to reduce the error. Repeat millions of times.</li>
+                <li><strong>Deploy (inference):</strong> give the trained model a new image — it outputs a label + a confidence score (0–1).</li>
+              </ol></div><p>A confidence score of 0.87 means the model estimates 87% probability — not a guarantee. It can still be wrong, especially if the image looks unusual or lighting is bad.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y7l6-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does each pixel in a colour image store?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A colour name like 'red' or 'blue'.</button>
+<button class="opt-btn" data-opt="b" type="button">Red, Green, Blue brightness values (each 0–255).</button>
+<button class="opt-btn" data-opt="c" type="button">A single number from 0 to 10.</button>
+<button class="opt-btn" data-opt="d" type="button">The GPS coordinates of where the photo was taken.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Each pixel stores three numbers: Red, Green and Blue brightness, each from 0 to 255. This RGB system can represent over 16 million different colours." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Pixel Art — Count the Numbers</h2>
+<span class="tool-pill">🛠 pixilart.com (free online pixel editor) — no install</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> draw a mini spacecraft in a pixel editor, then calculate how many numbers store your image. No coding this lesson — just explore! · <strong>目標（10分鐘）：</strong>在像素編輯器中繪製一個迷你太空船，然後計算儲存你的圖像需要多少個數字。這節課不寫程式——只是探索！</p><ol><li>Go to <a href="https://www.pixilart.com/draw" target="_blank">pixilart.com/draw</a> (free, no account needed).</li><li>Set the canvas to 16×16 pixels (top-left settings). Draw a simple spacecraft or rocket shape.</li><li>Count: width × height × 3 (for R, G, B). How many numbers does your image need?</li><li>What if you drew it at 100×100 pixels? Calculate the number count.</li><li>On paper (or in a text file) write: 'My 16×16 drawing needs ___ numbers. A 100×100 version needs ___ numbers.'</li></ol><div class="callout callout-key"><p class="callout-title">Discussion · 討論</p><p>When COCO-SSD (the AI model you will run in L7) looks at your webcam image (640×480 pixels), it is processing 640×480×3 = 921,600 numbers — 30 times per second! That is 27 million number operations every second, just for one webcam feed.</p></div>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y7l6-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does each pixel in a colour image store?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A colour name like 'red' or 'blue'.</button>
+<button class="opt-btn" data-opt="b" type="button">Red, Green, Blue brightness values (each 0–255).</button>
+<button class="opt-btn" data-opt="c" type="button">A single number from 0 to 10.</button>
+<button class="opt-btn" data-opt="d" type="button">The GPS coordinates of where the photo was taken.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Each pixel stores three numbers: Red, Green and Blue brightness, each from 0 to 255. This RGB system can represent over 16 million different colours." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y7l6-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A computer vision model 'sees' images the same way humans do — by understanding the meaning of objects.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A CV model processes pixel numbers and matches statistical patterns. It has no concept of meaning. It can detect a cat without knowing what a cat is — it just knows these pixel patterns are labelled 'cat'." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y7l6-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does each pixel in a colour image store?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A colour name like 'red' or 'blue'.</button>
+<button class="opt-btn" data-opt="b" type="button">Red, Green, Blue brightness values (each 0–255).</button>
+<button class="opt-btn" data-opt="c" type="button">A single number from 0 to 10.</button>
+<button class="opt-btn" data-opt="d" type="button">The GPS coordinates of where the photo was taken.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Each pixel stores three numbers: Red, Green and Blue brightness, each from 0 to 255. This RGB system can represent over 16 million different colours." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y7l6-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A computer vision model 'sees' images the same way humans do — by understanding the meaning of objects.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A CV model processes pixel numbers and matches statistical patterns. It has no concept of meaning. It can detect a cat without knowing what a cat is — it just knows these pixel patterns are labelled 'cat'." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="qr-codes-data-encoding.html">Previous</a>
+    <a class="next" href="ai-object-detection-live.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

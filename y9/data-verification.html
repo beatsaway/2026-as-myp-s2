@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Verification: Trust But Verify — Year 9</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 9 · Space AI & Data Scientist</span>
+  <span class="lesson-title">Data Verification: Trust But Verify</span>
+  <span class="lesson-num">Lesson 2 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Why Verify? The Four C</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Data Verification: Trust But Verify</h2>
+<p class="lesson-sub">Before feeding data to AI, verify it — range checks, freshness checks, missing-field checks</p>
+<span class="tool-pill">🛠 Fetch API (built-in) + pure JavaScript verification logic</span>
+<p><a href="https://api.wheretheiss.at/v1/satellites/25544" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>Before feeding data to AI, you must verify it. Verification means checking: is the value in a valid range? Is the data fresh (not stale)? Are there missing fields? Bad data → bad AI decisions. Verification is a human engineering responsibility — AI cannot self-diagnose bad inputs.</p>
+<p><strong>EDB Strand:</strong> E1 Computer Networks · K16 Information Processing · K2 Programming Concepts</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain why data verification is essential before feeding data into an AI system.</li><li>Write range-check logic for ISS altitude, velocity and coordinates.</li><li>Implement a data-freshness check using the API timestamp.</li><li>Explain why a 60-second-old ISS position is dangerous for AI collision prediction.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-data-verification">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Before feeding data to AI, you must verify it.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Why Verify? The Four Checks</h2>
+<div class="callout callout-info"><p class="callout-title">Quick Recap · 快速回顧</p><p>In L1 you built a live ISS tracker using the Fetch API. You saw how JSON data flows from sensor to screen. Now: what if the data is wrong? This lesson adds a <strong>verification layer</strong> — the essential step before any AI processes the data.</p></div><p>Verification is systematic sanity-checking of incoming data. There are four types of check every data pipeline should perform:</p><div class="table-wrap"><table class="data-table"><caption>Table 1. Four types of data verification.</caption><thead><tr><th scope="col">Check type</th><th scope="col">What it tests</th><th scope="col">ISS example</th></tr></thead><tbody><tr><td>Range check</td><td>Is the value within physically possible limits?</td><td>Altitude 370–460 km; velocity 26 000–29 000 km/h</td></tr>
+<tr><td>Freshness check</td><td>Is the timestamp recent enough to be useful?</td><td>Timestamp within last 60 seconds</td></tr>
+<tr><td>Completeness check</td><td>Are all required fields present?</td><td>latitude, longitude, altitude, velocity all exist</td></tr>
+<tr><td>Consistency check</td><td>Do values agree with each other?</td><td>Altitude of 400 km should match orbital period of ~92 min</td></tr></tbody></table></div><div class="callout callout-warn"><p class="callout-title">Why stale data is dangerous · 為甚麼過時數據很危險</p><p>The ISS moves at <strong>7.7 km/s</strong>. A position timestamp that is 60 seconds old means the ISS has since moved <strong>462 km</strong>. An AI collision prediction system using that position would be making decisions based on where the ISS <em>was</em>, not where it <em>is</em>. This could cause a false 'all clear' or a missed collision warning.</p></div><p>Verification is not about distrusting the API provider. Even reliable APIs can have sensor faults, transmission delays, or server issues. Verification is defensive engineering — assume things can go wrong.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="a" id="sec-data-verification-0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
+    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>ISS Tracker with Live Verification Panel</h2>
+<span class="tool-pill">🛠 Fetch API + pure JavaScript verification logic (no CDN needed)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> extend the L1 tracker with a verification panel. Each check shows a green ✓ or red ✗ with the reason. · <strong>目標（10分鐘）：</strong>用驗證面板擴展L1的追蹤器。每項檢查顯示綠色✓或紅色✗及原因。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;ISS Tracker + Verification 🚀&lt;/title&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; max-width:620px; margin:2rem auto; padding:1rem;
+         background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  .card { background:#1e293b; border-radius:12px; padding:1rem; margin:0.75rem 0; }
+  .row  { display:flex; justify-content:space-between; padding:0.3rem 0;
+          border-bottom:1px solid #334155; font-size:0.9rem; }
+  .ok   { color:#34d399; }
+  .warn { color:#fbbf24; font-weight:600; }
+  .err  { color:#ef4444; font-weight:700; }
+  #status { color:#94a3b8; font-size:0.85rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🛰 ISS Live Data + Verification&lt;/h2&gt;
+&lt;p id="status"&gt;Loading…&lt;/p&gt;
+&lt;div class="card" id="data"&gt;&lt;/div&gt;
+&lt;h3&gt;🔍 Verification Checks&lt;/h3&gt;
+&lt;div class="card" id="verify"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+function row(label, value, cls='') {
+  return `&lt;div class="row"&gt;&lt;span&gt;${label}&lt;/span&gt;&lt;span class="${cls}"&gt;${value}&lt;/span&gt;&lt;/div&gt;`;
+}
+
+function check(label, value, min, max) {
+  if (value === undefined || value === null)
+    return row(label, '✗ MISSING FIELD', 'err');
+  if (value &lt; min || value &gt; max)
+    return row(label, `✗ OUT OF RANGE: ${value.toFixed(2)} (expected ${min}–${max})`, 'err');
+  return row(label, '✓ OK: ' + value.toFixed(2), 'ok');
+}
+
+async function fetchISS() {
+  try {
+    const r = await fetch('https://api.wheretheiss.at/v1/satellites/25544');
+    const d = await r.json();
+    const ageSeconds = Math.round(Date.now() / 1000 - d.timestamp);
+    document.getElementById('status').textContent =
+      'Updated: ' + new Date(d.timestamp * 1000).toLocaleTimeString() +
+      ' (' + ageSeconds + 's ago)';
+    document.getElementById('data').innerHTML =
+      row('Latitude',   d.latitude.toFixed(4)  + '°') +
+      row('Longitude',  d.longitude.toFixed(4) + '°') +
+      row('Altitude',   d.altitude.toFixed(1)  + ' km') +
+      row('Velocity',   d.velocity.toFixed(0)  + ' km/h') +
+      row('Visibility', d.visibility);
+    document.getElementById('verify').innerHTML =
+      '&lt;strong&gt;Range checks:&lt;/strong&gt;' +
+      check('Latitude',          d.latitude,  -90,   90) +
+      check('Longitude',         d.longitude, -180, 180) +
+      check('Altitude (km)',     d.altitude,  370,  460) +
+      check('Velocity (km/h)',   d.velocity,  26000, 29000) +
+      '&lt;strong style="display:block;margin-top:0.5rem"&gt;Freshness check:&lt;/strong&gt;' +
+      (ageSeconds &gt; 60
+        ? row('Data age', `✗ STALE: ${ageSeconds}s old — ISS has moved ~${(ageSeconds*7.7).toFixed(0)} km since`, 'err')
+        : row('Data age', `✓ Fresh: ${ageSeconds}s`, 'ok'));
+  } catch(e) {
+    document.getElementById('status').textContent = '⚠ API error: ' + e.message;
+  }
+}
+
+fetchISS();
+setInterval(fetchISS, 5000);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Run the page. Are all verification checks green? If not — which one is yellow or red?</li><li>To simulate a range failure: temporarily change the min altitude check from 370 to 500 (pretending 500 km is the minimum). The check turns red — why does this make the verification useful even when the actual data is fine?</li><li>What would happen if the API's server clock was 90 seconds slow? Which check would trigger? What would an AI relying on this data do wrong?</li><li>Add a new check: <code>check('Latitude abs', Math.abs(d.latitude), 0, 51.6)</code> — the ISS orbital inclination is 51.6°, so latitude should never exceed ±51.6°. Does it pass?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul>
+              <li>The ISS orbital inclination is 51.6° — it never flies directly over the poles. So |latitude| > 51.6 would indicate a data error.</li>
+              <li>A server clock 90 seconds slow means every timestamp is 90s in the past — your freshness check would immediately flag STALE on every request.</li>
+              <li>Setting a tighter minimum (500 km) is useful during mission planning when the target orbit IS 500 km. Thresholds must match the specific mission parameters.</li>
+            </ul></div></details>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+
+
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="interactive-check mc-exercise">
+    <h4 class="check-title">Why is a timestamp that is 60 seconds old dangerous for an AI collision prediction system using ISS data? · 為甚麼60秒前的時間戳對使用ISS數據的AI碰撞預測系統是危險的？</h4>
+    <div class="mc-options">
+      <label class="mc-option"><input type="radio" name="q-y9l2-mc" value="1"><span class="mc-text">Because the data file is too large to process in time.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l2-mc" value="2"><span class="mc-text">Because the ISS has moved approximately 462 km since the data was recorded — the position is useless for real-time prediction.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l2-mc" value="3"><span class="mc-text">Because 60 seconds is longer than the API's cache time.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l2-mc" value="4"><span class="mc-text">Because timestamps older than 30 seconds are automatically deleted by the server.</span></label>
+    </div>
+    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l2-mc', 2)">Check Answer · 檢查答案</button>
+    <div class="check-feedback" id="q-y9l2-mc-feedback" hidden></div>
+    <p class="quiz-explain"><strong>Why:</strong> The ISS moves at 7.7 km/s. After 60 seconds it has travelled 7.7 × 60 = 462 km. A collision-prediction AI using that position would be working from a location nearly 500 km from the ISS's actual current position.</p>
+  </div>
+<div class="interactive-check tf-exercise">
+    <h4 class="check-title">True or False? · 判斷對錯</h4>
+    <p class="tf-statement">AI models can automatically detect and reject bad input data without any explicit verification logic. · AI模型無需任何明確的驗證邏輯就能自動檢測並拒絕壞的輸入數據。</p>
+    <div class="tf-options">
+      <label class="tf-option"><input type="radio" name="q-y9l2-tf" value="true"><span class="tf-text">True · 對</span></label>
+      <label class="tf-option"><input type="radio" name="q-y9l2-tf" value="false"><span class="tf-text">False · 錯</span></label>
+    </div>
+    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l2-tf', false)">Check Answer · 檢查答案</button>
+    <div class="check-feedback" id="q-y9l2-tf-feedback" hidden></div>
+    <p class="quiz-explain"><strong>Why:</strong> AI models process whatever data they receive. Without explicit verification checks (range tests, freshness checks, etc.) written by a human engineer, bad data passes through and produces bad outputs.</p>
+  </div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="live-data-apis.html">Previous</a>
+    <a class="next" href="transformers-concepts.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

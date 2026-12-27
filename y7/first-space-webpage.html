@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your First Space Webpage — Year 7</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="lesson-title">Your First Space Webpage</span>
+  <span class="lesson-num">Lesson 1 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">What Is HTML?</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Your First Space Webpage</h2>
+<p class="lesson-sub">Every website is a text file — write one in 10 minutes</p>
+<span class="tool-pill">🛠 Pure HTML (no CDN, no install)</span>
+
+<h3>Big Idea</h3>
+<p>Every website is just a text file saved with a .html extension. The browser reads special tags (like &lt;h1&gt; for headings, &lt;p&gt; for paragraphs) and decides how to display them. You do not need any special software — just Notepad and Chrome.</p>
+<p><strong>EDB Strand:</strong> K1 Computer Systems · K16 Information Processing</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain what HTML tags are and how a browser uses them.</li><li>Write a valid HTML page with a heading, paragraph and image.</li><li>Save the file as .html and open it in a browser.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-first-space-webpage">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Every website is just a text file saved with a .html extension.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>What Is HTML?</h2>
+<p>HTML stands for <strong>HyperText Markup Language</strong>. It is the language every webpage is written in. HTML uses <strong>tags</strong> — words inside angle brackets — to tell the browser how to display content.</p><div class="table-wrap"><table class="data-table"><caption>Table 1. Common HTML tags.</caption><thead><tr><th scope="col">Tag</th><th scope="col">What it does</th><th scope="col">Example</th></tr></thead><tbody><tr><td><code>&lt;h1&gt;</code></td><td>Big heading (most important)</td><td><code>&lt;h1&gt;Artemis Mission&lt;/h1&gt;</code></td></tr>
+<tr><td><code>&lt;p&gt;</code></td><td>Paragraph of text</td><td><code>&lt;p&gt;Hello, space!&lt;/p&gt;</code></td></tr>
+<tr><td><code>&lt;img&gt;</code></td><td>Display an image</td><td><code>&lt;img src="photo.jpg" alt="rocket"&gt;</code></td></tr>
+<tr><td><code>&lt;a&gt;</code></td><td>Hyperlink to another page</td><td><code>&lt;a href="nasa.gov"&gt;NASA&lt;/a&gt;</code></td></tr>
+<tr><td><code>&lt;strong&gt;</code></td><td>Bold text</td><td><code>&lt;strong&gt;Important!&lt;/strong&gt;</code></td></tr></tbody></table></div><div class="callout callout-key"><p class="callout-title">Every HTML file has the same skeleton · 每個HTML文件都有相同的骨架</p><pre><code>&lt;!DOCTYPE html&gt;      ← tells browser: this is HTML5
+&lt;html lang="en"&gt;    ← the whole page lives here
+  &lt;head&gt;           ← invisible settings (title, CSS links)
+    &lt;title&gt;My Page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;           ← everything the user SEES goes here
+    &lt;h1&gt;Hello!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p>Tags come in pairs: an opening tag <code>&lt;h1&gt;</code> and a closing tag <code>&lt;/h1&gt;</code>. Everything between them is affected by the tag.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y7l1-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which HTML tag creates a large heading?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button"><code>&lt;p&gt;</code> — paragraph tag</button>
+<button class="opt-btn" data-opt="b" type="button"><code>&lt;h1&gt;</code> — heading level 1</button>
+<button class="opt-btn" data-opt="c" type="button"><code>&lt;img&gt;</code> — image tag</button>
+<button class="opt-btn" data-opt="d" type="button"><code>&lt;a&gt;</code> — link tag</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! &lt;h1&gt; is the largest heading tag. h1 through h6 are available, with h1 being most important and largest." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Build a Space Mission Page</h2>
+<span class="tool-pill">🛠 Pure HTML — just Notepad (or any text editor) + Chrome</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> copy the starter code, edit it with your mission details, open in Chrome. · <strong>目標（10分鐘）：</strong>複製起始程式碼，用你的任務詳情編輯，在Chrome中開啟。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;My Space Mission&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Artemis III — Humans Return to the Moon&lt;/h1&gt;
+&lt;p&gt;Artemis III will land the first woman and next man on the Moon,
+   near the lunar south pole, in the mid-2020s.&lt;/p&gt;
+&lt;img src="https://www.nasa.gov/wp-content/uploads/2023/09/artemis-logo.png"
+     alt="Artemis mission logo" width="200"&gt;
+&lt;h2&gt;Why This Mission Matters&lt;/h2&gt;
+&lt;p&gt;The lunar south pole has &lt;strong&gt;water ice&lt;/strong&gt; that future
+   astronauts could use for drinking water and rocket fuel.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://www.nasa.gov/humans-in-space/artemis/"&gt;Learn more at NASA →&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Open Notepad (Windows) or TextEdit (Mac — use Format → Make Plain Text).</li><li>Copy the code above, paste it, save as <code>my-mission.html</code>.</li><li>Double-click the file — Chrome should open and display your page.</li><li>Change the heading, paragraph text and image to a different mission you like (try Tiangong, Webb Telescope, Voyager, etc.).</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul><li>If the image doesn't show, check the URL is correct and you have internet.</li><li>Try adding a second <code>&lt;h2&gt;</code> heading and another <code>&lt;p&gt;</code> below it.</li></ul></div></details>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y7l1-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which HTML tag creates a large heading?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button"><code>&lt;p&gt;</code> — paragraph tag</button>
+<button class="opt-btn" data-opt="b" type="button"><code>&lt;h1&gt;</code> — heading level 1</button>
+<button class="opt-btn" data-opt="c" type="button"><code>&lt;img&gt;</code> — image tag</button>
+<button class="opt-btn" data-opt="d" type="button"><code>&lt;a&gt;</code> — link tag</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! &lt;h1&gt; is the largest heading tag. h1 through h6 are available, with h1 being most important and largest." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y7l1-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A web browser reads HTML tags to decide how to display a page.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The browser's job is to parse HTML tags and render them visually. That is exactly what happens when you open a .html file." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y7l1-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which HTML tag creates a large heading?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button"><code>&lt;p&gt;</code> — paragraph tag</button>
+<button class="opt-btn" data-opt="b" type="button"><code>&lt;h1&gt;</code> — heading level 1</button>
+<button class="opt-btn" data-opt="c" type="button"><code>&lt;img&gt;</code> — image tag</button>
+<button class="opt-btn" data-opt="d" type="button"><code>&lt;a&gt;</code> — link tag</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! &lt;h1&gt; is the largest heading tag. h1 through h6 are available, with h1 being most important and largest." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y7l1-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A web browser reads HTML tags to decide how to display a page.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The browser's job is to parse HTML tags and render them visually. That is exactly what happens when you open a .html file." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    
+    <a class="next" href="css-style-space-page.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

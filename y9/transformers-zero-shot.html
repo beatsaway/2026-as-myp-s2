@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural AI in the Browser: Run It — Year 9</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 9 · Space AI & Data Scientist</span>
+  <span class="lesson-title">Neural AI in the Browser: Run It</span>
+  <span class="lesson-num">Lesson 4 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Zero-Shot Classificati</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Neural AI in the Browser: Run It</h2>
+<p class="lesson-sub">Run a state-of-the-art AI model locally — zero-shot text classification with Transformers.js</p>
+<span class="tool-pill">🛠 Transformers.js v3 (HuggingFace, jsDelivr CDN, WASM)</span>
+<p><a href="https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>Zero-shot classification: a model classifies text into categories it was never specifically trained on, using general language understanding. First run downloads ~90 MB model — works offline afterwards. The model always assigns scores to ALL labels — it cannot say 'I don't know', so absurd labels still get non-zero scores.</p>
+<p><strong>EDB Strand:</strong> K2 Programming Concepts · AI Literacy (zero-shot classification, WASM inference)</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain what zero-shot classification is and how it differs from supervised ML.</li><li>Use Transformers.js to run zero-shot classification in the browser with no training data.</li><li>Demonstrate that a zero-shot model always distributes probability — it cannot abstain.</li><li>Identify one case where zero-shot classification gives a wrong or surprising result and explain why.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-transformers-zero-shot">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Zero-shot classification: a model classifies text into categories it was never specifically trained on, using general language understanding.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Zero-Shot Classification Explained</h2>
+<div class="callout callout-info"><p class="callout-title">Quick Recap · 快速回顧</p><p>In Y7–Y8 you used supervised models (Teachable Machine, COCO-SSD) trained on specific classes with labelled examples. <strong>Zero-shot</strong> means the model was <em>never shown examples of your specific task</em> — it uses general language understanding built from billions of text tokens.</p></div><p>Zero-shot classification works by converting both the input text and the candidate labels into <strong>embeddings</strong> — vectors of numbers representing meaning — and measuring how similar they are. The label with the highest similarity score wins.</p><div class="table-wrap"><table class="data-table"><caption>Table 1. Supervised classification vs zero-shot classification.</caption><thead><tr><th scope="col">Feature</th><th scope="col">Teachable Machine (supervised)</th><th scope="col">Transformers.js zero-shot</th></tr></thead><tbody><tr><td>Training required?</td><td>Yes — you provide labelled examples</td><td>No — model already trained on broad text</td></tr>
+<tr><td>Accuracy on your task</td><td>High (if well-labelled)</td><td>Moderate — no task-specific examples</td></tr>
+<tr><td>Can handle new categories?</td><td>No — retrain needed</td><td>Yes — just add a new label string</td></tr>
+<tr><td>Download size</td><td>Small (~1 MB)</td><td>Large (~90 MB first time)</td></tr>
+<tr><td>Works offline?</td><td>Yes, after export</td><td>Yes, after first download</td></tr></tbody></table></div><div class="callout callout-warn"><p class="callout-title">⚠ Important limitation · 重要限制</p><p>A zero-shot model <strong>cannot abstain</strong>. It always distributes 100% of probability across your labels. If you give it nonsensical labels ('pizza delivery'), it still assigns a non-zero score. Zero-shot outputs must always be reviewed by a human — never trusted blindly.</p></div><p>Note: this lesson requires patience — the first run downloads ~90 MB. After that it works offline. Use Chrome or Edge (best WebAssembly support). Firefox also works.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="a" id="sec-transformers-zero-shot-0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
+    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Space Mission Zero-Shot Classifier</h2>
+<span class="tool-pill">🛠 Transformers.js v3 via CDN (loads ~90 MB on first run, then offline)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> run zero-shot classification on space mission descriptions. Add 'pizza delivery' to labels and observe the result — this reveals a critical AI limitation. · <strong>目標（10分鐘）：</strong>對太空任務描述進行零樣本分類。將「披薩外賣」添加到標籤中並觀察結果——這揭示了一個關鍵的AI限制。</p><p><em>⏳ First run downloads ~90 MB model — be patient! Works offline afterwards. Chrome/Edge recommended.</em></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Mission Classifier — Zero-Shot 🚀&lt;/title&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; max-width:650px; margin:2rem auto; padding:1rem;
+         background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  textarea,input[type=text] { width:100%; padding:0.6rem; border-radius:8px; border:1px solid #334155;
+    background:#1e293b; color:#e2e8f0; font-size:0.9rem; box-sizing:border-box; }
+  button { background:#1e40af; color:#fff; border:0; padding:0.6rem 1.4rem;
+           border-radius:8px; cursor:pointer; margin-top:0.5rem; }
+  .bar-wrap { margin:0.4rem 0; }
+  .bar-label { display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:2px; }
+  .bar { height:14px; border-radius:5px; background:#60a5fa; transition:width 0.4s; min-width:4px; }
+  #status { color:#94a3b8; font-size:0.85rem; margin:0.5rem 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🛰 Space Mission Classifier (Zero-Shot)&lt;/h2&gt;
+&lt;p&gt;Describe a space mission. The AI classifies it without being trained on space data.&lt;/p&gt;
+&lt;textarea id="text" rows="3"&gt;A spacecraft carrying a 6-person crew launches to the ISS to conduct microgravity experiments and repair solar panels.&lt;/textarea&gt;
+&lt;label style="display:block;margin:0.5rem 0 0.2rem"&gt;Categories (comma-separated):&lt;/label&gt;
+&lt;input id="labels" type="text" value="crewed mission, robotic mission, observation satellite, navigation satellite, Mars mission"&gt;
+&lt;button id="btn" onclick="classify()"&gt;🔍 Classify Mission&lt;/button&gt;
+&lt;p id="status"&gt;Model not loaded. Click Classify to start (downloads ~90 MB once).&lt;/p&gt;
+&lt;div id="results"&gt;&lt;/div&gt;
+
+&lt;script type="module"&gt;
+import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js';
+let classifier = null;
+
+window.classify = async function() {
+  const btn = document.getElementById('btn');
+  const statusEl = document.getElementById('status');
+  btn.disabled = true;
+  if (!classifier) {
+    statusEl.textContent = '⏳ Downloading model (~90 MB, one-time)…';
+    try {
+      classifier = await pipeline('zero-shot-classification', 'Xenova/mobilebert-uncased-mnli');
+      statusEl.textContent = '✅ Model ready';
+    } catch(e) {
+      statusEl.textContent = '⚠ Load error: ' + e.message;
+      btn.disabled = false; return;
+    }
+  }
+  const text = document.getElementById('text').value;
+  const labels = document.getElementById('labels').value.split(',').map(s =&gt; s.trim()).filter(Boolean);
+  statusEl.textContent = '⏳ Classifying…';
+  const result = await classifier(text, labels);
+  statusEl.textContent = '✅ Done. Top label: ' + result.labels[0];
+  document.getElementById('results').innerHTML = result.labels.map((label, i) =&gt; `
+    &lt;div class="bar-wrap"&gt;
+      &lt;div class="bar-label"&gt;
+        &lt;span&gt;${label}&lt;/span&gt;
+        &lt;span&gt;${(result.scores[i]*100).toFixed(1)}%&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="bar" style="width:${Math.max(result.scores[i]*100,1).toFixed(1)}%"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  `).join('');
+  btn.disabled = false;
+};
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. Click Classify — wait for the model to download (once only). Does it correctly identify 'crewed mission'?</li><li>Change the description to: 'A Mars rover searches for signs of past microbial life using ground-penetrating radar.' Does it pick 'robotic mission' or 'Mars mission'? Why might it split confidence between them?</li><li>Add <strong>pizza delivery</strong> to the labels list. What score does it receive? What does this tell you about zero-shot models?</li><li>Try two labels with similar meanings: 'crewed mission' and 'human spaceflight'. How does the model split the score? What does this reveal about how it understands language?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul>
+              <li>'pizza delivery' will get a small but non-zero score (typically 1–5%). The model distributes 100% of probability across all labels — it cannot say 'none of these fit.'</li>
+              <li>When two labels are semantically close ('robotic mission' vs 'Mars mission') the model may split confidence. Both describe the same event from different angles.</li>
+              <li>This shows zero-shot classification should never be used for high-stakes autonomous decisions without human review. It is a helpful first-pass filter, not a final decision.</li>
+            </ul></div></details>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+
+
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="interactive-check mc-exercise">
+    <h4 class="check-title">What is 'zero-shot classification' in the context of AI? · 在AI的背景下，甚麼是「零樣本分類」？</h4>
+    <div class="mc-options">
+      <label class="mc-option"><input type="radio" name="q-y9l4-mc" value="1"><span class="mc-text">A model that always returns 0% confidence for all labels.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l4-mc" value="2"><span class="mc-text">Classifying text into novel categories using general language understanding, with no task-specific training examples.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l4-mc" value="3"><span class="mc-text">A model trained on exactly zero examples that learns from scratch at runtime.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l4-mc" value="4"><span class="mc-text">A type of classification that only works for binary (yes/no) decisions.</span></label>
+    </div>
+    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l4-mc', 2)">Check Answer · 檢查答案</button>
+    <div class="check-feedback" id="q-y9l4-mc-feedback" hidden></div>
+    <p class="quiz-explain"><strong>Why:</strong> Zero-shot classification uses a pre-trained model's general language understanding to classify text into categories it has never seen specific examples of. The model uses semantic similarity between text and label descriptions.</p>
+  </div>
+<div class="interactive-check tf-exercise">
+    <h4 class="check-title">True or False? · 判斷對錯</h4>
+    <p class="tf-statement">After the first download, Transformers.js models work without internet — the model is cached in the browser. · 首次下載後，Transformers.js 模型無需互聯網即可工作——模型緩存在瀏覽器中。</p>
+    <div class="tf-options">
+      <label class="tf-option"><input type="radio" name="q-y9l4-tf" value="true"><span class="tf-text">True · 對</span></label>
+      <label class="tf-option"><input type="radio" name="q-y9l4-tf" value="false"><span class="tf-text">False · 錯</span></label>
+    </div>
+    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l4-tf', true)">Check Answer · 檢查答案</button>
+    <div class="check-feedback" id="q-y9l4-tf-feedback" hidden></div>
+    <p class="quiz-explain"><strong>Why:</strong> Transformers.js caches downloaded models in the browser's cache storage. After the initial ~90 MB download, subsequent runs load from cache and work fully offline.</p>
+  </div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="transformers-concepts.html">Previous</a>
+    <a class="next" href="prompt-engineering.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

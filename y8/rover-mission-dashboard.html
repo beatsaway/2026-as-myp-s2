@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rover Mission Dashboard — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">Rover Mission Dashboard</span>
+  <span class="lesson-num">Lesson 11 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">What Makes a Good Miss</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Rover Mission Dashboard</h2>
+<p class="lesson-sub">Animated multi-sensor chart · Colour-coded status lights · Voice readout</p>
+<span class="tool-pill">🛠 Chart.js v4 (CDN) + Web Speech API (built-in)</span>
+
+<h3>Big Idea</h3>
+<p>Mission control dashboards combine multiple CDN-loaded visualisation tools, built-in browser APIs and event-driven logic. Building one integrates all Y8 skills: data processing (K16), programming (K2), I/O (K1) and network-loaded resources (E1).</p>
+<p><strong>EDB Strand:</strong> K16 · K2 · K1 · E1 — integrated project</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Display two sensor datasets (temperature + power) on a Chart.js line chart.</li><li>Implement colour-coded status lights based on sensor value thresholds.</li><li>Add a voice readout button that announces the current status.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-rover-mission-dashboard">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Mission control dashboards combine multiple CDN-loaded visualisation tools, built-in browser APIs and event-driven logic.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>What Makes a Good Mission Dashboard?</h2>
+<figure class="figure"><img alt="NASA mission control showing wall screens with real-time data" loading="lazy" src="../../assets/images/v4/mission-control.jpg" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto"><figcaption class="img-cap">Mission control — multiple data streams, status lights, human decisions at the centre. (NASA)</figcaption></figure><div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>Chart.js from CDN (Y7 L4, Y8 L5, L6) — same script tag. Web Speech TTS from Y7 L8 — built-in, no CDN. This lesson uses <strong>one CDN library</strong> (Chart.js) plus the built-in Web Speech API. Can you spot the single <code>&lt;script src&gt;</code> CDN tag in the code below?</p></div><p>Status lights (green/amber/red) are a classic mission control pattern. Green = all normal, Amber = caution (approaching limit), Red = alert (limit exceeded). The same pattern is used in car dashboards, server monitoring and medical equipment.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l11-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js from a CDN URL in this dashboard is an example of which ICT concept?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — storing data as binary numbers.</button>
+<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
+<button class="opt-btn" data-opt="c" type="button">K16 — formatting text in a word processor.</button>
+<button class="opt-btn" data-opt="d" type="button">K2 — writing conditional IF-THEN statements.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Loading Chart.js from a CDN URL requires an HTTP request to a remote server — this is E1 (Computer Networks) in action. The browser uses the internet to fetch the library." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Rover Mission Control Dashboard</h2>
+<span class="tool-pill">🛠 Chart.js v4 (CDN) + Web Speech API (built-in)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> build the dashboard, then edit the data to simulate a power failure — observe status light changes. · <strong>目標（10分鐘）：</strong>建立儀表板，然後編輯數據模擬電源故障——觀察狀態燈變化。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Rover Mission Dashboard 🤖&lt;/title&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  * { box-sizing:border-box; }
+  body { font-family:'Segoe UI',sans-serif; background:#0f172a; color:#e2e8f0;
+         margin:0; padding:1.5rem; }
+  h1 { color:#60a5fa; margin:0 0 1rem; }
+  .grid { display:grid; grid-template-columns:2fr 1fr; gap:1rem; }
+  .card { background:#1e293b; border-radius:14px; padding:1.2rem; }
+  h3 { color:#94a3b8; margin:0 0 0.75rem; font-size:0.9rem; text-transform:uppercase; }
+  button { background:#1e40af; color:#fff; border:0; padding:0.5rem 1rem;
+           border-radius:8px; cursor:pointer; margin:0.3rem 0; }
+  .light { width:20px; height:20px; border-radius:50%; display:inline-block;
+           margin-right:8px; vertical-align:middle; }
+  .green  { background:#22c55e; }
+  .amber  { background:#f59e0b; }
+  .red    { background:#ef4444; }
+  .status-row { margin:0.4rem 0; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;🤖 Rover Mission Control · Live Dashboard&lt;/h1&gt;
+&lt;div class="grid"&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;Sensor Streams — simulated&lt;/h3&gt;
+    &lt;canvas id="chart"&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;System Status&lt;/h3&gt;
+    &lt;div class="status-row"&gt;&lt;span class="light" id="lt"&gt;&lt;/span&gt;Temperature&lt;/div&gt;
+    &lt;div class="status-row"&gt;&lt;span class="light" id="lp"&gt;&lt;/span&gt;Power (W)&lt;/div&gt;
+    &lt;div class="status-row"&gt;&lt;span class="light" id="lpr"&gt;&lt;/span&gt;Pressure&lt;/div&gt;
+    &lt;button onclick="speak()"&gt;🔊 Read Status&lt;/button&gt;
+    &lt;h3 style="margin-top:1rem"&gt;Latest Readings&lt;/h3&gt;
+    &lt;p id="latest" style="font-size:0.9rem;color:#34d399"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const times   = ['06:00','08:00','10:00','12:00','14:00','16:00','18:00'];
+// Try setting the last power value to 0 to simulate a failure!
+const tempData  = [21.4, 21.9, 22.3, 22.1, 21.8, 22.0, 21.6];
+const powerData = [480, 475, 490, 485, 478, 465, 460]; // Watts
+
+new Chart(document.getElementById('chart').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: times,
+    datasets: [
+      { label:'Temperature (°C)', data:tempData,
+        borderColor:'#60a5fa', fill:false, tension:0.3,
+        yAxisID:'y' },
+      { label:'Power (W)', data:powerData,
+        borderColor:'#34d399', fill:false, tension:0.3,
+        yAxisID:'y2' },
+    ]
+  },
+  options: {
+    animation:{ duration:800 },
+    plugins:{ legend:{ labels:{ color:'#e2e8f0' } } },
+    scales:{
+      x:   { ticks:{ color:'#94a3b8' } },
+      y:   { type:'linear', position:'left',  ticks:{ color:'#94a3b8' }, min:19, max:30,
+             title:{ display:true, text:'°C', color:'#94a3b8' } },
+      y2:  { type:'linear', position:'right', ticks:{ color:'#94a3b8' }, min:0, max:600,
+             title:{ display:true, text:'W',  color:'#94a3b8' },
+             grid:{ drawOnChartArea:false } }
+    }
+  }
+});
+
+const lastT = tempData[tempData.length-1];
+const lastP = powerData[powerData.length-1];
+
+function lightClass(val, low, high) {
+  if (val &gt; high || val &lt; low) return 'red';
+  if (val &gt; high * 0.9 || val &lt; low * 1.1) return 'amber';
+  return 'green';
+}
+
+document.getElementById('lt').className  = 'light ' + lightClass(lastT, 20, 25);
+document.getElementById('lp').className  = 'light ' + lightClass(lastP, 400, 520);
+document.getElementById('lpr').className = 'light green';
+document.getElementById('latest').innerHTML =
+  `Temp: ${lastT}°C · Power: ${lastP}W · Pressure: OK`;
+
+function speak() {
+  const utt = new SpeechSynthesisUtterance(
+    `Rover status update. Temperature: ${lastT} degrees. Power: ${lastP} watts. Pressure: nominal.`);
+  speechSynthesis.speak(utt);
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. Both chart lines and all three status lights should appear.</li><li>Click Read Status — the browser announces the readings.</li><li><strong>Simulate a failure:</strong> change the last powerData value from 460 to 0. Save and reload. What happens to the Power status light?</li><li>Change the last tempData value to 28.5. What colour does the Temperature light turn?</li><li>Extension: add a third sensor dataset (e.g., batteryVoltage) in a third colour.</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l11-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js from a CDN URL in this dashboard is an example of which ICT concept?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — storing data as binary numbers.</button>
+<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
+<button class="opt-btn" data-opt="c" type="button">K16 — formatting text in a word processor.</button>
+<button class="opt-btn" data-opt="d" type="button">K2 — writing conditional IF-THEN statements.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Loading Chart.js from a CDN URL requires an HTTP request to a remote server — this is E1 (Computer Networks) in action. The browser uses the internet to fetch the library." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y8l11-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A dashboard combining Chart.js, Web Speech API and multiple sensor streams requires skills from multiple ICT strands.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Data presentation (K16), event-driven programming (K2), I/O (K1) and network-loaded resources (E1) all appear in this combined dashboard — a true integration project." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l11-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js from a CDN URL in this dashboard is an example of which ICT concept?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — storing data as binary numbers.</button>
+<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
+<button class="opt-btn" data-opt="c" type="button">K16 — formatting text in a word processor.</button>
+<button class="opt-btn" data-opt="d" type="button">K2 — writing conditional IF-THEN statements.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Loading Chart.js from a CDN URL requires an HTTP request to a remote server — this is E1 (Computer Networks) in action. The browser uses the internet to fetch the library." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y8l11-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A dashboard combining Chart.js, Web Speech API and multiple sensor streams requires skills from multiple ICT strands.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Data presentation (K16), event-driven programming (K2), I/O (K1) and network-loaded resources (E1) all appear in this combined dashboard — a true integration project." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="smart-rover-capstone.html">Previous</a>
+    <a class="next" href="reflect-peer-review-y8.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Rover Part 2: Decision Logic + Voice Alert — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">Smart Rover Part 2: Decision Logic + Voice Alert</span>
+  <span class="lesson-num">Lesson 10 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Adding Reason + Act to</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Smart Rover Part 2: Decision Logic + Voice Alert</h2>
+<p class="lesson-sub">Complete the pipeline: Perceive (COCO-SSD) + Reason (IF-THEN) + Act (voice + log)</p>
+<span class="tool-pill">🛠 TensorFlow.js COCO-SSD + Web Speech API (CDN + built-in)</span>
+
+<h3>Big Idea</h3>
+<p>Combining Perceive (COCO-SSD) + Reason (IF-THEN rules) + Act (voice alert + status display) creates a complete autonomous pipeline. This is architecturally identical to real rover AI — just far less accurate and without the hardware.</p>
+<p><strong>EDB Strand:</strong> K2 · K16 · K1 · AI Literacy — full pipeline</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Implement IF-THEN reasoning logic based on AI perception output.</li><li>Add a throttled voice alert to avoid alert spam.</li><li>Maintain a time-stamped event log of detections.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-smart-rover-capstone">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Combining Perceive (COCO-SSD) + Reason (IF-THEN rules) + Act (voice alert + status display) creates a complete autonomous pipeline.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Adding Reason + Act to the Pipeline</h2>
+<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>COCO-SSD from L9 (CDN) + Web Speech TTS from Y7 L8 (built-in). Two tools in one system: AI perception + voice output. The Web Speech API TTS runs locally — no data sent anywhere.</p></div><p>Throttling an alert means: only trigger it if at least N seconds have passed since the last alert. Without throttling, detecting a person at 30fps would fire 30 voice alerts per second — unusable. This is a real engineering constraint in alarm systems.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l10-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why would COCO-SSD be an unreliable choice for real Mars rover obstacle avoidance?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">COCO-SSD is too slow to run on a rover's onboard computer.</button>
+<button class="opt-btn" data-opt="b" type="button">Martian obstacles are not in COCO-SSD's 80-class Earth-based training set — it cannot reliably detect them.</button>
+<button class="opt-btn" data-opt="c" type="button">The webcam does not function in the vacuum of space.</button>
+<button class="opt-btn" data-opt="d" type="button">COCO-SSD requires a stable Wi-Fi connection to operate.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! COCO-SSD was trained on Earth objects (people, cars, furniture, etc.). Martian rocks, craters and dust are not in its training classes — it would fail to detect the actual obstacles a Mars rover faces." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Complete Smart Rover AI</h2>
+<span class="tool-pill">🛠 TensorFlow.js COCO-SSD (CDN, ~8MB) + Web Speech API (built-in)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> build the full rover, test ALERT_THRESHOLD values, add an extra obstacle class. · <strong>目標（10分鐘）：</strong>建立完整的巡視器，測試ALERT_THRESHOLD值，添加一個額外的障礙類別。</p><p><em>Requires Chrome/Edge, webcam, internet (~8MB).</em></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Smart Rover AI 🤖&lt;/title&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; text-align:center; background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  #container { position:relative; display:inline-block; }
+  video, canvas { border-radius:12px; }
+  canvas { position:absolute; top:0; left:0; }
+  #rover-status { font-size:1.5rem; margin:0.5rem; }
+  .clear { color:#34d399; } .stop { color:#f43f5e; }
+  #log { background:#1e293b; border-radius:10px; padding:0.75rem; max-width:640px;
+         margin:0.5rem auto; text-align:left; height:100px; overflow-y:auto;
+         font-size:0.85rem; color:#94a3b8; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🤖 Smart Rover AI System&lt;/h2&gt;
+&lt;p id="main-status"&gt;Loading…&lt;/p&gt;
+&lt;div id="container"&gt;
+  &lt;video id="v" width="640" height="480" autoplay muted playsinline&gt;&lt;/video&gt;
+  &lt;canvas id="c" width="640" height="480"&gt;&lt;/canvas&gt;
+&lt;/div&gt;
+&lt;p id="rover-status" class="clear"&gt;✅ PATH CLEAR&lt;/p&gt;
+&lt;div id="log"&gt;Event log:&lt;/div&gt;
+&lt;script&gt;
+const OBSTACLE_CLASSES = ['person', 'car', 'truck', 'bus'];  // edit this!
+const ALERT_THRESHOLD = 0.7;   // try 0.5 and 0.9 — what changes?
+const ALERT_COOLDOWN  = 3000;  // ms between voice alerts
+
+let lastAlert = 0;
+
+async function run() {
+  const v   = document.getElementById('v');
+  const ctx = document.getElementById('c').getContext('2d');
+  const log = document.getElementById('log');
+
+  v.srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
+  await new Promise(r =&gt; v.onloadeddata = r);
+  document.getElementById('main-status').textContent = 'Loading COCO-SSD…';
+  const model = await cocoSsd.load();
+  document.getElementById('main-status').textContent = '✅ Rover AI active.';
+
+  async function detect() {
+    const preds = await model.detect(v);
+    ctx.clearRect(0, 0, 640, 480);
+    let obstacle = null;
+
+    for (const p of preds) {
+      const isObs = OBSTACLE_CLASSES.includes(p.class) && p.score &gt; ALERT_THRESHOLD;
+      const colour = isObs ? '#f43f5e' : '#60a5fa';
+      const [x, y, w, h] = p.bbox;
+      ctx.strokeStyle = colour; ctx.lineWidth = 3;
+      ctx.strokeRect(x, y, w, h);
+      ctx.fillStyle = colour;
+      ctx.fillRect(x, y-24, ctx.measureText(p.class).width+70, 24);
+      ctx.fillStyle = '#0f172a'; ctx.font = '14px sans-serif';
+      ctx.fillText(`${p.class} ${(p.score*100).toFixed(0)}%`, x+4, y-6);
+      if (isObs) obstacle = p;
+    }
+
+    const statusEl = document.getElementById('rover-status');
+    if (obstacle) {
+      statusEl.textContent = `🛑 OBSTACLE: ${obstacle.class}`;
+      statusEl.className = 'stop';
+      const now = Date.now();
+      if (now - lastAlert &gt; ALERT_COOLDOWN) {
+        lastAlert = now;
+        const utt = new SpeechSynthesisUtterance(
+          `Warning: ${obstacle.class} detected. Rover stopping.`);
+        speechSynthesis.speak(utt);
+        const time = new Date().toLocaleTimeString();
+        log.innerHTML = `&lt;div&gt;[&lt;b&gt;${time}&lt;/b&gt;] 🛑 ${obstacle.class} (${(obstacle.score*100).toFixed(0)}%)&lt;/div&gt;` + log.innerHTML;
+      }
+    } else {
+      statusEl.textContent = '✅ PATH CLEAR'; statusEl.className = 'clear';
+    }
+    requestAnimationFrame(detect);
+  }
+  detect();
+}
+run().catch(e =&gt; { document.getElementById('main-status').textContent = 'Error: ' + e.message; });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Build and run. Stand in front of the camera — does the rover stop and announce you?</li><li>Change ALERT_THRESHOLD from 0.7 to 0.9. Does it still detect you? What is the tradeoff?</li><li>Change ALERT_THRESHOLD to 0.4. What happens? Are there more false alarms?</li><li>Add 'laptop' to OBSTACLE_CLASSES. Walk towards your laptop — does the rover stop?</li><li>Look at the event log — it shows the last few detections with timestamps.</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l10-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why would COCO-SSD be an unreliable choice for real Mars rover obstacle avoidance?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">COCO-SSD is too slow to run on a rover's onboard computer.</button>
+<button class="opt-btn" data-opt="b" type="button">Martian obstacles are not in COCO-SSD's 80-class Earth-based training set — it cannot reliably detect them.</button>
+<button class="opt-btn" data-opt="c" type="button">The webcam does not function in the vacuum of space.</button>
+<button class="opt-btn" data-opt="d" type="button">COCO-SSD requires a stable Wi-Fi connection to operate.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! COCO-SSD was trained on Earth objects (people, cars, furniture, etc.). Martian rocks, craters and dust are not in its training classes — it would fail to detect the actual obstacles a Mars rover faces." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y8l10-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A complete autonomous system requires all three steps: Perceive, Reason AND Act.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Without Perceive: the system is blind. Without Reason: no decisions are made. Without Act: nothing changes. All three are necessary for a functional autonomous pipeline." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l10-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why would COCO-SSD be an unreliable choice for real Mars rover obstacle avoidance?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">COCO-SSD is too slow to run on a rover's onboard computer.</button>
+<button class="opt-btn" data-opt="b" type="button">Martian obstacles are not in COCO-SSD's 80-class Earth-based training set — it cannot reliably detect them.</button>
+<button class="opt-btn" data-opt="c" type="button">The webcam does not function in the vacuum of space.</button>
+<button class="opt-btn" data-opt="d" type="button">COCO-SSD requires a stable Wi-Fi connection to operate.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! COCO-SSD was trained on Earth objects (people, cars, furniture, etc.). Martian rocks, craters and dust are not in its training classes — it would fail to detect the actual obstacles a Mars rover faces." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y8l10-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A complete autonomous system requires all three steps: Perceive, Reason AND Act.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Without Perceive: the system is blind. Without Reason: no decisions are made. Without Act: nothing changes. All three are necessary for a functional autonomous pipeline." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="smart-rover-detection.html">Previous</a>
+    <a class="next" href="rover-mission-dashboard.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

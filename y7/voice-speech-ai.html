@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice & Speech AI — Year 7</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="lesson-title">Voice & Speech AI</span>
+  <span class="lesson-num">Lesson 8 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Speech AI and Privacy</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Voice & Speech AI</h2>
+<p class="lesson-sub">How astronauts talk to computers — speech recognition and text-to-speech in the browser</p>
+<span class="tool-pill">🛠 Web Speech API (built-in Chrome/Edge — no CDN, no install)</span>
+
+<h3>Big Idea</h3>
+<p>Speech recognition converts sound waves to text using an AI model trained on thousands of hours of audio. Chrome sends audio to Google's cloud (privacy implication!). Text-to-speech (TTS) runs locally on your device — no cloud needed.</p>
+<p><strong>EDB Strand:</strong> K2 Programming Concepts · AI Literacy (NLP, Privacy)</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain that speech recognition is AI and that Chrome sends audio to Google's cloud.</li><li>Use Web Speech API to transcribe spoken words and read text aloud.</li><li>Find a transcription error and reason about why it occurred.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-voice-speech-ai">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Speech recognition converts sound waves to text using an AI model trained on thousands of hours of audio.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Speech AI and Privacy</h2>
+<div class="callout callout-warn"><p class="callout-title">Privacy note · 隱私注意</p><p>Chrome's Web Speech API sends your audio to Google's servers for processing. Never use it for sensitive information. This is a real example of why the EDB guide says: 'understand what data an AI tool collects before using it.'</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. STT vs TTS — very different privacy profiles.</caption><thead><tr><th scope="col">Feature</th><th scope="col">STT (Speech-to-Text)</th><th scope="col">TTS (Text-to-Speech)</th></tr></thead><tbody><tr><td>Where it runs</td><td>Google/Apple cloud servers</td><td>Your device (OS voice)</td></tr>
+<tr><td>Needs internet?</td><td>Yes (Chrome/Edge)</td><td>No — works offline</td></tr>
+<tr><td>Data privacy</td><td>Audio sent to Google</td><td>Nothing sent anywhere</td></tr>
+<tr><td>Browser support</td><td>Chrome, Edge, Safari</td><td>All browsers</td></tr></tbody></table></div>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y7l8-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why does Chrome's speech recognition need an internet connection?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">To download new languages in real time.</button>
+<button class="opt-btn" data-opt="b" type="button">Audio is sent to Google's cloud servers where the AI model runs.</button>
+<button class="opt-btn" data-opt="c" type="button">The microphone only works with Wi-Fi.</button>
+<button class="opt-btn" data-opt="d" type="button">It needs to verify the user has permission.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Chrome's Web Speech API streams audio to Google's servers for processing. The heavy AI model runs in the cloud, not in the browser." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Mission Voice Log</h2>
+<span class="tool-pill">🛠 Web Speech API (Chrome/Edge built-in — no CDN)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> build a voice recorder that transcribes your spoken mission log and reads it back. · <strong>目標（10分鐘）：</strong>建立一個語音錄音機，轉錄你的任務日誌並朗讀。</p><p><em>Requires Chrome or Edge — Firefox does not support webkitSpeechRecognition. Needs microphone + internet.</em></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Mission Voice Log 🚀&lt;/title&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; max-width:600px; margin:2rem auto; padding:1rem;
+         background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  button { background:#1e40af; color:#fff; border:0; padding:0.6rem 1.2rem;
+           border-radius:8px; cursor:pointer; margin:0.3rem; }
+  #log { background:#1e293b; border-radius:10px; padding:1rem; min-height:80px;
+         margin:1rem 0; white-space:pre-wrap; color:#a5f3fc; }
+  #status { color:#94a3b8; font-size:0.9rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🛰 Mission Voice Log&lt;/h2&gt;
+&lt;p&gt;Pretend you are an astronaut recording your daily log entry.&lt;/p&gt;
+&lt;button onclick="startListening()"&gt;🎙 Speak&lt;/button&gt;
+&lt;button onclick="readBack()"&gt;🔊 Read Back&lt;/button&gt;
+&lt;button onclick="clearLog()"&gt;🗑 Clear&lt;/button&gt;
+&lt;p id="status"&gt;Press Speak and talk for a few seconds…&lt;/p&gt;
+&lt;div id="log"&gt;Your transcript will appear here…&lt;/div&gt;
+&lt;script&gt;
+const logDiv = document.getElementById('log');
+const status = document.getElementById('status');
+
+function startListening() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { status.textContent = '⚠ Needs Chrome or Edge.'; return; }
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.start();
+  status.textContent = '🎙 Listening…';
+  rec.onresult = e =&gt; {
+    const text = e.results[0][0].transcript;
+    const conf = (e.results[0][0].confidence * 100).toFixed(0);
+    logDiv.textContent += text + ' ';
+    status.textContent = `Heard (confidence ${conf}%): "${text}"`;
+  };
+  rec.onerror = e =&gt; { status.textContent = 'Error: ' + e.error; };
+}
+
+function readBack() {
+  const text = logDiv.textContent.trim();
+  if (!text || text === 'Your transcript will appear here…') return;
+  const utt = new SpeechSynthesisUtterance(text);
+  speechSynthesis.speak(utt);
+  status.textContent = '🔊 Reading back…';
+}
+
+function clearLog() { logDiv.textContent = ''; status.textContent = 'Log cleared.'; }
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save, open in Chrome, press Speak. Say: 'Mission day 3. All systems nominal. I ate breakfast and ran 2 km on the treadmill.'</li><li>Press Read Back — the browser's TTS reads your words aloud.</li><li>Find at least one word transcribed wrong. Why? (accent? technical word? background noise?)</li><li>Try saying 'EVA' or 'ECLSS'. Does it recognise space jargon?</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y7l8-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why does Chrome's speech recognition need an internet connection?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">To download new languages in real time.</button>
+<button class="opt-btn" data-opt="b" type="button">Audio is sent to Google's cloud servers where the AI model runs.</button>
+<button class="opt-btn" data-opt="c" type="button">The microphone only works with Wi-Fi.</button>
+<button class="opt-btn" data-opt="d" type="button">It needs to verify the user has permission.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Chrome's Web Speech API streams audio to Google's servers for processing. The heavy AI model runs in the cloud, not in the browser." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y7l8-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Text-to-speech (TTS) in the browser sends your text to a remote server to be converted to audio.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! TTS uses the operating system's built-in voice synthesis, which runs locally. Only STT in Chrome requires cloud access." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y7l8-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why does Chrome's speech recognition need an internet connection?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">To download new languages in real time.</button>
+<button class="opt-btn" data-opt="b" type="button">Audio is sent to Google's cloud servers where the AI model runs.</button>
+<button class="opt-btn" data-opt="c" type="button">The microphone only works with Wi-Fi.</button>
+<button class="opt-btn" data-opt="d" type="button">It needs to verify the user has permission.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Chrome's Web Speech API streams audio to Google's servers for processing. The heavy AI model runs in the cloud, not in the browser." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y7l8-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Text-to-speech (TTS) in the browser sends your text to a remote server to be converted to audio.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! TTS uses the operating system's built-in voice synthesis, which runs locally. Only STT in Chrome requires cloud access." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="ai-object-detection-live.html">Previous</a>
+    <a class="next" href="teachable-machine-training.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

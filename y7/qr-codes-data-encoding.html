@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Codes & Data Encoding — Year 7</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="lesson-title">QR Codes & Data Encoding</span>
+  <span class="lesson-num">Lesson 5 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Binary and ASCII: Text</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>QR Codes & Data Encoding</h2>
+<p class="lesson-sub">Every black/white square is a bit — make your own and scan it</p>
+<span class="tool-pill">🛠 QRCode.js v1 via CDN</span>
+<p><a href="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>All digital information is ultimately binary (0s and 1s). A QR code makes binary visible — each black square = 1, each white square = 0. Text is first converted to ASCII numbers, then to binary, then to the black/white QR grid.</p>
+<p><strong>EDB Strand:</strong> K1 Computer Systems · K16 Information Processing</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain that all digital data is stored as binary (0s and 1s).</li><li>Describe how a QR code encodes text as a visual pattern of bits.</li><li>Use QRCode.js to generate a custom QR code from a URL.</li><li>Test the QR code by scanning it and explain the encode → scan → decode round-trip.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-qr-codes-data-encoding">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">All digital information is ultimately binary (0s and 1s).</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Binary and ASCII: Text as Numbers</h2>
+<p>Every letter you type is stored as a number. The letter A is number 65 in ASCII. The number 65 in binary is <code>01000001</code>. A QR code encodes a whole string of these binary numbers as a grid of black and white squares.</p><div class="table-wrap"><table class="data-table"><caption>Table 1. ASCII — the mapping from characters to binary numbers.</caption><thead><tr><th scope="col">Character</th><th scope="col">ASCII number</th><th scope="col">Binary (8-bit)</th></tr></thead><tbody><tr><td>A</td><td>65</td><td>01000001</td></tr>
+<tr><td>Z</td><td>90</td><td>01011010</td></tr>
+<tr><td>0 (zero)</td><td>48</td><td>00110000</td></tr>
+<tr><td>Space</td><td>32</td><td>00100000</td></tr></tbody></table></div><p>Text → numbers → binary → black/white QR grid → camera scan → binary → numbers → text. The same round-trip happens every time you send a message online.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y7l5-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does a QR code actually store?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A tiny photo of the webpage it links to.</button>
+<button class="opt-btn" data-opt="b" type="button">The binary encoding of the text or URL, plus error-correction bits.</button>
+<button class="opt-btn" data-opt="c" type="button">A direct internet connection to a server.</button>
+<button class="opt-btn" data-opt="d" type="button">The user's personal data and location.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A QR code stores binary-encoded text (like a URL) plus redundant error-correction bits. It does not store an image or make a live connection." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Space Mission QR Code Generator</h2>
+<span class="tool-pill">🛠 QRCode.js v1 (CDN)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> build the QR generator, enter a space mission URL, generate and scan with your phone. · <strong>目標（10分鐘）：</strong>建立QR生成器，輸入太空任務URL，生成並用手機掃描。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Space QR Generator 🚀&lt;/title&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; max-width:480px; margin:2rem auto; padding:1rem;
+         background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  input { width:100%; padding:0.5rem; border-radius:8px; border:1px solid #334155;
+          background:#1e293b; color:#e2e8f0; font-size:0.95rem; box-sizing:border-box; }
+  button { background:#1e40af; color:#fff; border:0; padding:0.6rem 1.2rem;
+           border-radius:8px; cursor:pointer; margin-top:0.5rem; }
+  #qrcode { margin-top:1.5rem; display:flex; justify-content:center; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🚀 Space Mission QR Code&lt;/h2&gt;
+&lt;p&gt;Paste a URL and press Generate.&lt;/p&gt;
+&lt;input id="url" type="url" value="https://www.nasa.gov/humans-in-space/artemis/"&gt;
+&lt;button onclick="generate()"&gt;Generate QR Code&lt;/button&gt;
+&lt;div id="qrcode"&gt;&lt;/div&gt;
+&lt;script&gt;
+function generate() {
+  document.getElementById('qrcode').innerHTML = '';
+  new QRCode(document.getElementById('qrcode'), {
+    text: document.getElementById('url').value,
+    width: 200, height: 200,
+    colorDark: '#000000', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H  // H = highest error correction (30% damage OK)
+  });
+}
+generate();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save, open in Chrome, scan the NASA Artemis QR code with your phone. Does it work?</li><li>Change the URL to your school's website. Generate and scan again.</li><li>Change <code>correctLevel: QRCode.CorrectLevel.H</code> to <code>.L</code>. How does the QR code look different?</li><li>Cover 20% of the QR code with your thumb and try to scan it. Does error correction save you?</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y7l5-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does a QR code actually store?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A tiny photo of the webpage it links to.</button>
+<button class="opt-btn" data-opt="b" type="button">The binary encoding of the text or URL, plus error-correction bits.</button>
+<button class="opt-btn" data-opt="c" type="button">A direct internet connection to a server.</button>
+<button class="opt-btn" data-opt="d" type="button">The user's personal data and location.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A QR code stores binary-encoded text (like a URL) plus redundant error-correction bits. It does not store an image or make a live connection." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y7l5-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — All digital information — text, images, sounds — is ultimately stored as binary numbers (0s and 1s).</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Binary is the universal language of computers. Everything is encoded as a pattern of 0s and 1s at the hardware level." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y7l5-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does a QR code actually store?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A tiny photo of the webpage it links to.</button>
+<button class="opt-btn" data-opt="b" type="button">The binary encoding of the text or URL, plus error-correction bits.</button>
+<button class="opt-btn" data-opt="c" type="button">A direct internet connection to a server.</button>
+<button class="opt-btn" data-opt="d" type="button">The user's personal data and location.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! A QR code stores binary-encoded text (like a URL) plus redundant error-correction bits. It does not store an image or make a live connection." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y7l5-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — All digital information — text, images, sounds — is ultimately stored as binary numbers (0s and 1s).</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Binary is the universal language of computers. Everything is encoded as a pattern of 0s and 1s at the hardware level." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="space-data-charts.html">Previous</a>
+    <a class="next" href="ai-computer-vision-concepts.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

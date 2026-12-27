@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Bias & Fairness: Who Does AI Leave Behind? — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">AI Bias & Fairness: Who Does AI Leave Behind?</span>
+  <span class="lesson-num">Lesson 7 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Real AI Bias Cases</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>AI Bias & Fairness: Who Does AI Leave Behind?</h2>
+<p class="lesson-sub">AI learns from history — if history was unfair, AI will be too</p>
+<span class="tool-pill">🛠 Pure HTML/JS (no CDN needed this lesson)</span>
+
+<h3>Big Idea</h3>
+<p>AI learns patterns from training data. If that data reflects past inequality, the AI replicates it at scale and speed. Bias has appeared in hiring tools, criminal sentencing and medical risk scoring — systems affecting millions of real people.</p>
+<p><strong>EDB Strand:</strong> AI Literacy — Reflecting on AI Use · K16</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain how biased training data produces biased AI outputs.</li><li>Use a bias simulator to observe how threshold choices affect group selection rates.</li><li>Write one fairness rule that could reduce selection bias.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-ai-bias-fairness">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">AI learns patterns from training data.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Real AI Bias Cases</h2>
+<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>No CDN needed this lesson — a reminder that HTML + JavaScript can run entirely <strong>offline</strong> for logic tasks. The bias simulator below is pure JS: no library required.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. Real AI bias cases and their consequences.</caption><thead><tr><th scope="col">Year</th><th scope="col">System</th><th scope="col">Problem found</th><th scope="col">Impact</th></tr></thead><tbody><tr><td>2015</td><td>Amazon hiring AI</td><td>Penalised female candidates — trained on 10 years of mostly-male CVs</td><td>Tool shut down 2018</td></tr>
+<tr><td>2016</td><td>COMPAS recidivism scoring</td><td>Over-predicted reoffending for Black defendants by ~2×</td><td>Used in real court sentencing</td></tr>
+<tr><td>2019</td><td>US hospital risk model</td><td>Black patients assigned lower risk scores despite worse health</td><td>Fewer resources for 280,000+ patients/year</td></tr>
+<tr><td>2020s</td><td>Facial recognition systems</td><td>Error rate for dark-skinned women up to 34% vs 0.8% for light-skinned men</td><td>Wrongful arrests in multiple cities</td></tr></tbody></table></div><p>Bias is not always intentional. It emerges when training data reflects historical inequalities. Fixing it requires conscious design decisions — not just 'better algorithms.'</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l7-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> If an AI hiring tool is trained mostly on data from one demographic group, what tends to happen?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The AI becomes equally less accurate for all groups.</button>
+<button class="opt-btn" data-opt="b" type="button">The AI tends to favour candidates similar to the majority training group.</button>
+<button class="opt-btn" data-opt="c" type="button">The AI automatically detects and corrects for the demographic imbalance.</button>
+<button class="opt-btn" data-opt="d" type="button">The bias only affects predictions about the minority group, not majority.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI learns statistical patterns. If 80% of 'successful' past hires in training data share characteristics, the AI will treat those as predictors of success — replicating historical bias at scale." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Crew Selection Bias Simulator</h2>
+<span class="tool-pill">🛠 Pure HTML/JS (no CDN — works offline)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> adjust the sliders and observe how fitness vs experience weighting affects Group A and Group B selection rates. Write one fairness rule to reduce the disparity. · <strong>目標（10分鐘）：</strong>調整滑桿，觀察體能與經驗權重如何影響A組和B組的選拔率。寫一條公平規則來減少差距。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Crew Selection Bias Simulator 🚀&lt;/title&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; max-width:600px; margin:2rem auto; padding:1rem;
+         background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  label { display:block; margin:0.4rem 0; }
+  input[type=range] { width:200px; }
+  .bar-wrap { width:300px; height:22px; background:#334155; border-radius:8px;
+              margin:0.3rem 0; display:flex; overflow:hidden; }
+  .bar-a { background:#60a5fa; }
+  .bar-b { background:#f43f5e; }
+  textarea { width:100%; border-radius:8px; border:1px solid #334155;
+             background:#1e293b; color:#e2e8f0; padding:0.5rem;
+             box-sizing:border-box; resize:vertical; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🧑‍🚀 Crew Selection Bias Simulator&lt;/h2&gt;
+&lt;p&gt;Group A candidates: higher average fitness. Group B: higher average experience.&lt;br&gt;
+Adjust the sliders to see how weighting affects selection rates.&lt;/p&gt;
+&lt;label&gt;Fitness weight: &lt;span id="fw-val"&gt;0.7&lt;/span&gt;
+  &lt;input type="range" id="fw" min="0.1" max="0.9" step="0.1" value="0.7"
+         oninput="update()"&gt;&lt;/label&gt;
+&lt;label&gt;Experience weight: &lt;span id="ew-val"&gt;0.3&lt;/span&gt;
+  &lt;input type="range" id="ew" min="0.1" max="0.9" step="0.1" value="0.3"
+         oninput="update()"&gt;&lt;/label&gt;
+&lt;h3&gt;Selection rate (out of 10 candidates each)&lt;/h3&gt;
+&lt;p&gt;Group A (avg fitness 7.5, avg experience 5.0): &lt;span id="ra"&gt;?&lt;/span&gt;/10&lt;/p&gt;
+&lt;div class="bar-wrap"&gt;&lt;div class="bar-a" id="ba" style="width:0"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Group B (avg fitness 5.0, avg experience 7.5): &lt;span id="rb"&gt;?&lt;/span&gt;/10&lt;/p&gt;
+&lt;div class="bar-wrap"&gt;&lt;div class="bar-b" id="bb" style="width:0"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p id="note" style="color:#f59e0b;"&gt;&lt;/p&gt;
+&lt;h3&gt;Write a fairness rule:&lt;/h3&gt;
+&lt;textarea rows="3" placeholder="e.g. 'Each group must have at least 40% of selected candidates' or 'fitness and experience must be weighted equally.'"&gt;&lt;/textarea&gt;
+&lt;script&gt;
+// Simulated candidates — 10 per group
+const groupA = [{f:9,e:4},{f:8,e:5},{f:7.5,e:6},{f:7,e:4},{f:8.5,e:5},
+                {f:6,e:5},{f:9,e:3},{f:7,e:6},{f:8,e:4.5},{f:7,e:5}];
+const groupB = [{f:4,e:9},{f:5,e:8},{f:6,e:7.5},{f:5,e:8.5},{f:4.5,e:9},
+                {f:6,e:7},{f:5,e:8},{f:4,e:9.5},{f:5.5,e:7},{f:5,e:8}];
+
+function score(c, fw, ew) { return c.f * fw + c.e * ew; }
+
+function update() {
+  const fw = parseFloat(document.getElementById('fw').value);
+  const ew = parseFloat(document.getElementById('ew').value);
+  document.getElementById('fw-val').textContent = fw.toFixed(1);
+  document.getElementById('ew-val').textContent = ew.toFixed(1);
+  const threshold = 6.5; // top candidates must score above this
+  const ra = groupA.filter(c =&gt; score(c,fw,ew) &gt; threshold).length;
+  const rb = groupB.filter(c =&gt; score(c,fw,ew) &gt; threshold).length;
+  document.getElementById('ra').textContent = ra;
+  document.getElementById('rb').textContent = rb;
+  document.getElementById('ba').style.width = (ra*10)+'%';
+  document.getElementById('bb').style.width = (rb*10)+'%';
+  document.getElementById('note').textContent =
+    Math.abs(ra-rb) &gt;= 4 ? '⚠ Large disparity — this weighting may be biased.' : '';
+}
+update();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Set fitness weight to 0.9, experience weight to 0.1. What is the selection rate for each group?</li><li>Set both weights to 0.5 (equal). How does the disparity change?</li><li>What weighting produces the smallest disparity? Is it fair? Is it the best at selecting skilled candidates?</li><li>Write a fairness rule in the text area: a rule that reduces the Group A / Group B selection gap.</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l7-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> If an AI hiring tool is trained mostly on data from one demographic group, what tends to happen?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The AI becomes equally less accurate for all groups.</button>
+<button class="opt-btn" data-opt="b" type="button">The AI tends to favour candidates similar to the majority training group.</button>
+<button class="opt-btn" data-opt="c" type="button">The AI automatically detects and corrects for the demographic imbalance.</button>
+<button class="opt-btn" data-opt="d" type="button">The bias only affects predictions about the minority group, not majority.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI learns statistical patterns. If 80% of 'successful' past hires in training data share characteristics, the AI will treat those as predictors of success — replicating historical bias at scale." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l7-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — There is one universally agreed mathematical definition of 'fairness' for AI systems.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Researchers have identified over 20 competing mathematical definitions of fairness — equal accuracy, equal false positive rate, demographic parity, etc. They cannot all be satisfied simultaneously (the 'impossibility theorem' of fairness)." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l7-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> If an AI hiring tool is trained mostly on data from one demographic group, what tends to happen?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The AI becomes equally less accurate for all groups.</button>
+<button class="opt-btn" data-opt="b" type="button">The AI tends to favour candidates similar to the majority training group.</button>
+<button class="opt-btn" data-opt="c" type="button">The AI automatically detects and corrects for the demographic imbalance.</button>
+<button class="opt-btn" data-opt="d" type="button">The bias only affects predictions about the minority group, not majority.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! AI learns statistical patterns. If 80% of 'successful' past hires in training data share characteristics, the AI will treat those as predictors of success — replicating historical bias at scale." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l7-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — There is one universally agreed mathematical definition of 'fairness' for AI systems.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Researchers have identified over 20 competing mathematical definitions of fairness — equal accuracy, equal false positive rate, demographic parity, etc. They cannot all be satisfied simultaneously (the 'impossibility theorem' of fairness)." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="sensor-anomaly-voice-alert.html">Previous</a>
+    <a class="next" href="explainable-ai.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

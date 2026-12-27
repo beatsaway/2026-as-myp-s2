@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train Your Own AI: Teachable Machine — Year 7</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="lesson-title">Train Your Own AI: Teachable Machine</span>
+  <span class="lesson-num">Lesson 9 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">The 5-Step ML Workflow</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Train Your Own AI: Teachable Machine</h2>
+<p class="lesson-sub">The full ML loop in 5 minutes — collect, train, test, export</p>
+<span class="tool-pill">🛠 Google Teachable Machine (browser tool — no CDN, no install)</span>
+<p><a href="https://teachablemachine.withgoogle.com" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>Every AI model starts with labelled data. Teachable Machine makes the full ML loop visible in 5 minutes: collect samples → train → test → evaluate. The same workflow is used by Google, NASA and hospitals — just with far more data.</p>
+<p><strong>EDB Strand:</strong> AI Literacy — ML Workflow · K2 Programming Concepts</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain the five-step ML workflow: collect, clean, train, test, evaluate.</li><li>Train a 2-class image classifier on Google Teachable Machine.</li><li>Export the model URL — you will need it in the next lesson.</li><li>Explain how the amount and variety of training data affects accuracy.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-teachable-machine-training">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Every AI model starts with labelled data.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>The 5-Step ML Workflow</h2>
+<div class="callout callout-key"><p class="callout-title">The 5-step ML pipeline · 5步機器學習流程</p><ol>
+                <li><strong>Collect:</strong> gather labelled examples (images with correct class labels).</li>
+                <li><strong>Clean:</strong> remove blurry, duplicate or mislabelled examples.</li>
+                <li><strong>Train:</strong> the model adjusts its internal weights to minimise prediction errors.</li>
+                <li><strong>Test:</strong> check accuracy on data the model has <em>never seen</em> (not the training set!).</li>
+                <li><strong>Evaluate:</strong> is accuracy good enough? Is it fair? Deploy or repeat.</li>
+              </ol></div><div class="table-wrap"><table class="data-table"><caption>Table 1. How sample count affects accuracy (approximate for Teachable Machine).</caption><thead><tr><th scope="col">Training samples per class</th><th scope="col">Expected accuracy</th><th scope="col">Why</th></tr></thead><tbody><tr><td>10 samples</td><td>60–75%</td><td>Too few examples — model overfits to the specific 10 images</td></tr>
+<tr><td>50 samples</td><td>80–90%</td><td>Enough to learn the class shape, some variation</td></tr>
+<tr><td>200+ samples</td><td>90–97%</td><td>More variation → better generalisation</td></tr></tbody></table></div>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y7l9-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why should you NOT test a model on the same images you used to train it?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because the images would take too long to load again.</button>
+<button class="opt-btn" data-opt="b" type="button">Because the model has memorised those images and would score 100% — not showing true ability on new data.</button>
+<button class="opt-btn" data-opt="c" type="button">Because you need to delete training images to save storage.</button>
+<button class="opt-btn" data-opt="d" type="button">Because the model forgets training images after one hour.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Testing on training data gives an inflated accuracy score (the model 'memorised' those examples). We test on new, unseen data to measure how well it generalises." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Train a Space Gesture Classifier</h2>
+<span class="tool-pill">🛠 Google Teachable Machine (teachablemachine.withgoogle.com)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> train a Thumbs Up / Thumbs Down classifier and export your model URL. SAVE THE URL — you need it in L10! · <strong>目標（10分鐘）：</strong>訓練「拇指朝上/拇指朝下」分類器並導出模型URL。保存URL——你在L10需要它！</p><ol><li>Go to <a href="https://teachablemachine.withgoogle.com" target="_blank">teachablemachine.withgoogle.com</a> → Get Started → Image Project → Standard image model.</li><li>Name Class 1 <strong>'Thumbs Up'</strong>. Click Webcam, hold your thumb up, click Hold to Record — capture 50+ samples.</li><li>Name Class 2 <strong>'Thumbs Down'</strong>. Hold thumb down and capture 50+ more samples.</li><li>Click <strong>Train Model</strong>. Watch the accuracy rise in the Training panel.</li><li>Test it in the Preview panel. When happy, click <strong>Export Model → Upload (shareable link)</strong> and copy the URL.</li><li>⭐ Write your URL here (or in a note): <code>https://teachablemachine.withgoogle.com/models/___________/</code></li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul><li>More samples = better accuracy. Try 100 per class if time allows. Vary your distance, angle and lighting.</li><li>The model URL you export looks like: <code>https://teachablemachine.withgoogle.com/models/ABC123/</code></li></ul></div></details>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y7l9-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why should you NOT test a model on the same images you used to train it?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because the images would take too long to load again.</button>
+<button class="opt-btn" data-opt="b" type="button">Because the model has memorised those images and would score 100% — not showing true ability on new data.</button>
+<button class="opt-btn" data-opt="c" type="button">Because you need to delete training images to save storage.</button>
+<button class="opt-btn" data-opt="d" type="button">Because the model forgets training images after one hour.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Testing on training data gives an inflated accuracy score (the model 'memorised' those examples). We test on new, unseen data to measure how well it generalises." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y7l9-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A Teachable Machine classifier can say 'I don't know' when it sees an object from a class it was never trained on.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Standard classifiers always output the most likely trained class. They cannot abstain. This is a key limitation of supervised classification." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y7l9-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why should you NOT test a model on the same images you used to train it?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because the images would take too long to load again.</button>
+<button class="opt-btn" data-opt="b" type="button">Because the model has memorised those images and would score 100% — not showing true ability on new data.</button>
+<button class="opt-btn" data-opt="c" type="button">Because you need to delete training images to save storage.</button>
+<button class="opt-btn" data-opt="d" type="button">Because the model forgets training images after one hour.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Testing on training data gives an inflated accuracy score (the model 'memorised' those examples). We test on new, unseen data to measure how well it generalises." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y7l9-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A Teachable Machine classifier can say 'I don't know' when it sees an object from a class it was never trained on.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Standard classifiers always output the most likely trained class. They cannot abstain. This is a key limitation of supervised classification." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="voice-speech-ai.html">Previous</a>
+    <a class="next" href="ml5-load-your-model.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

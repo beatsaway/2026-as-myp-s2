@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project Planning: Design Your Space AI App — Year 9</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 9 · Space AI & Data Scientist</span>
+  <span class="lesson-title">project Planning: Design Your Space AI App</span>
+  <span class="lesson-num">Lesson 9 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Why Plan? Starter Idea</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>project Planning: Design Your Space AI App</h2>
+<p class="lesson-sub">Good planning prevents bad code — define what it does, who it's for, which tool, and what could go wrong</p>
+<span class="tool-pill">🛠 Pure HTML planning form (no CDN needed)</span>
+
+<h3>Big Idea</h3>
+<p>Good planning prevents bad code. Before building, define: What does it do? Who is it for? Which tool? What data? What could go wrong? A project plan is itself a form of technical communication — a K16 skill. Time spent planning reduces time spent debugging.</p>
+<p><strong>EDB Strand:</strong> K16 Information Processing & Presentation · K2 Programming · AI Literacy</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Complete a structured project plan that defines tool, data, limitation and improvement.</li><li>Select an appropriate tool from Y7–Y9 and justify the choice for your specific project.</li><li>Identify one specific limitation of your planned project before you start building.</li><li>Explain why a project plan is itself an example of K16 (information processing and presentation) skill.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-capstone-planning">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Good planning prevents bad code.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Why Plan? Starter Ideas and Tool Reference</h2>
+<div class="callout callout-info"><p class="callout-title">Quick Recap · 快速回顧</p><p>You have used all the tools over Y7–Y9. This lesson helps you <strong>choose one</strong> and plan something that matters to you — something you can build in one lesson and present with confidence.</p></div><p>Here are five starter ideas — but your own idea is encouraged:</p><ul><li><strong>Live ISS Mission Dashboard:</strong> Fetch API (Y9 L1-L2) + Chart.js — display real position, altitude trend over 10 readings, verification flags. Aerospace: mission control simulation.</li><li><strong>Space Gesture Controller:</strong> MediaPipe (Y8 L1) — multiple gestures each controlling a different 'spacecraft system'. Aerospace: hands-free control in a pressurised suit.</li><li><strong>Mission Log Classifier:</strong> Transformers.js (Y9 L4) — zero-shot classify mission log entries into categories. Aerospace: automated triage of mission reports.</li><li><strong>Space Safety Scanner:</strong> COCO-SSD (Y7 L3) + spoken anomaly alerts (Y7 L4 Speech API) — detect objects in a webcam view and announce 'hazard detected'. Aerospace: EVA safety check.</li><li><strong>Galaxy Explorer QR Trail:</strong> QRCode.js (Y7 L2) — generate QR codes for 5 space facts, arrange as a classroom scavenger hunt. Aerospace: interactive space exhibition.</li></ul><div class="table-wrap"><table class="data-table"><caption>Table 1. CDN quick reference — all tools from Y7–Y9.</caption><thead><tr><th scope="col">Tool</th><th scope="col">CDN script tag (copy this)</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Chart.js</td><td><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;</code></td><td>Animated charts from data arrays</td></tr>
+<tr><td>QRCode.js</td><td><code>&lt;script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"&gt;&lt;/script&gt;</code></td><td>Generate QR codes from text</td></tr>
+<tr><td>TensorFlow.js COCO-SSD</td><td><code>&lt;script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"&gt;&lt;/script&gt; + COCO-SSD</code></td><td>Real-time object detection</td></tr>
+<tr><td>MediaPipe Hand Landmarker</td><td>CDN ES module (see Y8 L1 code)</td><td>21 hand landmark points at 30fps</td></tr>
+<tr><td>Transformers.js</td><td><code>&lt;script type="module"&gt; import {pipeline} from "cdn..."&lt;/script&gt;</code></td><td>Zero-shot text classification</td></tr>
+<tr><td>Web Speech API</td><td>Built-in (no CDN needed)</td><td>Speech synthesis (text-to-speech)</td></tr>
+<tr><td>Fetch API</td><td>Built-in (no CDN needed)</td><td>HTTP requests to live APIs</td></tr></tbody></table></div><p>The EDB says: 'process matters more than product.' Your teacher is more interested in whether you understand WHY you made each choice than in whether your app looks impressive.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="a" id="sec-capstone-planning-0">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Does completing this section move you closer to the lesson goal?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Yes — I have read and understood this section.</button>
+    <button class="opt-btn" data-opt="b" type="button">No — I skipped this section.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Great — move on!" data-err="Go back and read the section above."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Complete Your Project Plan</h2>
+<span class="tool-pill">🛠 Pure HTML planning form → printable project brief (no CDN)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> fill in the full project planning form, generate your printed brief, and show it to your teacher before the next lesson. · <strong>目標（10分鐘）：</strong>填寫完整的項目規劃表格，生成你的印刷簡介，並在下一課之前展示給老師看。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Capstone Project Planner 🚀&lt;/title&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; max-width:650px; margin:2rem auto; padding:1rem;
+         background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  label { display:block; margin:0.6rem 0 0.2rem; color:#94a3b8; font-size:0.9rem; }
+  input,select,textarea { width:100%; padding:0.5rem; border-radius:8px; border:1px solid #334155;
+    background:#1e293b; color:#e2e8f0; font-size:0.9rem; box-sizing:border-box; }
+  textarea { resize:vertical; }
+  button { background:#1e40af; color:#fff; border:0; padding:0.6rem 1.2rem;
+           border-radius:8px; cursor:pointer; margin:0.75rem 0; }
+  #plan { background:#fff; color:#111; border-radius:10px; padding:1.5rem;
+          margin:1rem 0; display:none; white-space:pre-wrap; font-size:0.88rem; }
+  @media print { body { background:#fff; color:#111; } #plan { display:block!important; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;📋 Capstone Project Planner — Year 9&lt;/h2&gt;
+
+&lt;label&gt;Your name / class: &lt;input id="name" value=""&gt;&lt;/label&gt;
+&lt;label&gt;Project name: &lt;input id="pname" value="My Space AI App"&gt;&lt;/label&gt;
+&lt;label&gt;What does it do? (1–2 sentences — be specific)
+  &lt;textarea id="what" rows="2" placeholder="e.g. A live ISS tracker that fetches position every 5s, runs verification checks, and reads the altitude aloud if it goes out of range."&gt;&lt;/textarea&gt;&lt;/label&gt;
+&lt;label&gt;Main tool from Y7–Y9 (choose one):
+  &lt;select id="tool"&gt;
+    &lt;option&gt;Chart.js — data charts&lt;/option&gt;
+    &lt;option&gt;QRCode.js — QR code generator&lt;/option&gt;
+    &lt;option&gt;COCO-SSD (TF.js) — object detection&lt;/option&gt;
+    &lt;option&gt;Web Speech API — speech synthesis/recognition&lt;/option&gt;
+    &lt;option&gt;Teachable Machine — custom image classifier&lt;/option&gt;
+    &lt;option&gt;MediaPipe Hand Landmarker — gesture control&lt;/option&gt;
+    &lt;option&gt;Tesseract.js — OCR text from images&lt;/option&gt;
+    &lt;option&gt;Transformers.js — zero-shot text classification&lt;/option&gt;
+    &lt;option&gt;Fetch API — live data from a public API&lt;/option&gt;
+  &lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Aerospace connection — why does this topic make sense in a space context?
+  &lt;textarea id="space" rows="2" placeholder="e.g. Mission control engineers monitor live telemetry from satellites. This simulates that job."&gt;&lt;/textarea&gt;&lt;/label&gt;
+&lt;label&gt;What is the hardest technical part you anticipate?
+  &lt;input id="hard" placeholder="e.g. Connecting live API data to the speech alert without duplicate announcements."&gt;&lt;/label&gt;
+&lt;label&gt;One honest limitation your app will have:
+  &lt;input id="limit" placeholder="e.g. The API has a rate limit — if refreshed too fast it returns an error."&gt;&lt;/label&gt;
+&lt;label&gt;If you had one more hour, what would you add?
+  &lt;input id="more" placeholder="e.g. A map showing the ISS ground track."&gt;&lt;/label&gt;
+
+&lt;button onclick="generate()"&gt;📄 Print Project Brief&lt;/button&gt;
+&lt;div id="plan"&gt;&lt;/div&gt;
+&lt;script&gt;
+function g(id){ return document.getElementById(id).value; }
+function generate(){
+  document.getElementById('plan').style.display='block';
+  document.getElementById('plan').textContent =
+    'CAPSTONE PROJECT PLAN\n' + g('name') + ' — ' + new Date().toLocaleDateString() + '\n\n' +
+    'PROJECT NAME\n' + g('pname') + '\n\n' +
+    'WHAT IT DOES\n' + g('what') + '\n\n' +
+    'MAIN TOOL\n' + g('tool') + '\n\n' +
+    'AEROSPACE CONNECTION\n' + g('space') + '\n\n' +
+    'HARDEST PART\n' + g('hard') + '\n\n' +
+    'KNOWN LIMITATION\n' + g('limit') + '\n\n' +
+    'FUTURE IMPROVEMENT\n' + g('more');
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Fill in every field. If you can't complete a field, it means you need more planning — don't start coding yet.</li><li>Show your completed plan to a classmate. Can they understand what your app does in 10 seconds? If not, revise the description.</li><li>Look at the 'hardest part' field. Break that into the smallest possible first step — just getting one thing working. Write that step on a Post-it.</li><li>Why is writing a project plan itself an example of K16 (information processing and presentation)?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul>
+              <li>K16 covers presenting information clearly and accurately to a specific audience. A project plan is technical communication directed at your teacher and future self.</li>
+              <li>The hardest part is usually the connection between two systems (API → chart, gesture → action). Start with each system separately, test it works, then connect them.</li>
+              <li>A good limitation is specific: not 'it might not work' but 'the COCO-SSD model cannot detect objects smaller than 50px in a 640x480 image.'</li>
+            </ul></div></details>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+
+
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="interactive-check mc-exercise">
+    <h4 class="check-title">According to the EDB AI framework, what is the MOST important quality in a capstone AI project? · 根據EDB AI框架，總結AI項目中最重要的品質是甚麼？</h4>
+    <div class="mc-options">
+      <label class="mc-option"><input type="radio" name="q-y9l9-mc" value="1"><span class="mc-text">Visual design — the app must look polished and professional.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l9-mc" value="2"><span class="mc-text">The process and design thinking — understanding why each choice was made and honestly acknowledging limitations.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l9-mc" value="3"><span class="mc-text">Complexity — the more features and tools used, the better.</span></label>
+      <label class="mc-option"><input type="radio" name="q-y9l9-mc" value="4"><span class="mc-text">Model accuracy — the AI must achieve above 90% accuracy on the task.</span></label>
+    </div>
+    <button type="button" class="check-submit" onclick="checkMCAnswer('q-y9l9-mc', 2)">Check Answer · 檢查答案</button>
+    <div class="check-feedback" id="q-y9l9-mc-feedback" hidden></div>
+    <p class="quiz-explain"><strong>Why:</strong> The EDB framework explicitly says 'process matters more than product.' Understanding why you made each choice, and honestly acknowledging limitations, demonstrates deeper learning than a complex or polished app.</p>
+  </div>
+<div class="interactive-check tf-exercise">
+    <h4 class="check-title">True or False? · 判斷對錯</h4>
+    <p class="tf-statement">A project plan is itself an example of K16 (Information Processing and Presentation) skill. · 項目計劃本身就是K16（資訊處理與演示）技能的一個例子。</p>
+    <div class="tf-options">
+      <label class="tf-option"><input type="radio" name="q-y9l9-tf" value="true"><span class="tf-text">True · 對</span></label>
+      <label class="tf-option"><input type="radio" name="q-y9l9-tf" value="false"><span class="tf-text">False · 錯</span></label>
+    </div>
+    <button type="button" class="check-submit" onclick="checkTFAnswer('q-y9l9-tf', true)">Check Answer · 檢查答案</button>
+    <div class="check-feedback" id="q-y9l9-tf-feedback" hidden></div>
+    <p class="quiz-explain"><strong>Why:</strong> K16 covers organising and presenting information clearly and accurately. A project plan processes your design thinking and presents it in a structured format — that is exactly what K16 is about.</p>
+  </div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="future-of-work-space.html">Previous</a>
+    <a class="next" href="capstone-build.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

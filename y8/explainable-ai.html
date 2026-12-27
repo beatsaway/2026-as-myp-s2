@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explainable AI: Why Did the Rover Choose That Rock? — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">Explainable AI: Why Did the Rover Choose That Rock?</span>
+  <span class="lesson-num">Lesson 8 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">Decision Tree vs Neura</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Explainable AI: Why Did the Rover Choose That Rock?</h2>
+<p class="lesson-sub">Decision tree = every step visible · Neural network = black box — which is safer?</p>
+<span class="tool-pill">🛠 Pure HTML/JS (no CDN needed)</span>
+
+<h3>Big Idea</h3>
+<p>A decision tree shows every rule — transparent, auditable, explainable. A neural network is a black box — accurate but opaque. For high-stakes decisions (medical, legal, space safety), explainability matters as much as accuracy: you need to know WHY, not just WHAT.</p>
+<p><strong>EDB Strand:</strong> AI Literacy — Explainability & Trust · K2</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain the difference between a decision tree and a neural network in terms of explainability.</li><li>Use an interactive decision tree to classify rocks and inspect the reasoning steps.</li><li>Identify one context where explainability is more important than raw accuracy.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-explainable-ai">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">A decision tree shows every rule — transparent, auditable, explainable.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>Decision Tree vs Neural Network</h2>
+<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>No CDN needed this lesson — pure HTML/JS. This builds on Y7 L6 (computer vision concepts) and L7 (COCO-SSD as a black-box model). Today you explore the alternative: a fully transparent model.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. Accuracy vs explainability tradeoff across model types.</caption><thead><tr><th scope="col">Model type</th><th scope="col">Accuracy</th><th scope="col">Explainability</th><th scope="col">Best for</th></tr></thead><tbody><tr><td>Decision tree</td><td>Medium (70-85%)</td><td>⭐⭐⭐⭐⭐ Full — every rule shown</td><td>Medical, legal, audit-required decisions</td></tr>
+<tr><td>Neural network (deep learning)</td><td>High (85-99%)</td><td>⭐ Very low — black box</td><td>Image recognition, speech, translation</td></tr>
+<tr><td>Logistic regression</td><td>Medium-high (75-90%)</td><td>⭐⭐⭐⭐ Good — feature weights shown</td><td>Credit scoring, medical risk</td></tr></tbody></table></div><p>There is no universally 'best' model. The right choice depends on the stakes of the decision. For a streaming recommendation (low stakes): use the most accurate model. For a medical diagnosis or parole decision (high stakes): explainability may be non-negotiable.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l8-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why might a hospital prefer explainable AI over a more accurate black-box AI for medical diagnosis?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because explainable AI is cheaper and faster to run.</button>
+<button class="opt-btn" data-opt="b" type="button">Because doctors must understand the reasoning to verify it and explain decisions to patients and regulators.</button>
+<button class="opt-btn" data-opt="c" type="button">Because hospitals are not allowed to use neural networks under Hong Kong law.</button>
+<button class="opt-btn" data-opt="d" type="button">Because explainable AI never makes diagnostic errors.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Medical accountability requires that decisions can be explained, audited and challenged. A black-box answer, even if usually correct, cannot be verified or explained to a patient — an ethical and legal problem." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Rock Classifier: Transparent vs Black Box</h2>
+<span class="tool-pill">🛠 Pure HTML/JS (no CDN — works offline)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> classify 3 rocks using the decision tree. For each, compare the transparent steps to the black-box output. · <strong>目標（10分鐘）：</strong>用決策樹分類3塊岩石。對每塊，將透明步驟與黑盒輸出比較。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Rock Classifier 🪨&lt;/title&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; max-width:600px; margin:2rem auto; padding:1rem;
+         background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  select { background:#1e293b; color:#e2e8f0; border:1px solid #334155;
+           padding:0.4rem 0.6rem; border-radius:8px; margin:0.3rem; }
+  button { background:#1e40af; color:#fff; border:0; padding:0.5rem 1.2rem;
+           border-radius:8px; cursor:pointer; margin:0.5rem 0; }
+  #steps { background:#1e293b; border-radius:10px; padding:1rem; min-height:60px; }
+  #steps li { margin:0.3rem 0; color:#34d399; }
+  .result { font-size:1.4rem; color:#60a5fa; font-weight:bold; margin:0.5rem 0; }
+  .bb { color:#f59e0b; font-size:0.9rem; margin:0.5rem 0; border:1px solid #334155;
+        border-radius:8px; padding:0.5rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🪨 Mars Rock Classifier&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Transparent Decision Tree:&lt;/strong&gt; choose rock properties.&lt;/p&gt;
+&lt;label&gt;Colour:
+  &lt;select id="colour"&gt;
+    &lt;option value="grey"&gt;Grey&lt;/option&gt;&lt;option value="red"&gt;Red/Orange&lt;/option&gt;
+    &lt;option value="white"&gt;White&lt;/option&gt;&lt;option value="black"&gt;Black/Dark&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;label&gt;Crystal size:
+  &lt;select id="crystal"&gt;
+    &lt;option value="large"&gt;Large visible crystals&lt;/option&gt;
+    &lt;option value="small"&gt;Small/fine crystals&lt;/option&gt;
+    &lt;option value="none"&gt;No crystals&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;label&gt;Hardness:
+  &lt;select id="hard"&gt;
+    &lt;option value="hard"&gt;Hard (scratches glass)&lt;/option&gt;
+    &lt;option value="soft"&gt;Soft (scratched by fingernail)&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;button onclick="classify()"&gt;🔍 Classify Rock&lt;/button&gt;
+&lt;h3&gt;Transparent reasoning steps:&lt;/h3&gt;
+&lt;ol id="steps"&gt;&lt;li style="color:#94a3b8"&gt;Press Classify to see steps.&lt;/li&gt;&lt;/ol&gt;
+&lt;p class="result" id="result"&gt;&lt;/p&gt;
+&lt;div class="bb" id="bb"&gt;&lt;/div&gt;
+&lt;script&gt;
+function classify() {
+  const c = document.getElementById('colour').value;
+  const x = document.getElementById('crystal').value;
+  const h = document.getElementById('hard').value;
+  const steps = [];
+  let result = '';
+
+  steps.push('Step 1: Check colour → ' + c);
+  if (c === 'red') {
+    steps.push('Step 2: Red colour → suggests iron oxide, likely SEDIMENTARY or volcanic.');
+    steps.push('Step 3: Check hardness → ' + h);
+    result = h === 'soft' ? 'SEDIMENTARY (sandstone/mudstone)' : 'VOLCANIC IGNEOUS (basalt)';
+  } else if (c === 'grey' || c === 'white') {
+    steps.push('Step 2: Grey/white → check crystal size → ' + x);
+    if (x === 'large') {
+      steps.push('Step 3: Large crystals → slow cooling underground → INTRUSIVE IGNEOUS (granite).');
+      result = 'INTRUSIVE IGNEOUS (granite)';
+    } else if (x === 'small') {
+      steps.push('Step 3: Small crystals → check hardness → ' + h);
+      result = h === 'hard' ? 'METAMORPHIC (marble/quartzite)' : 'SEDIMENTARY (limestone)';
+    } else {
+      steps.push('Step 3: No crystals → amorphous structure → ' + (h==='hard'?'OBSIDIAN (volcanic glass)':'SEDIMENTARY (chalk/clay)'));
+      result = h === 'hard' ? 'OBSIDIAN (volcanic glass)' : 'SEDIMENTARY (chalk/clay)';
+    }
+  } else {
+    steps.push('Step 2: Black/dark + check crystal → ' + x);
+    result = x === 'none' ? 'VOLCANIC IGNEOUS (basalt — rapid cooling)' : 'METAMORPHIC (schist/gneiss)';
+  }
+
+  document.getElementById('steps').innerHTML =
+    steps.map(s =&gt; `&lt;li&gt;${s}&lt;/li&gt;`).join('');
+  document.getElementById('result').textContent = '→ ' + result;
+
+  // Simulated black box
+  const fakeConf = (0.75 + Math.random()*0.2).toFixed(2);
+  document.getElementById('bb').innerHTML =
+    `🤖 &lt;strong&gt;Neural network says:&lt;/strong&gt; ${result} (confidence: ${fakeConf}) — no reasoning steps shown.`;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Classify 3 different rock combinations. Read the transparent steps for each.</li><li>Now look at the neural network output — same label, same confidence, no steps. Which would you trust more for a critical mission decision?</li><li>Think of one job or decision where you would REQUIRE the transparent decision tree even if the neural network is 10% more accurate.</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l8-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why might a hospital prefer explainable AI over a more accurate black-box AI for medical diagnosis?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because explainable AI is cheaper and faster to run.</button>
+<button class="opt-btn" data-opt="b" type="button">Because doctors must understand the reasoning to verify it and explain decisions to patients and regulators.</button>
+<button class="opt-btn" data-opt="c" type="button">Because hospitals are not allowed to use neural networks under Hong Kong law.</button>
+<button class="opt-btn" data-opt="d" type="button">Because explainable AI never makes diagnostic errors.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Medical accountability requires that decisions can be explained, audited and challenged. A black-box answer, even if usually correct, cannot be verified or explained to a patient — an ethical and legal problem." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l8-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A more accurate AI model is always preferable to a less accurate but more explainable model.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! In high-stakes domains (medicine, law, space safety), explainability can outweigh raw accuracy. You need to verify, audit and take accountability for decisions — which requires understanding WHY." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l8-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Why might a hospital prefer explainable AI over a more accurate black-box AI for medical diagnosis?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Because explainable AI is cheaper and faster to run.</button>
+<button class="opt-btn" data-opt="b" type="button">Because doctors must understand the reasoning to verify it and explain decisions to patients and regulators.</button>
+<button class="opt-btn" data-opt="c" type="button">Because hospitals are not allowed to use neural networks under Hong Kong law.</button>
+<button class="opt-btn" data-opt="d" type="button">Because explainable AI never makes diagnostic errors.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Medical accountability requires that decisions can be explained, audited and challenged. A black-box answer, even if usually correct, cannot be verified or explained to a patient — an ethical and legal problem." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l8-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A more accurate AI model is always preferable to a less accurate but more explainable model.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! In high-stakes domains (medicine, law, space safety), explainability can outweigh raw accuracy. You need to verify, audit and take accountability for decisions — which requires understanding WHY." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="ai-bias-fairness.html">Previous</a>
+    <a class="next" href="smart-rover-detection.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

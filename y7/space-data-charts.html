@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Data: Chart.js Bar Chart — Year 7</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="lesson-title">Space Data: Chart.js Bar Chart</span>
+  <span class="lesson-num">Lesson 4 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">What Is a CDN? How Doe</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Space Data: Chart.js Bar Chart</h2>
+<p class="lesson-sub">Load your first CDN library and turn the satellite table into an animated chart</p>
+<span class="tool-pill">🛠 Chart.js v4 via CDN</span>
+<p><a href="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>A CDN (Content Delivery Network) is a network of fast servers around the world. Instead of downloading Chart.js and saving it in your folder, you write its URL in a &lt;script&gt; tag and the browser fetches it instantly. This is how almost all modern web tools work.</p>
+<p><strong>EDB Strand:</strong> K16 Information Processing & Presentation · E1 Computer Networks</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain what a CDN is and how a <script src='URL'> tag loads a library.</li><li>Use Chart.js to create an animated bar chart from satellite altitude data.</li><li>Identify one pattern the chart reveals that the table does not.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-space-data-charts">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">A CDN (Content Delivery Network) is a network of fast servers around the world.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>What Is a CDN? How Does It Work?</h2>
+<p>When your browser loads a webpage, it can also load extra code from other servers. A <strong>CDN (Content Delivery Network)</strong> is a system of servers placed around the world. When you request <code>chart.js</code> from jsDelivr's CDN, the nearest server sends the file back — usually in under 100 milliseconds.</p><div class="callout callout-key"><p class="callout-title">How the CDN script tag works · CDN script標籤的工作原理</p><p>When the browser reads: <br><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;</code><br>It makes an HTTP GET request to that URL, downloads the JavaScript file (~50KB), and runs it. After that, Chart.js functions are available on your page. This is <strong>E1 (Computer Networks)</strong> in action — your page uses the internet to load a tool.</p></div><p>Loading libraries from CDN URLs is how the entire modern web works — React, Vue, Bootstrap, TensorFlow.js, MediaPipe — all available as CDN script tags. You will use this pattern in almost every lesson this year.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y7l4-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does CDN stand for?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Data Network</button>
+<button class="opt-btn" data-opt="b" type="button">Content Delivery Network</button>
+<button class="opt-btn" data-opt="c" type="button">Cascading Design Node</button>
+<button class="opt-btn" data-opt="d" type="button">Central Download Node</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! CDN = Content Delivery Network. A system of servers around the world that deliver files (libraries, images, videos) quickly to users wherever they are." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Animated Satellite Altitude Bar Chart</h2>
+<span class="tool-pill">🛠 Chart.js v4 (CDN — needs internet)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> build the chart from the satellite data in L3. Try pie and line chart types too. · <strong>目標（10分鐘）：</strong>用L3的衛星數據建立圖表。也試試圓餅圖和折線圖類型。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Satellite Altitude Chart&lt;/title&gt;
+&lt;!-- Load Chart.js from CDN — the browser downloads this from the internet --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; background:#0f172a; color:#e2e8f0;
+         max-width:700px; margin:2rem auto; padding:1rem; }
+  h2 { color:#60a5fa; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🛰 How High Are Satellites?&lt;/h2&gt;
+&lt;canvas id="myChart" width="600" height="350"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+// Your data — matches the L3 table
+const labels = ['Tiangong (LEO)', 'BeiDou (MEO)', 'Fengyun (GEO)', 'Hubble (LEO)', 'GPS (MEO)'];
+const altitudes = [390, 21528, 35786, 547, 20200]; // km
+
+new Chart(document.getElementById('myChart'), {
+  type: 'bar',   // try: 'pie', 'line', 'doughnut'
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'Altitude (km)',
+      data: altitudes,
+      backgroundColor: ['#60a5fa','#34d399','#f59e0b','#a78bfa','#f43f5e'],
+      borderRadius: 8,
+    }]
+  },
+  options: {
+    animation: { duration: 1200 },
+    plugins: { legend: { labels: { color:'#e2e8f0' } } },
+    scales: {
+      x: { ticks: { color:'#94a3b8' } },
+      y: { ticks: { color:'#94a3b8' }, beginAtZero: true,
+           title: { display:true, text:'km above Earth', color:'#94a3b8' } }
+    }
+  }
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. The chart animates on load — which satellite is by far the highest?</li><li>Change <code>type: 'bar'</code> to <code>type: 'pie'</code>. What does the pie chart show better? What does it hide?</li><li>Add a 6th entry: the Moon (average distance 384 400 km). What happens to the other bars? Why is this a problem?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul><li>GEO (35,786 km) is about 92× higher than the ISS. The delay in phone calls via GEO satellites is caused by this distance.</li><li>Adding the Moon collapses all satellites to near zero — a scale problem. This is why choosing the right chart for your data matters.</li></ul></div></details>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y7l4-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does CDN stand for?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Data Network</button>
+<button class="opt-btn" data-opt="b" type="button">Content Delivery Network</button>
+<button class="opt-btn" data-opt="c" type="button">Cascading Design Node</button>
+<button class="opt-btn" data-opt="d" type="button">Central Download Node</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! CDN = Content Delivery Network. A system of servers around the world that deliver files (libraries, images, videos) quickly to users wherever they are." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y7l4-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — You need to download Chart.js to your computer before you can use it in a webpage.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! CDN allows you to load Chart.js directly from a URL in a script tag. No download or installation needed — the browser fetches it over the internet." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y7l4-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What does CDN stand for?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Data Network</button>
+<button class="opt-btn" data-opt="b" type="button">Content Delivery Network</button>
+<button class="opt-btn" data-opt="c" type="button">Cascading Design Node</button>
+<button class="opt-btn" data-opt="d" type="button">Central Download Node</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! CDN = Content Delivery Network. A system of servers around the world that deliver files (libraries, images, videos) quickly to users wherever they are." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y7l4-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — You need to download Chart.js to your computer before you can use it in a webpage.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! CDN allows you to load Chart.js directly from a URL in a script tag. No download or installation needed — the browser fetches it over the internet." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="space-data-tables.html">Previous</a>
+    <a class="next" href="qr-codes-data-encoding.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

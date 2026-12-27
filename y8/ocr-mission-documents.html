@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCR Part 2: Mission Document Scanner — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">OCR Part 2: Mission Document Scanner</span>
+  <span class="lesson-num">Lesson 4 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">HTML5 Drag and Drop Fi</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>OCR Part 2: Mission Document Scanner</h2>
+<p class="lesson-sub">Drag, drop, scan — then verify every word before trusting it</p>
+<span class="tool-pill">🛠 Tesseract.js v5 via CDN</span>
+<p><a href="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>Building a production-grade OCR tool reinforces K16 (automated data extraction) and the core AI literacy principle: 'verify before trusting.' Even high-confidence OCR outputs must be human-checked for critical documents.</p>
+<p><strong>EDB Strand:</strong> K16 Information Processing & Presentation · AI Literacy</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Build a drag-and-drop file interface using HTML5 drag events.</li><li>Display OCR progress using a progress bar.</li><li>Identify and document OCR errors in a scanned document.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-ocr-mission-documents">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Building a production-grade OCR tool reinforces K16 (automated data extraction) and the core AI literacy principle: 'verify before trusting.' Even high-confidence OCR outputs must be human-checked for critical documents.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>HTML5 Drag and Drop File Interface</h2>
+<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>Same Tesseract.js CDN as L3. This lesson builds a full professional-grade OCR tool on top. Key new concept: HTML5 drag-and-drop events (<code>ondragover</code>, <code>ondragleave</code>, <code>ondrop</code>) let users drag files directly onto a webpage element.</p></div><p>The key drag-drop pattern: prevent the default browser behavior (which would open the file), then read the dragged file from e.dataTransfer.files[0]. This is the same method used in Google Docs, Figma and most modern web apps.</p>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l4-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What should you always do after OCR processes a critical mission document?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Delete the original image to save storage space.</button>
+<button class="opt-btn" data-opt="b" type="button">Verify the extracted text against the original source before using it.</button>
+<button class="opt-btn" data-opt="c" type="button">Run OCR a second time — if it gives the same result, it must be correct.</button>
+<button class="opt-btn" data-opt="d" type="button">Trust it if the confidence score is above 80%.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! OCR can be wrong even at 95%+ confidence — especially with technical terms, numbers and handwriting. Always verify critical outputs against the original." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Mission Document Scanner</h2>
+<span class="tool-pill">🛠 Tesseract.js v5 (CDN — WASM, local, no server)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> build the full scanner, scan a document image, find and document 2–3 OCR errors. · <strong>目標（10分鐘）：</strong>建立完整的掃描器，掃描文件圖像，找出並記錄2-3個OCR錯誤。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Mission Document Scanner 🚀&lt;/title&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; max-width:650px; margin:2rem auto; padding:1rem;
+         background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  #drop { border:2px dashed #334155; border-radius:12px; padding:2rem;
+          text-align:center; color:#94a3b8; cursor:pointer; }
+  #drop.over { border-color:#60a5fa; background:#1e293b; }
+  #bar-wrap { background:#334155; border-radius:8px; height:12px; margin:0.5rem 0; }
+  #bar { background:#34d399; height:100%; border-radius:8px; width:0; transition:width 0.3s; }
+  #conf   { color:#34d399; }
+  #status { color:#94a3b8; font-size:0.9rem; }
+  #out { background:#1e293b; border-radius:10px; padding:1rem; min-height:100px;
+         white-space:pre-wrap; width:100%; box-sizing:border-box;
+         border:1px solid #334155; color:#e2e8f0; resize:vertical; }
+  button { background:#1e40af; color:#fff; border:0; padding:0.5rem 1rem;
+           border-radius:8px; cursor:pointer; margin:0.3rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;📄 Mission Document Scanner&lt;/h2&gt;
+&lt;div id="drop"&gt;📂 Drag &amp; drop an image here, or click to select&lt;/div&gt;
+&lt;input type="file" id="file" accept="image/*" style="display:none"&gt;
+&lt;div id="bar-wrap"&gt;&lt;div id="bar"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p id="status"&gt;Drop an image to begin.&lt;/p&gt;
+&lt;p&gt;Confidence: &lt;span id="conf"&gt;—&lt;/span&gt;&lt;/p&gt;
+&lt;textarea id="out" rows="10" readonly&gt;Extracted text appears here…&lt;/textarea&gt;
+&lt;button onclick="copy()"&gt;📋 Copy Text&lt;/button&gt;
+&lt;script&gt;
+const drop = document.getElementById('drop');
+const fi   = document.getElementById('file');
+drop.onclick = () =&gt; fi.click();
+drop.ondragover = e =&gt; { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = ()  =&gt; drop.classList.remove('over');
+drop.ondrop = e =&gt; { e.preventDefault(); drop.classList.remove('over');
+                     scan(e.dataTransfer.files[0]); };
+fi.onchange = e =&gt; scan(e.target.files[0]);
+
+async function scan(file) {
+  if (!file) return;
+  document.getElementById('status').textContent = '⏳ Scanning…';
+  document.getElementById('bar').style.width = '0';
+  const { data: { text, confidence } } = await Tesseract.recognize(file, 'eng', {
+    logger: m =&gt; {
+      if (m.status === 'recognizing text') {
+        document.getElementById('bar').style.width = (m.progress*100) + '%';
+        document.getElementById('status').textContent =
+          (m.progress*100).toFixed(0) + '%…';
+      }
+    }
+  });
+  document.getElementById('out').value = text;
+  document.getElementById('conf').textContent = confidence.toFixed(1) + '%';
+  document.getElementById('status').textContent =
+    '✅ Done — VERIFY this text against the original before trusting it!';
+}
+
+function copy() {
+  navigator.clipboard.writeText(document.getElementById('out').value)
+    .then(() =&gt; alert('Copied!'));
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. Drag a space mission image (or any printed text photo) onto the drop zone.</li><li>Watch the progress bar fill. Record the confidence score.</li><li>Find 2–3 errors: what did OCR get wrong? Write: 'OCR said: ___ | Correct: ___'.</li><li>Try dragging a handwriting photo. How much did confidence drop?</li><li>Why should a pilot NEVER skip verifying OCR output on a preflight checklist?</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l4-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What should you always do after OCR processes a critical mission document?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Delete the original image to save storage space.</button>
+<button class="opt-btn" data-opt="b" type="button">Verify the extracted text against the original source before using it.</button>
+<button class="opt-btn" data-opt="c" type="button">Run OCR a second time — if it gives the same result, it must be correct.</button>
+<button class="opt-btn" data-opt="d" type="button">Trust it if the confidence score is above 80%.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! OCR can be wrong even at 95%+ confidence — especially with technical terms, numbers and handwriting. Always verify critical outputs against the original." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y8l4-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — An OCR error rate of 1% means approximately 500 wrong characters in a 50,000-character document.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! 1% × 50,000 = 500 wrong characters. In a medicine dosage or rocket specification document, even one error could be catastrophic." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l4-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What should you always do after OCR processes a critical mission document?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Delete the original image to save storage space.</button>
+<button class="opt-btn" data-opt="b" type="button">Verify the extracted text against the original source before using it.</button>
+<button class="opt-btn" data-opt="c" type="button">Run OCR a second time — if it gives the same result, it must be correct.</button>
+<button class="opt-btn" data-opt="d" type="button">Trust it if the confidence score is above 80%.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! OCR can be wrong even at 95%+ confidence — especially with technical terms, numbers and handwriting. Always verify critical outputs against the original." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="a" id="q-y8l4-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — An OCR error rate of 1% means approximately 500 wrong characters in a 50,000-character document.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! 1% × 50,000 = 500 wrong characters. In a medicine dosage or rocket specification document, even one error could be catastrophic." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="ocr-concepts.html">Previous</a>
+    <a class="next" href="sensor-data-charts.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>

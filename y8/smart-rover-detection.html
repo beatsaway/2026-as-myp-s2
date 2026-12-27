@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Rover Part 1: Object Detection Pipeline — Year 8</title>
+<link rel="stylesheet" href="../../assets/v5.css">
+</head>
+<body>
+
+<header id="lesson-header">
+  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="lesson-title">Smart Rover Part 1: Object Detection Pipeline</span>
+  <span class="lesson-num">Lesson 9 / 12</span>
+  <a id="home-link" href="../../index.html">⌂ Home</a>
+</header>
+
+<nav id="tab-bar" aria-label="Lesson sections">
+<button class="tab-btn" id="btn-tab-overview" data-panel="0">
+  <span class="tab-icon">🎯</span>
+  <span class="tab-label">Overview</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
+  <span class="tab-icon">📖</span>
+  <span class="tab-label">The Perceive → Reason </span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
+  <span class="tab-icon">⚡</span>
+  <span class="tab-label">Activity</span>
+  <span class="tab-check">✓</span>
+</button>
+<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
+  <span class="tab-icon">✅</span>
+  <span class="tab-label">Quiz</span>
+  <span class="tab-check">✓</span>
+</button>
+</nav>
+
+<main id="content-area" role="main">
+<div class="tab-panel active" id="tab-overview">
+<h2>Smart Rover Part 1: Object Detection Pipeline</h2>
+<p class="lesson-sub">Perceive → Reason → Act · Today: the Perceive step with COCO-SSD</p>
+<span class="tool-pill">🛠 TensorFlow.js + COCO-SSD via CDN</span>
+<p><a href="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
+<h3>Big Idea</h3>
+<p>Every autonomous system follows Perceive → Reason → Act. This lesson builds the 'Perceive' step: COCO-SSD extracts labels and positions from webcam frames. In L10 you add Reason (IF-THEN rules) and Act (voice alert).</p>
+<p><strong>EDB Strand:</strong> K2 Programming Concepts · AI Literacy · K1 Computer Systems</p>
+<h3>What you will be able to do</h3>
+<ul class="objectives-list">
+<li>Explain the Perceive → Reason → Act architecture of autonomous systems.</li><li>Run COCO-SSD and colour-code bounding boxes by obstacle class.</li><li>Define and modify an OBSTACLE_CLASSES array.</li>
+</ul>
+<div class="quiz-section">
+<p class="quiz-section-title">Check your understanding before we start</p>
+<div class="qblock" data-correct="a" id="ov-smart-rover-detection">
+  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">Every autonomous system follows Perceive → Reason → Act.</button>
+    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
+    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-sec-0">
+<h2>The Perceive → Reason → Act Pipeline</h2>
+<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>TF.js + COCO-SSD from Y7 L7 — same two CDN script tags. Same <code>cocoSsd.load()</code> call. This time we use it as the foundation of a rover AI pipeline rather than just a demo.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. Autonomous system pipeline.</caption><thead><tr><th scope="col">Step</th><th scope="col">What it does</th><th scope="col">Y8 implementation</th><th scope="col">Real rover equivalent</th></tr></thead><tbody><tr><td>Perceive</td><td>Sense the environment</td><td>COCO-SSD on webcam → labels + positions (this lesson)</td><td>Stereo cameras + depth sensors</td></tr>
+<tr><td>Reason</td><td>Decide what to do</td><td>IF-THEN rules on OBSTACLE_CLASSES (L10)</td><td>Path planning algorithm</td></tr>
+<tr><td>Act</td><td>Execute the decision</td><td>Voice alert + status display (L10)</td><td>Motor commands, brake system</td></tr></tbody></table></div>
+<div class="quiz-section">
+<p class="quiz-section-title">Quick check</p>
+<div class="qblock" data-correct="b" id="q-y8l9-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is the 'Perceive' step in an autonomous rover AI pipeline?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The rover sends a signal to mission control requesting instructions.</button>
+<button class="opt-btn" data-opt="b" type="button">Sensors capture data and AI extracts meaning — labels, positions, confidence scores.</button>
+<button class="opt-btn" data-opt="c" type="button">The rover applies brakes when an obstacle appears in its path.</button>
+<button class="opt-btn" data-opt="d" type="button">The rover records a video log for engineers to review later.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The Perceive step is about sensing — raw sensor data (camera pixels) goes in, structured meaning (labels + positions) comes out. COCO-SSD is performing this step." data-err="Not quite — try another option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-activity">
+<h2>Colour-Coded Obstacle Detector</h2>
+<span class="tool-pill">🛠 TensorFlow.js + COCO-SSD (CDN, ~8MB, webcam required)</span>
+<p class="activity-goal"><strong>Goal (10 min):</strong> run the detector, observe red vs blue boxes, then add 'laptop' and 'cup' to OBSTACLE_CLASSES and re-test. · <strong>目標（10分鐘）：</strong>運行偵測器，觀察紅色與藍色框，然後將「laptop」和「cup」添加到OBSTACLE_CLASSES並重新測試。</p><p><em>Requires Chrome/Edge, webcam, internet (~8MB first run).</em></p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Rover Obstacle Detector 🤖&lt;/title&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  body { font-family:sans-serif; text-align:center; background:#0f172a; color:#e2e8f0; }
+  h2 { color:#60a5fa; }
+  #container { position:relative; display:inline-block; }
+  video, canvas { border-radius:12px; }
+  canvas { position:absolute; top:0; left:0; }
+  #status { color:#94a3b8; }
+  #legend { margin:0.5rem; color:#94a3b8; font-size:0.9rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;🤖 Rover Obstacle Detector&lt;/h2&gt;
+&lt;p id="status"&gt;Loading TF.js + COCO-SSD… (~8MB on first run)&lt;/p&gt;
+&lt;div id="container"&gt;
+  &lt;video id="v" width="640" height="480" autoplay muted playsinline&gt;&lt;/video&gt;
+  &lt;canvas id="c" width="640" height="480"&gt;&lt;/canvas&gt;
+&lt;/div&gt;
+&lt;p id="legend"&gt;🔴 Red = obstacle &nbsp; 🔵 Blue = safe object&lt;/p&gt;
+&lt;script&gt;
+// CHANGE THIS LIST to test different obstacle definitions
+const OBSTACLE_CLASSES = ['person', 'car', 'truck', 'bus', 'motorcycle'];
+
+async function run() {
+  const v = document.getElementById('v');
+  const ctx = document.getElementById('c').getContext('2d');
+  v.srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
+  await new Promise(r =&gt; v.onloadeddata = r);
+  document.getElementById('status').textContent = 'Webcam ready. Loading COCO-SSD model…';
+  const model = await cocoSsd.load();
+  document.getElementById('status').textContent = '✅ Detecting — red = obstacle, blue = safe.';
+
+  async function detect() {
+    const preds = await model.detect(v);
+    ctx.clearRect(0, 0, 640, 480);
+    for (const p of preds) {
+      const isObstacle = OBSTACLE_CLASSES.includes(p.class);
+      const colour = isObstacle ? '#f43f5e' : '#60a5fa';
+      const [x, y, w, h] = p.bbox;
+      ctx.strokeStyle = colour; ctx.lineWidth = 3;
+      ctx.strokeRect(x, y, w, h);
+      const label = `${p.class} ${(p.score*100).toFixed(0)}%`;
+      const tw = ctx.measureText(label).width + 10;
+      ctx.fillStyle = colour;
+      ctx.fillRect(x, y - 24, tw, 24);
+      ctx.fillStyle = '#0f172a'; ctx.font = '14px sans-serif';
+      ctx.fillText(label, x + 5, y - 6);
+    }
+    requestAnimationFrame(detect);
+  }
+  detect();
+}
+run().catch(e =&gt; { document.getElementById('status').textContent = 'Error: ' + e.message; });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><ol><li>Save, open in Chrome/Edge, allow webcam. Wait ~15s for model load.</li><li>Hold up objects. Which get red boxes? Which get blue?</li><li>Add 'laptop' and 'cup' to OBSTACLE_CLASSES. How does the behaviour change?</li><li>Try OBSTACLE_CLASSES = [] (empty). What happens? Why?</li></ol>
+<div class="quiz-section">
+<p class="quiz-section-title">Before moving on — check what you learned</p>
+<div class="qblock" data-correct="b" id="q-y8l9-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is the 'Perceive' step in an autonomous rover AI pipeline?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The rover sends a signal to mission control requesting instructions.</button>
+<button class="opt-btn" data-opt="b" type="button">Sensors capture data and AI extracts meaning — labels, positions, confidence scores.</button>
+<button class="opt-btn" data-opt="c" type="button">The rover applies brakes when an obstacle appears in its path.</button>
+<button class="opt-btn" data-opt="d" type="button">The rover records a video log for engineers to review later.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The Perceive step is about sensing — raw sensor data (camera pixels) goes in, structured meaning (labels + positions) comes out. COCO-SSD is performing this step." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l9-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — COCO-SSD trained on Earth images would reliably detect Martian rocks as obstacles.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Martian rocks look nothing like COCO-SSD's 80 Earth-based training classes (person, car, bottle, etc.). It would misclassify or completely miss them — a critical failure for rover navigation." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+</div>
+
+<div class="tab-panel" id="tab-quiz">
+<h2>Lesson Quiz</h2>
+<p>Answer both questions correctly to complete this lesson.</p>
+<div class="quiz-section">
+<div class="qblock" data-correct="b" id="q-y8l9-mc">
+  <p class="qblock-question"><span class="qnum">Q1.</span> What is the 'Perceive' step in an autonomous rover AI pipeline?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The rover sends a signal to mission control requesting instructions.</button>
+<button class="opt-btn" data-opt="b" type="button">Sensors capture data and AI extracts meaning — labels, positions, confidence scores.</button>
+<button class="opt-btn" data-opt="c" type="button">The rover applies brakes when an obstacle appears in its path.</button>
+<button class="opt-btn" data-opt="d" type="button">The rover records a video log for engineers to review later.</button></div>
+  <div class="qblock-feedback" data-ok="✓ Correct! The Perceive step is about sensing — raw sensor data (camera pixels) goes in, structured meaning (labels + positions) comes out. COCO-SSD is performing this step." data-err="Not quite — try another option."></div>
+</div>
+<div class="qblock" data-correct="b" id="q-y8l9-tf">
+  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — COCO-SSD trained on Earth images would reliably detect Martian rocks as obstacles.</p>
+  <div class="options">
+    <button class="opt-btn" data-opt="a" type="button">True</button>
+    <button class="opt-btn" data-opt="b" type="button">False</button>
+  </div>
+  <div class="qblock-feedback" data-ok="✓ Correct! Martian rocks look nothing like COCO-SSD's 80 Earth-based training classes (person, car, bottle, etc.). It would misclassify or completely miss them — a critical failure for rover navigation." data-err="Not quite — try the other option."></div>
+</div>
+</div>
+<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
+</div>
+
+<div class="tab-panel" id="tab-nav-hidden" style="display:none">
+  <nav class="lesson-nav">
+    <a class="prev" href="explainable-ai.html">Previous</a>
+    <a class="next" href="smart-rover-capstone.html">Next Lesson</a>
+  </nav>
+</div>
+</main>
+
+<script src="../../assets/v5.js"></script>
+<script>
+// attach lesson nav after last panel completes
+document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = document.querySelector('.lesson-nav');
+    if (nav) {
+      nav.closest('div').style.display = '';
+      nav.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { once: true });
+});
+</script>
+</body>
+</html>
