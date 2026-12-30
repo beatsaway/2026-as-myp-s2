@@ -3,95 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>project Build: Make Your Space AI App — Year 9</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Project Build: Payload Experiment App — Year 9 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 9 · Space AI & Data Scientist</span>
-  <span class="lesson-title">project Build: Make Your Space AI App</span>
-  <span class="lesson-num">Lesson 10 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 9 · Payload</span>
+  <span class="lesson-title">Project Build: Payload Experiment App</span>
+  <span class="lesson-num">10 / 12</span>
+  <a id="home-link" href="index.html">Year 9</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">Iterative Development:</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>project Build: Make Your Space AI App</h2>
-<p class="lesson-sub">Open build session — start with the smallest working version, then add features one at a time</p>
-<span class="tool-pill">🛠 Student's choice — any tool from Y7–Y9</span>
-<p><a href="Student's choice" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
-<h3>Big Idea</h3>
-<p>Building is learning. Even a simple working app demonstrates more understanding than a perfect plan. Start with the smallest working version — get one feature working, then add more. This is iterative development. The goal is a working app you can explain, not an impressive app you cannot.</p>
-<p><strong>EDB Strand:</strong> K16 · K2 · K1 · E1 · AI Literacy — full Year 7–9 integration</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Build a working single-page web app that uses at least one AI or data tool from Y7–Y9.</li><li>Demonstrate iterative development: start with one working feature before adding more.</li><li>Complete the 4-item done checklist: works / aerospace / tool / limitation.</li><li>Identify and honestly describe one specific limitation of your built artefact.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-capstone-build">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Building is learning.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="feature">feature</button><button class="chip" type="button" data-word="value">value</button><button class="chip" type="button" data-word="checks">checks</button><button class="chip" type="button" data-word="poster">poster</button><button class="chip" type="button" data-word="password">password</button></div>
+    <div class="cloze-text">Build the smallest working <button class="blank" type="button" data-answer="feature"></button> first, such as showing one station reading on the page. A simple app you understand is stronger than a copied complex app that you cannot explain. First show one payload <button class="blank" type="button" data-answer="value"></button>, then add <button class="blank" type="button" data-answer="checks"></button> that test whether that value is possible or still fresh. Extra features can wait until the first path works.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>Iterative Development: One Feature at a Time</h2>
-<div class="callout callout-info"><p class="callout-title">Quick Recap · 快速回顧</p><p>All the CDN tools from Y7–Y9 — here they all are in one place as a reference. Use your L9 project plan. Start with the <em>smallest thing first.</em></p></div><p><strong>Iterative development</strong> means building in small, testable steps:</p><ol><li>Get the core tool working — just display something, even a placeholder value.</li><li>Add the aerospace data or logic — the actual numbers, the real API, the trained model.</li><li>Add the display layer — make it look like it belongs in a space context.</li><li>Add error handling — what happens if the API is down? If the model fails?</li><li>Test and identify your limitation honestly.</li></ol><div class="callout callout-key"><p class="callout-title">Stuck? Try the smallest thing first · 卡住了？試試最小的步驟</p><p>If nothing works: open the browser console (F12 → Console tab). The error message tells you exactly what failed. Copy the error message and search for it. Most errors are either: (1) a typo in a variable name, (2) a missing CDN script tag, or (3) an async function that needs <code>await</code>.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. Minimal first steps for each tool — get this working before adding any space logic.</caption><thead><tr><th scope="col">Tool</th><th scope="col">CDN import (copy this)</th><th scope="col">Minimal first step</th></tr></thead><tbody><tr><td>Chart.js</td><td><code>https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js</code></td><td>Draw a bar chart with 3 hardcoded numbers — no data yet</td></tr>
-<tr><td>QRCode.js</td><td><code>https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js</code></td><td>Generate one QR code for a fixed URL</td></tr>
-<tr><td>Transformers.js</td><td><code>https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js</code> (ES module)</td><td>Load model, classify one hardcoded sentence</td></tr>
-<tr><td>Fetch API</td><td>Built-in — no import needed</td><td>fetch() one URL and console.log the result</td></tr>
-<tr><td>Web Speech API</td><td>Built-in — no import needed</td><td>window.speechSynthesis.speak(new SpeechSynthesisUtterance('Hello'))</td></tr>
-<tr><td>MediaPipe</td><td>CDN ES module (see Y8 L1)</td><td>Get webcam running and log landmarks to console</td></tr></tbody></table></div><p><strong>Done checklist — your app is ready when:</strong></p><ul><li>✓ It runs without errors in Chrome or Edge</li><li>✓ The aerospace theme is clear from the content (not just the title)</li><li>✓ At least one AI or data tool from Y7–Y9 is used correctly</li><li>✓ You can clearly state one specific limitation</li></ul><p>A simple app that works and that you fully understand is worth far more — for learning and for assessment — than a complex app you copied without understanding.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="panel1-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'iterative development' mean?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Writing all the code at once, then testing it once at the end.</button>
-<button class="opt-btn" data-opt="b" type="button">Building the smallest working version first, then adding features one at a time, testing after each addition.</button>
-<button class="opt-btn" data-opt="c" type="button">Repeating the same code multiple times with minor variations.</button>
-<button class="opt-btn" data-opt="d" type="button">Using an AI to automatically generate all the code without any human input.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Iterative development means building and testing in small increments. Each step produces a working (even if minimal) result. This catches errors early and makes it easier to understand what caused each problem." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Open Build Session</h2>
-<span class="tool-pill">🛠 Student's choice — refer to your L9 project plan</span>
-<p class="activity-goal"><strong>Goal (class period):</strong> build your single-page app using your L9 plan. Aim for the done checklist by the end of the lesson. · <strong>目標（一節課）：</strong>使用你的L9計劃建立你的單頁應用程序。在課程結束前完成完成清單。</p><p>Use the starter templates below to get each tool running immediately:</p><pre><code>&lt;!-- STARTER: Fetch API (replace URL with your own) --&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!-- STARTER: Fetch API (replace URL with your own) --&gt;
 &lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Space Data App&lt;/title&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;h2&gt;🛰 Space Data&lt;/h2&gt;
@@ -104,89 +39,60 @@ async function load() {
 }
 load();
 &lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;</code></pre><pre><code>&lt;!-- STARTER: Chart.js (add your CDN then replace data) --&gt;
-&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Space Chart&lt;/title&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;
-&lt;/head&gt;&lt;body&gt;
-&lt;canvas id="c" width="500" height="300"&gt;&lt;/canvas&gt;
-&lt;script&gt;
-new Chart(document.getElementById('c'), {
-  type:'bar',
-  data:{ labels:['ISS','Hubble','GPS'], datasets:[{label:'Altitude (km)',
-    data:[412,547,20200], backgroundColor:['#60a5fa','#34d399','#fbbf24']}] }
-});
-&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;</code></pre><ol><li>Start with the simplest version — get ONE feature working and showing on screen before adding anything else.</li><li>Every time you add a new feature, test it immediately. If it breaks, you know exactly what caused the problem.</li><li>When you hit an error, open the browser console (F12). Copy the error message and search for it — most errors have been seen before.</li><li>Before the lesson ends, complete the done checklist and write one sentence: 'My app's limitation is: ___'</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul>
-              <li>Most common errors: (1) missing CDN script tag — check &lt;head&gt;; (2) variable used before it is defined; (3) async fetch result used without await; (4) HTML element ID doesn't match the JS getElementById call.</li>
-              <li>If the model download (Transformers.js) seems stuck: open Network tab (F12) and check the download progress. It is 90 MB — on a slow connection this takes a few minutes.</li>
-              <li>Simple is better: a live ISS number displayed in a coloured box is a valid, complete artefact. Add complexity only after the core works.</li>
-            </ul></div></details>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="panel2-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'iterative development' mean?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Writing all the code at once, then testing it once at the end.</button>
-<button class="opt-btn" data-opt="b" type="button">Building the smallest working version first, then adding features one at a time, testing after each addition.</button>
-<button class="opt-btn" data-opt="c" type="button">Repeating the same code multiple times with minor variations.</button>
-<button class="opt-btn" data-opt="d" type="button">Using an AI to automatically generate all the code without any human input.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Iterative development means building and testing in small increments. Each step produces a working (even if minimal) result. This catches errors early and makes it easier to understand what caused each problem." data-err="Not quite — try another option."></div>
+&lt;/body&gt;&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>payload-app.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">Build the smallest working feature first: show one payload value, then add checks, then display. A simple app you understand is stronger than a copied complex app.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">After the starter page loaded, what appeared in the output box?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">JSON text from the station API</button>
+<button class="opt-btn" data-opt="b" type="button">A blank Moral Machine score</button>
+<button class="opt-btn" data-opt="c" type="button">A Teachable Machine trainer</button></div>
+  <div class="qblock-feedback" data-ok="The starter fetches station data and prints the JSON." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="panel2-tf1">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — It is better to have a complete plan and no working code than a simple working app with an honest limitation identified.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! A working app — even a simple one — demonstrates practical understanding, debugging ability, and iterative thinking. The EDB values working artefacts with honest reflection over elaborate plans that were never executed." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Which kind of keys could you read in that text?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Keys such as latitude or altitude</button>
+<button class="opt-btn" data-opt="b" type="button">Only CSS colour names</button>
+<button class="opt-btn" data-opt="c" type="button">Only the file name</button></div>
+  <div class="qblock-feedback" data-ok="The JSON includes station keys and numbers." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What should you build first?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">One working feature, such as showing one live or sample value</button>
+<button class="opt-btn" data-opt="b" type="button">Every feature at once</button>
+<button class="opt-btn" data-opt="c" type="button">A poster with no file</button></div>
+  <div class="qblock-feedback" data-ok="Iterative building starts with the smallest working version." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Your app is ready to show when what is true?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">It runs, the payload purpose is clear, and you can name one limitation</button>
+<button class="opt-btn" data-opt="b" type="button">It uses every tool from Year 7 to Year 9</button>
+<button class="opt-btn" data-opt="c" type="button">It has no data</button></div>
+  <div class="qblock-feedback" data-ok="Working, clear purpose, and an honest limitation are enough." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="panel3-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'iterative development' mean?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Writing all the code at once, then testing it once at the end.</button>
-<button class="opt-btn" data-opt="b" type="button">Building the smallest working version first, then adding features one at a time, testing after each addition.</button>
-<button class="opt-btn" data-opt="c" type="button">Repeating the same code multiple times with minor variations.</button>
-<button class="opt-btn" data-opt="d" type="button">Using an AI to automatically generate all the code without any human input.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Iterative development means building and testing in small increments. Each step produces a working (even if minimal) result. This catches errors early and makes it easier to understand what caused each problem." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="panel3-tf1">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — It is better to have a complete plan and no working code than a simple working app with an honest limitation identified.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! A working app — even a simple one — demonstrates practical understanding, debugging ability, and iterative thinking. The EDB values working artefacts with honest reflection over elaborate plans that were never executed." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="capstone-planning.html">Previous</a>
-    <a class="next" href="capstone-present.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">If the app shows a number, what extra evidence do you need before you say the experiment data is reliable?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the starter output as the control.</li><li>Change only one thing: show one key, such as altitude, instead of the whole JSON dump.</li><li>Save and open again. Compare the new display with the control.</li></ol>
+      <nav class="lesson-nav">
+    <a href="capstone-planning.html">Previous</a>
+    <a href="capstone-present.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

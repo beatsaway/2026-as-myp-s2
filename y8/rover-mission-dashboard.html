@@ -3,90 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rover Mission Dashboard — Year 8</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Rover Mission Dashboard — Year 8 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="year-badge">Year 8 · Rover</span>
   <span class="lesson-title">Rover Mission Dashboard</span>
-  <span class="lesson-num">Lesson 11 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="lesson-num">11 / 12</span>
+  <a id="home-link" href="index.html">Year 8</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">What Makes a Good Miss</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>Rover Mission Dashboard</h2>
-<p class="lesson-sub">Animated multi-sensor chart · Colour-coded status lights · Voice readout</p>
-<span class="tool-pill">🛠 Chart.js v4 (CDN) + Web Speech API (built-in)</span>
-
-<h3>Big Idea</h3>
-<p>Mission control dashboards combine multiple CDN-loaded visualisation tools, built-in browser APIs and event-driven logic. Building one integrates all Y8 skills: data processing (K16), programming (K2), I/O (K1) and network-loaded resources (E1).</p>
-<p><strong>EDB Strand:</strong> K16 · K2 · K1 · E1 — integrated project</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Display two sensor datasets (temperature + power) on a Chart.js line chart.</li><li>Implement colour-coded status lights based on sensor value thresholds.</li><li>Add a voice readout button that announces the current status.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-rover-mission-dashboard">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Mission control dashboards combine multiple CDN-loaded visualisation tools, built-in browser APIs and event-driven logic.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="numbers">numbers</button><button class="chip" type="button" data-word="rules">rules</button><button class="chip" type="button" data-word="limit">limit</button><button class="chip" type="button" data-word="passwords">passwords</button><button class="chip" type="button" data-word="filenames">filenames</button></div>
+    <div class="cloze-text">A dashboard displays sensor <button class="blank" type="button" data-answer="numbers"></button> so a team can see status quickly, without reading a long log. Green, amber, and red lights are <button class="blank" type="button" data-answer="rules"></button> applied to those numbers. A red light means a value crossed a <button class="blank" type="button" data-answer="limit"></button>. The colour is a display of the rule result. It is not a new measurement by itself.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>What Makes a Good Mission Dashboard?</h2>
-<figure class="figure"><img alt="NASA mission control showing wall screens with real-time data" loading="lazy" src="../../assets/images/v4/mission-control.jpg" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto"><figcaption class="img-cap">Mission control — multiple data streams, status lights, human decisions at the centre. (NASA)</figcaption></figure><div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>Chart.js from CDN (Y7 L4, Y8 L5, L6) — same script tag. Web Speech TTS from Y7 L8 — built-in, no CDN. This lesson uses <strong>one CDN library</strong> (Chart.js) plus the built-in Web Speech API. Can you spot the single <code>&lt;script src&gt;</code> CDN tag in the code below?</p></div><p>Status lights (green/amber/red) are a classic mission control pattern. Green = all normal, Amber = caution (approaching limit), Red = alert (limit exceeded). The same pattern is used in car dashboards, server monitoring and medical equipment.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y8l11-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js from a CDN URL in this dashboard is an example of which ICT concept?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — storing data as binary numbers.</button>
-<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
-<button class="opt-btn" data-opt="c" type="button">K16 — formatting text in a word processor.</button>
-<button class="opt-btn" data-opt="d" type="button">K2 — writing conditional IF-THEN statements.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Loading Chart.js from a CDN URL requires an HTTP request to a remote server — this is E1 (Computer Networks) in action. The browser uses the internet to fetch the library." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Rover Mission Control Dashboard</h2>
-<span class="tool-pill">🛠 Chart.js v4 (CDN) + Web Speech API (built-in)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> build the dashboard, then edit the data to simulate a power failure — observe status light changes. · <strong>目標（10分鐘）：</strong>建立儀表板，然後編輯數據模擬電源故障——觀察狀態燈變化。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -182,73 +122,60 @@ function speak() {
 }
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. Both chart lines and all three status lights should appear.</li><li>Click Read Status — the browser announces the readings.</li><li><strong>Simulate a failure:</strong> change the last powerData value from 460 to 0. Save and reload. What happens to the Power status light?</li><li>Change the last tempData value to 28.5. What colour does the Temperature light turn?</li><li>Extension: add a third sensor dataset (e.g., batteryVoltage) in a third colour.</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y8l11-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js from a CDN URL in this dashboard is an example of which ICT concept?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — storing data as binary numbers.</button>
-<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
-<button class="opt-btn" data-opt="c" type="button">K16 — formatting text in a word processor.</button>
-<button class="opt-btn" data-opt="d" type="button">K2 — writing conditional IF-THEN statements.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Loading Chart.js from a CDN URL requires an HTTP request to a remote server — this is E1 (Computer Networks) in action. The browser uses the internet to fetch the library." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>rover-dashboard.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">The dashboard gathers sensor values, chart, and status. Green, amber, and red are display rules on those numbers.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">Which status lights appeared?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Temperature, Power, and Pressure</button>
+<button class="opt-btn" data-opt="b" type="button">Only a QR code</button>
+<button class="opt-btn" data-opt="c" type="button">Only a Teachable Machine trainer</button></div>
+  <div class="qblock-feedback" data-ok="The starter dashboard shows those three status lights." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="a" id="q-y8l11-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A dashboard combining Chart.js, Web Speech API and multiple sensor streams requires skills from multiple ICT strands.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Data presentation (K16), event-driven programming (K2), I/O (K1) and network-loaded resources (E1) all appear in this combined dashboard — a true integration project." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What do the coloured lights show?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The result of display rules on the sensor numbers</button>
+<button class="opt-btn" data-opt="b" type="button">The browser name</button>
+<button class="opt-btn" data-opt="c" type="button">The student's password</button></div>
+  <div class="qblock-feedback" data-ok="The lights are a display of rule results." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What does a red status light mean in this dashboard?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A value has crossed an alert limit</button>
+<button class="opt-btn" data-opt="b" type="button">The HTML file is missing</button>
+<button class="opt-btn" data-opt="c" type="button">The chart has no data at all</button></div>
+  <div class="qblock-feedback" data-ok="The light is a display of the rule result." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">If you change a sensor number in the file, what should change on the page?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The chart or status that uses that number</button>
+<button class="opt-btn" data-opt="b" type="button">The computer clock only</button>
+<button class="opt-btn" data-opt="c" type="button">The browser name</button></div>
+  <div class="qblock-feedback" data-ok="The dashboard displays the data in the file." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y8l11-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js from a CDN URL in this dashboard is an example of which ICT concept?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — storing data as binary numbers.</button>
-<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
-<button class="opt-btn" data-opt="c" type="button">K16 — formatting text in a word processor.</button>
-<button class="opt-btn" data-opt="d" type="button">K2 — writing conditional IF-THEN statements.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Loading Chart.js from a CDN URL requires an HTTP request to a remote server — this is E1 (Computer Networks) in action. The browser uses the internet to fetch the library." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="a" id="q-y8l11-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A dashboard combining Chart.js, Web Speech API and multiple sensor streams requires skills from multiple ICT strands.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Data presentation (K16), event-driven programming (K2), I/O (K1) and network-loaded resources (E1) all appear in this combined dashboard — a true integration project." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="smart-rover-capstone.html">Previous</a>
-    <a class="next" href="reflect-peer-review-y8.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A dashboard looks like mission control. Which parts are measurements, and which parts are only coloured warnings?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the starter dashboard as the control.</li><li>Change only one sensor value so it crosses a limit.</li><li>Save and open again. Compare: that light should change, and the other lights should stay the same.</li></ol>
+      <nav class="lesson-nav">
+    <a href="smart-rover-capstone.html">Previous</a>
+    <a href="reflect-peer-review-y8.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

@@ -3,111 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CSS: Style Your Space Page — Year 7</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>CSS: Style Your Space Page — Year 7 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="year-badge">Year 7 · China space</span>
   <span class="lesson-title">CSS: Style Your Space Page</span>
-  <span class="lesson-num">Lesson 2 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="lesson-num">2 / 12</span>
+  <a id="home-link" href="index.html">Year 7</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">CSS Syntax and Common </span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>CSS: Style Your Space Page</h2>
-<p class="lesson-sub">Change colours, fonts and layout without touching your HTML content</p>
-<span class="tool-pill">🛠 Pure HTML + CSS (no CDN, no install)</span>
-
-<h3>Big Idea</h3>
-<p>CSS (Cascading Style Sheets) controls how HTML looks — colours, fonts, spacing, layout. Separating content (HTML) from presentation (CSS) means you can completely change a website's appearance without changing any of its words or structure.</p>
-<p><strong>EDB Strand:</strong> K16 Information Processing & Presentation · K1 Computer Systems</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Explain what CSS is and why it is kept separate from HTML.</li><li>Use a <style> block to change background colour, text colour and font.</li><li>Apply CSS to make a space-themed dark-mode page.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-css-style-space-page">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">CSS (Cascading Style Sheets) controls how HTML looks — colours, fonts, spacing, layout.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="HTML">HTML</button><button class="chip" type="button" data-word="CSS">CSS</button><button class="chip" type="button" data-word="body { background-color: #0f172a; }"><code>body { background-color: #0f172a; }</code></button><button class="chip" type="button" data-word="video">video</button><button class="chip" type="button" data-word="camera">camera</button></div>
+    <div class="cloze-text"><button class="blank" type="button" data-answer="HTML"></button> holds the words and structure of a space page, such as headings and paragraphs. <button class="blank" type="button" data-answer="CSS"></button> is a separate set of style rules. It changes the look, including colour, size, and spacing. A rule such as <button class="blank" type="button" data-answer="body { background-color: #0f172a; }"></button> paints the background dark navy. After that rule, the HTML sentences can stay the same. Only the appearance of the page changes.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>CSS Syntax and Common Properties</h2>
-<p>A CSS rule has two parts: a <strong>selector</strong> (which element?) and a <strong>declaration block</strong> (what to change?).</p><pre><code>/* This is a CSS comment */
-body {
-  background-color: #0f172a;  /* dark navy background */
-  color: #e2e8f0;             /* light grey text */
-  font-family: sans-serif;    /* clean modern font */
-  padding: 2rem;              /* space around the edges */
-}
-
-h1 {
-  color: #60a5fa;    /* bright blue heading */
-  text-align: center;
-}
-
-img {
-  border-radius: 50%;   /* makes image circular — like a planet! */
-  max-width: 200px;
-}</code></pre><div class="table-wrap"><table class="data-table"><caption>Table 1. Common CSS properties.</caption><thead><tr><th scope="col">CSS property</th><th scope="col">What it changes</th><th scope="col">Example value</th></tr></thead><tbody><tr><td>background-color</td><td>Background fill colour</td><td>#0f172a (dark navy) or 'white'</td></tr>
-<tr><td>color</td><td>Text colour</td><td>#60a5fa (blue) or 'red'</td></tr>
-<tr><td>font-family</td><td>Font style</td><td>sans-serif, Georgia</td></tr>
-<tr><td>padding</td><td>Space inside element</td><td>1rem, 20px</td></tr>
-<tr><td>border-radius</td><td>Rounded corners</td><td>50% (circle!), 10px</td></tr>
-<tr><td>text-align</td><td>Horizontal alignment</td><td>center, left, right</td></tr></tbody></table></div>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y7l2-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does CSS stand for?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Screen System</button>
-<button class="opt-btn" data-opt="b" type="button">Cascading Style Sheets</button>
-<button class="opt-btn" data-opt="c" type="button">Colour and Size Settings</button>
-<button class="opt-btn" data-opt="d" type="button">Content Separation Standard</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CSS = Cascading Style Sheets. 'Cascading' means styles can be inherited from parent elements and overridden by more specific rules." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Dark-Mode Space Page</h2>
-<span class="tool-pill">🛠 Pure HTML + CSS (no install)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> add a &lt;style&gt; block to your L1 page and transform it into a dark-mode space design. · <strong>目標（10分鐘）：</strong>在L1頁面添加 &lt;style&gt; 區塊，將其改造成深色模式太空設計。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -129,81 +48,68 @@ img {
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;h1&gt;🚀 Artemis III — Humans Return to the Moon&lt;/h1&gt;
-&lt;p&gt;Artemis III will land astronauts near the &lt;strong&gt;lunar south pole&lt;/strong&gt;.&lt;/p&gt;
-&lt;img src="https://www.nasa.gov/wp-content/uploads/2023/09/artemis-logo.png"
-     alt="Artemis logo" width="180"&gt;
+&lt;h1&gt;Chang'e-6 — Sampling the Far Side of the Moon&lt;/h1&gt;
+&lt;p&gt;Chang'e-6 returned the first samples from the &lt;strong&gt;lunar far side&lt;/strong&gt;.&lt;/p&gt;
+&lt;img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Chinese_space_program_logo.svg/240px-Chinese_space_program_logo.svg.png"
+     alt="China space emblem" width="180"&gt;
 &lt;h2&gt;Why This Matters&lt;/h2&gt;
 &lt;p&gt;The south pole has &lt;strong&gt;water ice&lt;/strong&gt; — future rocket fuel.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.nasa.gov/humans-in-space/artemis/"&gt;NASA Artemis →&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://en.wikipedia.org/wiki/Chang%27e_6"&gt;Chang'e-6 mission →&lt;/a&gt;&lt;/p&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Copy the code, save as <code>mission-styled.html</code>, open in Chrome.</li><li>Change <code>background-color: #0f172a</code> to a different colour (try <code>#1a0533</code> for deep purple, or <code>#001a00</code> for space green).</li><li>Change <code>border-radius: 12px</code> on the img to <code>50%</code> — what happens to the image?</li><li>Add a new CSS rule: <code>body { font-size: 1.1rem; }</code> — does it change the text size?</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y7l2-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does CSS stand for?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Screen System</button>
-<button class="opt-btn" data-opt="b" type="button">Cascading Style Sheets</button>
-<button class="opt-btn" data-opt="c" type="button">Colour and Size Settings</button>
-<button class="opt-btn" data-opt="d" type="button">Content Separation Standard</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CSS = Cascading Style Sheets. 'Cascading' means styles can be inherited from parent elements and overridden by more specific rules." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>mission-styled.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">CSS sits in <code>&lt;style&gt;...&lt;/style&gt;</code>. The rule <code>body { background-color: #0f172a; }</code> paints the page dark. The HTML text stays the same.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What colour was the page background after you opened the file?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Dark navy</button>
+<button class="opt-btn" data-opt="b" type="button">Bright yellow</button>
+<button class="opt-btn" data-opt="c" type="button">Plain white only</button></div>
+  <div class="qblock-feedback" data-ok="The starter CSS paints the page dark." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="a" id="q-y7l2-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — CSS is used to control the visual appearance of HTML elements (colours, fonts, layout).</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CSS is entirely about presentation — how things look. HTML is about structure — what things are. Keeping them separate is a core web design principle." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Did the HTML words change when CSS styled the page?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">No. The look changed, and the words stayed the same.</button>
+<button class="opt-btn" data-opt="b" type="button">Yes. CSS rewrote every sentence.</button>
+<button class="opt-btn" data-opt="c" type="button">The file name changed instead.</button></div>
+  <div class="qblock-feedback" data-ok="CSS changes presentation. It does not rewrite the HTML text." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Which CSS line sets the dark background?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button"><code>body { background-color: #0f172a; }</code></button>
+<button class="opt-btn" data-opt="b" type="button"><code>&lt;h1&gt;Chang'e-6 — Sampling the Far Side of the Moon&lt;/h1&gt;</code></button>
+<button class="opt-btn" data-opt="c" type="button"><code>img { border-radius: 12px; }</code></button></div>
+  <div class="qblock-feedback" data-ok="background-color on body paints the page. The &lt;h1&gt; line is HTML content, not CSS." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="b">
+  <p class="qblock-question">What does <code>img { border-radius: 12px; }</code> change?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The words in the paragraph</button>
+<button class="opt-btn" data-opt="b" type="button">The corners of the image</button>
+<button class="opt-btn" data-opt="c" type="button">The file name</button></div>
+  <div class="qblock-feedback" data-ok="border-radius rounds the image corners. It does not change the HTML text." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y7l2-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does CSS stand for?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Screen System</button>
-<button class="opt-btn" data-opt="b" type="button">Cascading Style Sheets</button>
-<button class="opt-btn" data-opt="c" type="button">Colour and Size Settings</button>
-<button class="opt-btn" data-opt="d" type="button">Content Separation Standard</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CSS = Cascading Style Sheets. 'Cascading' means styles can be inherited from parent elements and overridden by more specific rules." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="a" id="q-y7l2-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — CSS is used to control the visual appearance of HTML elements (colours, fonts, layout).</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CSS is entirely about presentation — how things look. HTML is about structure — what things are. Keeping them separate is a core web design principle." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="first-space-webpage.html">Previous</a>
-    <a class="next" href="space-data-tables.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">The facts on the page stayed the same after CSS. If two pages show the same words but look different, which one is more true?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the first opened page as the control.</li><li>Change only background-color: #0f172a; to background-color: #1a0533;.</li><li>Save and open again. Compare: the background should change, and the heading text should stay the same.</li></ol>
+      <nav class="lesson-nav">
+    <a href="first-space-webpage.html">Previous</a>
+    <a href="space-data-tables.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

@@ -3,90 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Load Your AI Model with ml5.js — Year 7</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Load Your AI Model with ml5.js — Year 7 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="year-badge">Year 7 · China space</span>
   <span class="lesson-title">Load Your AI Model with ml5.js</span>
-  <span class="lesson-num">Lesson 10 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="lesson-num">10 / 12</span>
+  <a id="home-link" href="index.html">Year 7</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">The Deploy Step of the</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>Load Your AI Model with ml5.js</h2>
-<p class="lesson-sub">Paste your Teachable Machine URL and run your own AI live in the browser</p>
-<span class="tool-pill">🛠 ml5.js v1 via CDN</span>
-<p><a href="https://cdn.jsdelivr.net/npm/ml5@1.2.1/dist/ml5.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
-<h3>Big Idea</h3>
-<p>ml5.js wraps TensorFlow.js to make Teachable Machine models easy to load. The browser fetches the model weights (numbers) from your Teachable Machine URL and runs inference on your webcam. This is the 'Deploy' step of the ML workflow you started in L9.</p>
-<p><strong>EDB Strand:</strong> K2 Programming Concepts · AI Literacy (ML Workflow — Deploy step)</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Explain what 'deploying' an AI model means.</li><li>Load a Teachable Machine model into ml5.js using a CDN script tag + model URL.</li><li>Show live predictions from their own trained model.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-ml5-load-your-model">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">ml5.js wraps TensorFlow.js to make Teachable Machine models easy to load.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="loads">loads</button><button class="chip" type="button" data-word="inference">inference</button><button class="chip" type="button" data-word="deploy">deploy</button><button class="chip" type="button" data-word="deletes">deletes</button><button class="chip" type="button" data-word="prints">prints</button></div>
+    <div class="cloze-text">ml5.js <button class="blank" type="button" data-answer="loads"></button> a trained model from a URL into your page. After the model is ready, the page runs <button class="blank" type="button" data-answer="inference"></button> on the webcam frames. Putting a trained model into a page so other people can use it is called <button class="blank" type="button" data-answer="deploy"></button>. This step uses the model. It does not train the model again.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>The Deploy Step of the ML Workflow</h2>
-<div class="callout callout-key"><p class="callout-title">CDN recap · CDN回顧</p><p>ml5.js is loaded from CDN — same as Chart.js and QRCode.js. Add <code>&lt;script src="https://cdn.jsdelivr.net/npm/ml5@1.2.1/dist/ml5.min.js"&gt;&lt;/script&gt;</code> to your page and the <code>ml5</code> object becomes available.</p></div><p>After training and testing, 'deploying' means making the model available for real use. When you open the HTML file below, the browser connects to your Teachable Machine URL, downloads the trained model weights, and starts running inference on your webcam — typically in under 5 seconds.</p><p>You have now completed the full ML workflow: Collect (L9 webcam samples) → Train (Teachable Machine training button) → Test (preview panel) → Deploy (ml5.js webpage today). This is exactly the process used in production AI systems.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y7l10-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What happens when an ml5.js classifier sees a gesture it was not trained on?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">It returns an error message and stops.</button>
-<button class="opt-btn" data-opt="b" type="button">It outputs the most likely trained class — it cannot say 'unknown'.</button>
-<button class="opt-btn" data-opt="c" type="button">It automatically downloads new training data from the internet.</button>
-<button class="opt-btn" data-opt="d" type="button">It asks the user to label the gesture before continuing.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Classification models always return the most likely class from their training set. They cannot abstain or say 'I don't know' — this is a fundamental limitation." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>ml5.js Live Classifier</h2>
-<span class="tool-pill">🛠 ml5.js v1 (CDN) + your Teachable Machine model URL from L9</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> paste your L9 model URL and run your own AI in the browser. · <strong>目標（10分鐘）：</strong>貼上你的L9模型URL，在瀏覽器中運行你自己的AI。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -131,73 +71,60 @@ async function run() {
 run();
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Replace <code>PASTE_YOUR_ID_HERE</code> with the ID part of your Teachable Machine URL from L9.</li><li>Save and open in Chrome. Show each gesture — does it classify correctly?</li><li>Try a gesture the model was NOT trained on (e.g., a peace sign). What does it predict? Why can it not say 'unknown'?</li><li>Collect only 10 samples per class and re-train (in Teachable Machine). How does accuracy compare to 50+ samples?</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y7l10-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What happens when an ml5.js classifier sees a gesture it was not trained on?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">It returns an error message and stops.</button>
-<button class="opt-btn" data-opt="b" type="button">It outputs the most likely trained class — it cannot say 'unknown'.</button>
-<button class="opt-btn" data-opt="c" type="button">It automatically downloads new training data from the internet.</button>
-<button class="opt-btn" data-opt="d" type="button">It asks the user to label the gesture before continuing.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Classification models always return the most likely class from their training set. They cannot abstain or say 'I don't know' — this is a fundamental limitation." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>my-model.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li><li>If the browser asks, allow the camera.</li><li>Look at the text under the video.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">ml5.js loads the model file from your Teachable Machine URL. The page then runs inference on the webcam. This is the deploy step.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What text is in the starter model URL?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">PASTE_YOUR_ID_HERE</button>
+<button class="opt-btn" data-opt="b" type="button">Tiangong Space Station</button>
+<button class="opt-btn" data-opt="c" type="button">my-mission.html</button></div>
+  <div class="qblock-feedback" data-ok="The starter URL is still a placeholder." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="a" id="q-y7l10-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Training more varied data (different distances, angles, lighting) generally improves model accuracy.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! More varied training data helps the model generalise — it learns to recognise the class in many conditions, not just the specific examples it was shown." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">After you opened the starter file, did your own class names appear?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">No. The placeholder model could not load your classes.</button>
+<button class="opt-btn" data-opt="b" type="button">Yes. The starter already contained your trained classes.</button>
+<button class="opt-btn" data-opt="c" type="button">The page showed only a satellite table.</button></div>
+  <div class="qblock-feedback" data-ok="The first open is a control. Your classes appear only after the real model URL is pasted." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What do you paste into the starter page?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Your Teachable Machine model URL</button>
+<button class="opt-btn" data-opt="b" type="button">A random Wikipedia link</button>
+<button class="opt-btn" data-opt="c" type="button">The CSS colour #0f172a</button></div>
+  <div class="qblock-feedback" data-ok="The model URL points to the trained weights." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">If the page shows your class name, what is running?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Your trained model, doing inference</button>
+<button class="opt-btn" data-opt="b" type="button">A brand new model with no training</button>
+<button class="opt-btn" data-opt="c" type="button">Only a QR scanner</button></div>
+  <div class="qblock-feedback" data-ok="Deploy means loading the trained model and using it." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y7l10-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What happens when an ml5.js classifier sees a gesture it was not trained on?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">It returns an error message and stops.</button>
-<button class="opt-btn" data-opt="b" type="button">It outputs the most likely trained class — it cannot say 'unknown'.</button>
-<button class="opt-btn" data-opt="c" type="button">It automatically downloads new training data from the internet.</button>
-<button class="opt-btn" data-opt="d" type="button">It asks the user to label the gesture before continuing.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Classification models always return the most likely class from their training set. They cannot abstain or say 'I don't know' — this is a fundamental limitation." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="a" id="q-y7l10-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Training more varied data (different distances, angles, lighting) generally improves model accuracy.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! More varied training data helps the model generalise — it learns to recognise the class in many conditions, not just the specific examples it was shown." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="teachable-machine-training.html">Previous</a>
-    <a class="next" href="space-dashboard-capstone.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">The page looks like it understands your gesture. Where does that ability actually live: in the webpage text, or in the model numbers?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the placeholder page as the control.</li><li>Change only PASTE_YOUR_ID_HERE to your Teachable Machine model URL.</li><li>Save and open again. Compare: your class names should now appear.</li></ol>
+      <nav class="lesson-nav">
+    <a href="teachable-machine-training.html">Previous</a>
+    <a href="space-dashboard-capstone.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

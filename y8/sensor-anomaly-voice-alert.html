@@ -3,94 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sensor Anomaly: Voice Alert & Multiple Streams — Year 8</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Sensor Anomaly: Voice Alert — Year 8 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
-  <span class="lesson-title">Sensor Anomaly: Voice Alert & Multiple Streams</span>
-  <span class="lesson-num">Lesson 6 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 8 · Rover</span>
+  <span class="lesson-title">Sensor Anomaly: Voice Alert</span>
+  <span class="lesson-num">6 / 12</span>
+  <a id="home-link" href="index.html">Year 8</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">Dual Y-Axes for Multi-</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>Sensor Anomaly: Voice Alert & Multiple Streams</h2>
-<p class="lesson-sub">Add humidity, a second axis, and a voice alert for the temperature spike</p>
-<span class="tool-pill">🛠 Chart.js v4 (CDN) + Web Speech API (built-in)</span>
-
-<h3>Big Idea</h3>
-<p>Real mission control monitors multiple sensor streams simultaneously. Adding voice alerts creates a human-machine interface: when AI detects an anomaly, it triggers a human-readable action. TTS (built-in, no cloud) vs STT (cloud) — recapping Y7's privacy lesson.</p>
-<p><strong>EDB Strand:</strong> K16 · K2 · AI Literacy (AI-assisted monitoring)</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Add a second dataset and dual Y-axes to a Chart.js chart.</li><li>Use Web Speech API TTS to announce a detected anomaly.</li><li>Explain why TTS does not raise privacy concerns but STT does.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-sensor-anomaly-voice-alert">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Real mission control monitors multiple sensor streams simultaneously.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="stream">stream</button><button class="chip" type="button" data-word="limit">limit</button><button class="chip" type="button" data-word="known">known</button><button class="chip" type="button" data-word="guessed">guessed</button><button class="chip" type="button" data-word="filename">filename</button></div>
+    <div class="cloze-text">This page draws more than one sensor <button class="blank" type="button" data-answer="stream"></button>, such as temperature and humidity, on one chart. Each stream is a series of readings over time. When a value crosses a <button class="blank" type="button" data-answer="limit"></button>, the page can speak an alert. Hearing that alert means a rule fired. It does not mean the cause of the unusual reading is already <button class="blank" type="button" data-answer="known"></button>.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>Dual Y-Axes for Multi-Sensor Data</h2>
-<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>Web Speech API TTS from Y7 L8 — no CDN needed, built into Chrome. Add <code>new SpeechSynthesisUtterance(text)</code> and <code>speechSynthesis.speak(utt)</code>. It runs locally — no data leaves your device. Chart.js is loaded from CDN same as L5.</p></div><p>When two datasets have different units (°C vs %), you need separate Y-axes. Chart.js supports this with yAxisID: 'y' and yAxisID: 'y2' — assign each dataset to its own axis, defined in the scales options.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y8l6-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'distribution shift' mean for an AI anomaly detection system?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">The chart data points shift horizontally when new data arrives.</button>
-<button class="opt-btn" data-opt="b" type="button">The system encounters new sensor patterns outside its training data, causing false alarms or missed anomalies.</button>
-<button class="opt-btn" data-opt="c" type="button">The AI automatically resets its alert thresholds when it detects a shift.</button>
-<button class="opt-btn" data-opt="d" type="button">The sensor hardware physically moves to a different position.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! If a space station's normal operating conditions change (e.g., different mission phase, different crew activities), an AI trained on old 'normal' data may flag normal new patterns as anomalies — distribution shift." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Multi-Sensor Dashboard with Voice Alert</h2>
-<span class="tool-pill">🛠 Chart.js v4 (CDN) + Web Speech API (built-in, no CDN)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> extend L5 with a humidity line, dual axes and a voice alert button. · <strong>目標（10分鐘）：</strong>用濕度線、雙Y軸和語音警報按鈕擴展L5。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
-&lt;title&gt;ISS Multi-Sensor Monitor 🚀&lt;/title&gt;
+&lt;title&gt;Rover Multi-Sensor Monitor 🚀&lt;/title&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;
 &lt;style&gt;
   body { font-family:sans-serif; background:#0f172a; color:#e2e8f0;
@@ -101,7 +41,7 @@
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;h2&gt;🛰 ISS Multi-Sensor Alert System&lt;/h2&gt;
+&lt;h2&gt;🛰 Rover Multi-Sensor Alert System&lt;/h2&gt;
 &lt;canvas id="chart" height="220"&gt;&lt;/canvas&gt;
 &lt;button onclick="readAlert()"&gt;🔊 Read Anomaly Alert&lt;/button&gt;
 &lt;script&gt;
@@ -151,73 +91,60 @@ function readAlert() {
 }
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. Can you see both the temperature (solid) and humidity (dashed) lines?</li><li>Click Read Anomaly Alert — the browser speaks the warning.</li><li>Edit UPPER_TEMP from 25.0 to 22.5. How many temperature points are now 'anomalous'? Is this threshold too sensitive?</li><li>Add a third reading at '18:00' to both arrays (temp: 21.8, humidity: 46). How does the chart update?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><p>To add more data points: add '18:00' to <code>hours</code>, 21.8 to <code>temps</code>, and 46 to <code>humidity</code>. The chart updates automatically because it reads from the arrays.</p></div></details>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y8l6-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'distribution shift' mean for an AI anomaly detection system?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">The chart data points shift horizontally when new data arrives.</button>
-<button class="opt-btn" data-opt="b" type="button">The system encounters new sensor patterns outside its training data, causing false alarms or missed anomalies.</button>
-<button class="opt-btn" data-opt="c" type="button">The AI automatically resets its alert thresholds when it detects a shift.</button>
-<button class="opt-btn" data-opt="d" type="button">The sensor hardware physically moves to a different position.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! If a space station's normal operating conditions change (e.g., different mission phase, different crew activities), an AI trained on old 'normal' data may flag normal new patterns as anomalies — distribution shift." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>rover-voice-alert.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li><li>Press Read Anomaly Alert.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">The page now draws more than one sensor stream. When a value crosses a limit, speechSynthesis can speak an alert.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What second sensor line appeared beside temperature?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Humidity</button>
+<button class="opt-btn" data-opt="b" type="button">Altitude</button>
+<button class="opt-btn" data-opt="c" type="button">Battery colour only</button></div>
+  <div class="qblock-feedback" data-ok="The starter plots temperature and humidity." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="q-y8l6-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — AI anomaly detection can completely replace human monitoring of spacecraft life support systems.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! AI anomaly detection assists human monitoring — it cannot replace the contextual judgment, accountability and decision-making authority of human engineers for life-critical systems." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What did the page speak after Read Anomaly Alert?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A warning about a temperature spike at 11:00</button>
+<button class="opt-btn" data-opt="b" type="button">A random song</button>
+<button class="opt-btn" data-opt="c" type="button">The HTML file name</button></div>
+  <div class="qblock-feedback" data-ok="The starter alert names the 11:00 temperature spike." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What does the voice alert add?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A spoken warning a human can hear</button>
+<button class="opt-btn" data-opt="b" type="button">A new HTML file name</button>
+<button class="opt-btn" data-opt="c" type="button">A trained camera model</button></div>
+  <div class="qblock-feedback" data-ok="Text-to-speech turns the alert text into sound." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Why watch humidity and temperature together?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">One sensor can miss a problem that two streams can show</button>
+<button class="opt-btn" data-opt="b" type="button">Charts cannot draw one line</button>
+<button class="opt-btn" data-opt="c" type="button">Voice only works with one number</button></div>
+  <div class="qblock-feedback" data-ok="Several streams give a fuller rover status." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y8l6-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'distribution shift' mean for an AI anomaly detection system?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">The chart data points shift horizontally when new data arrives.</button>
-<button class="opt-btn" data-opt="b" type="button">The system encounters new sensor patterns outside its training data, causing false alarms or missed anomalies.</button>
-<button class="opt-btn" data-opt="c" type="button">The AI automatically resets its alert thresholds when it detects a shift.</button>
-<button class="opt-btn" data-opt="d" type="button">The sensor hardware physically moves to a different position.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! If a space station's normal operating conditions change (e.g., different mission phase, different crew activities), an AI trained on old 'normal' data may flag normal new patterns as anomalies — distribution shift." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="q-y8l6-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — AI anomaly detection can completely replace human monitoring of spacecraft life support systems.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! AI anomaly detection assists human monitoring — it cannot replace the contextual judgment, accountability and decision-making authority of human engineers for life-critical systems." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="sensor-data-charts.html">Previous</a>
-    <a class="next" href="ai-bias-fairness.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A spoken alert feels urgent. Does hearing 'alert' prove the rover is in danger, or only that a number crossed a line you set?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the starter alert as the control.</li><li>Change only UPPER_TEMP from 25.0 to 30.0.</li><li>Save, open, and press the alert again. Compare: the 29.8 reading should no longer count as above the new limit.</li></ol>
+      <nav class="lesson-nav">
+    <a href="sensor-data-charts.html">Previous</a>
+    <a href="ai-bias-fairness.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

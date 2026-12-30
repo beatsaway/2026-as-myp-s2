@@ -3,97 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>project Present: Demo to the Class — Year 9</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Project Present: Demo Your Payload App — Year 9 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 9 · Space AI & Data Scientist</span>
-  <span class="lesson-title">project Present: Demo to the Class</span>
-  <span class="lesson-num">Lesson 11 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 9 · Payload</span>
+  <span class="lesson-title">Project Present: Demo Your Payload App</span>
+  <span class="lesson-num">11 / 12</span>
+  <a id="home-link" href="index.html">Year 9</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">How to Present: Struct</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>project Present: Demo to the Class</h2>
-<p class="lesson-sub">3-minute demo, honest Q&A, peer feedback — presenting technical work is a core professional skill</p>
-<span class="tool-pill">🛠 No coding tool (presentation + HTML feedback form)</span>
-
-<h3>Big Idea</h3>
-<p>Presenting technical work clearly is a core professional skill. A good presentation explains WHAT the app does, WHY you chose each tool, and WHAT it cannot do. Listening critically and asking good questions is as important as presenting well.</p>
-<p><strong>EDB Strand:</strong> K16 Information Processing & Communication · AI Literacy (Reflecting on AI Use)</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Deliver a 3-minute demo that covers what it does, the tool used, and one limitation.</li><li>Answer at least two audience questions, including 'what is one limitation of your app?'</li><li>Complete the peer feedback form for at least two classmates' presentations.</li><li>Identify which ICT strand (K1, K2, K16, E1, AI Literacy) you observed in a classmate's project.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-capstone-present">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Presenting technical work clearly is a core professional skill.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="limitation">limitation</button><button class="chip" type="button" data-word="evidence">evidence</button><button class="chip" type="button" data-word="proof">proof</button><button class="chip" type="button" data-word="colour">colour</button><button class="chip" type="button" data-word="speed">speed</button></div>
+    <div class="cloze-text">A demo shows the app running, names the purpose, and states one <button class="blank" type="button" data-answer="limitation"></button>. Classmates can then see what the app actually did, not only what the slides claim. Useful feedback points to <button class="blank" type="button" data-answer="evidence"></button> from the demo, such as a result on the screen. A neat layout can help, but appearance is not the same as <button class="blank" type="button" data-answer="proof"></button> that the app works.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>How to Present: Structure, Honesty and Q&A</h2>
-<div class="callout callout-info"><p class="callout-title">Quick Recap · 快速回顧</p><p>You have built your app (L10) and planned what it does (L9). Now: <strong>explain it to others</strong>. This is K16 — information presentation. It is as important as the code itself.</p></div><p><strong>Structuring your 3 minutes:</strong></p><div class="table-wrap"><table class="data-table"><caption>Table 1. 3-minute presentation structure.</caption><thead><tr><th scope="col">Time</th><th scope="col">What to cover</th><th scope="col">Example</th></tr></thead><tbody><tr><td>0:00–0:30</td><td>What it does (one sentence + live demo)</td><td>'This is a live ISS tracker — watch the position update every 5 seconds.'</td></tr>
-<tr><td>0:30–1:30</td><td>How it works — which tool and why</td><td>'I used the Fetch API because it's built-in and the wheretheiss.at API is free and reliable.'</td></tr>
-<tr><td>1:30–2:30</td><td>What you learned / what was hard</td><td>'The hardest part was connecting the verification logic to auto-read the alert aloud.'</td></tr>
-<tr><td>2:30–3:00</td><td>One honest limitation</td><td>'One limitation: if the API rate-limits my requests, the display goes blank instead of showing the last value.'</td></tr></tbody></table></div><div class="callout callout-key"><p class="callout-title">How to handle 'I don't know' · 如何處理「我不知道」</p><ul>
-                <li>It is completely acceptable to say: 'That's a good question — I didn't get to test that. My hypothesis is...'</li>
-                <li>Never make up an answer. Saying 'I'm not sure, I'd need to test it' is a professional response.</li>
-                <li>If asked about an ICT strand you're unsure of: name the strand and say what evidence you think supports it.</li>
-              </ul></div><p><strong>Peer feedback etiquette:</strong></p><ul><li>Listen for the full 3 minutes before writing feedback — don't form opinions prematurely.</li><li>Feedback must be specific: not 'it was good' but 'the verification checks clearly showed which values were out of range.'</li><li>One improvement suggestion must be constructive: 'Adding a map to show the ISS ground track would make the aerospace connection even stronger.'</li><li>No sarcasm, no dismissiveness — the goal is to help, not to judge.</li></ul><p>The teacher rubric has four criteria: (1) it works, (2) aerospace context clear, (3) tool used correctly, (4) limitation honestly identified. Notice that 'impressive visual design' is NOT on the rubric.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="panel1-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> When asked 'what is one limitation of your app?', the best answer is:</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">'My app has no limitations — I tested everything and it works perfectly.'</button>
-<button class="opt-btn" data-opt="b" type="button">Describe a specific technical or data limitation honestly — this demonstrates deeper understanding than claiming there are none.</button>
-<button class="opt-btn" data-opt="c" type="button">'My app is too simple, so it doesn't really count as a real AI project.'</button>
-<button class="opt-btn" data-opt="d" type="button">Redirect the question by describing a feature you plan to add instead.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Identifying and articulating a specific limitation shows that you understand what your system does and does not do — a hallmark of genuine mastery. Claiming no limitations suggests either the app was not tested or the student does not understand it deeply." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Demo Session + Peer Feedback Form</h2>
-<span class="tool-pill">🛠 No coding tool — presentation + HTML feedback form</span>
-<p class="activity-goal"><strong>Goal (class period):</strong> each student demos for 3 minutes; audience completes the feedback form for each presentation. · <strong>目標（一節課）：</strong>每位學生演示3分鐘；觀眾為每次展示填寫反饋表格。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -155,77 +88,60 @@ function generate(){
 }
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Before presenting: practice your 3-minute structure once with a classmate. Time yourself.</li><li>During others' presentations: listen for the limitation. If they don't mention one, ask: 'What is one thing your app cannot do?'</li><li>Complete the feedback form for two classmates. Be specific in every field.</li><li>After your own presentation: what question surprised you the most? What would you change in your answer?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul>
-              <li>'Why did you choose that tool?' → Explain the specific advantage: 'Chart.js is CDN-only, so it works without a server and I already knew it from Y7.'</li>
-              <li>'What would happen if the API goes down?' → Describe your fallback, or admit: 'I don't have one yet — a production system would need error handling and cached last-known values.'</li>
-              <li>'How is this connected to the ICT curriculum?' → Name the specific strand (K16, K2, E1, AI Literacy) and give a one-sentence explanation of the connection.</li>
-            </ul></div></details>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="panel2-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> When asked 'what is one limitation of your app?', the best answer is:</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">'My app has no limitations — I tested everything and it works perfectly.'</button>
-<button class="opt-btn" data-opt="b" type="button">Describe a specific technical or data limitation honestly — this demonstrates deeper understanding than claiming there are none.</button>
-<button class="opt-btn" data-opt="c" type="button">'My app is too simple, so it doesn't really count as a real AI project.'</button>
-<button class="opt-btn" data-opt="d" type="button">Redirect the question by describing a feature you plan to add instead.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Identifying and articulating a specific limitation shows that you understand what your system does and does not do — a hallmark of genuine mastery. Claiming no limitations suggests either the app was not tested or the student does not understand it deeply." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>payload-feedback.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">A demo shows the app running, names the payload purpose, shows the tool, and states one limitation. Feedback should point to evidence.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What did the feedback form ask you to write about the app?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">What the app did, in your own words</button>
+<button class="opt-btn" data-opt="b" type="button">Only a CSS colour</button>
+<button class="opt-btn" data-opt="c" type="button">Only a password</button></div>
+  <div class="qblock-feedback" data-ok="The form asks what the app did." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="panel2-tf1">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Identifying limitations in your work shows weakness and reduces your assessment mark.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! The EDB rubric explicitly rewards honest identification of limitations. It shows critical thinking, genuine mastery, and intellectual honesty — all more valuable than overclaiming about a flawed product." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Which limitation question appeared near the end?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Did they clearly explain a limitation of their app?</button>
+<button class="opt-btn" data-opt="b" type="button">What is your favourite lunch?</button>
+<button class="opt-btn" data-opt="c" type="button">Which QR colour do you prefer?</button></div>
+  <div class="qblock-feedback" data-ok="The form asks whether a limitation was explained." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Which demo opening is clearer?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">This page checks live payload telemetry every 5 seconds.</button>
+<button class="opt-btn" data-opt="b" type="button">I made a thing.</button>
+<button class="opt-btn" data-opt="c" type="button">Look at the colours.</button></div>
+  <div class="qblock-feedback" data-ok="Start with what the app does." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Useful peer feedback is which of these?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The freshness check turned red when I waited, which matches the limitation you named.</button>
+<button class="opt-btn" data-opt="b" type="button">Good job.</button>
+<button class="opt-btn" data-opt="c" type="button">I did not watch.</button></div>
+  <div class="qblock-feedback" data-ok="Feedback should refer to something that happened in the demo." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="panel3-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> When asked 'what is one limitation of your app?', the best answer is:</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">'My app has no limitations — I tested everything and it works perfectly.'</button>
-<button class="opt-btn" data-opt="b" type="button">Describe a specific technical or data limitation honestly — this demonstrates deeper understanding than claiming there are none.</button>
-<button class="opt-btn" data-opt="c" type="button">'My app is too simple, so it doesn't really count as a real AI project.'</button>
-<button class="opt-btn" data-opt="d" type="button">Redirect the question by describing a feature you plan to add instead.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Identifying and articulating a specific limitation shows that you understand what your system does and does not do — a hallmark of genuine mastery. Claiming no limitations suggests either the app was not tested or the student does not understand it deeply." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="panel3-tf1">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Identifying limitations in your work shows weakness and reduces your assessment mark.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! The EDB rubric explicitly rewards honest identification of limitations. It shows critical thinking, genuine mastery, and intellectual honesty — all more valuable than overclaiming about a flawed product." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="capstone-build.html">Previous</a>
-    <a class="next" href="reflect-ai-future.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A confident demo can still hide a weak check. What should an audience ask for: appearance, or evidence?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Watch one demo, or run your own app once. Keep that first run as the control.</li><li>Change only one demo condition: show the limitation, or hide it.</li><li>Compare what a classmate can fairly say after each version.</li></ol>
+      <nav class="lesson-nav">
+    <a href="capstone-build.html">Previous</a>
+    <a href="reflect-ai-future.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

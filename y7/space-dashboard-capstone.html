@@ -3,90 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Space Data Dashboard (project) — Year 7</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Space Data Dashboard — Year 7 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 7 · Space Data Analyst</span>
-  <span class="lesson-title">Space Data Dashboard (project)</span>
-  <span class="lesson-num">Lesson 11 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 7 · China space</span>
+  <span class="lesson-title">Space Data Dashboard</span>
+  <span class="lesson-num">11 / 12</span>
+  <a id="home-link" href="index.html">Year 7</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">Why Dashboards Matter</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>Space Data Dashboard (project)</h2>
-<p class="lesson-sub">Combine Chart.js, QR code and voice into one mission control dashboard</p>
-<span class="tool-pill">🛠 Chart.js + QRCode.js + Web Speech API (all CDN/built-in)</span>
-
-<h3>Big Idea</h3>
-<p>Real mission control dashboards combine multiple data streams: live sensor graphs, links to documentation and voice alerts. Building one — even simply — requires integrating data, presentation, networking and user interaction: the full K16+K2+E1 skill set.</p>
-<p><strong>EDB Strand:</strong> K16 · K2 · K1 · E1 — integrated project</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Combine Chart.js, QRCode.js and Web Speech API in a single HTML file.</li><li>Display simulated spacecraft sensor data as an animated line chart.</li><li>Generate a QR code linking to a space mission resource.</li><li>Add a voice readout button that speaks the latest sensor reading.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-space-dashboard-capstone">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Real mission control dashboards combine multiple data streams: live sensor graphs, links to documentation and voice alerts.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="tool">tool</button><button class="chip" type="button" data-word="numbers">numbers</button><button class="chip" type="button" data-word="URL">URL</button><button class="chip" type="button" data-word="password">password</button><button class="chip" type="button" data-word="lunch">lunch</button></div>
+    <div class="cloze-text">One HTML file can load more than one <button class="blank" type="button" data-answer="tool"></button> and show them on the same page. The chart reads <button class="blank" type="button" data-answer="numbers"></button> and draws them as bars. The QR code stores a <button class="blank" type="button" data-answer="URL"></button> that a phone can open. Speech can read text aloud. Each tool uses its own data, so changing one temperature number should change the chart and leave the QR code alone.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>Why Dashboards Matter</h2>
-<figure class="figure"><img alt="NASA mission control showing wall screens with real-time data" loading="lazy" src="../../assets/images/v4/mission-control.jpg" style="width:100%;max-width:820px;height:auto;display:block;margin:0 auto"><figcaption class="img-cap">Mission control — multiple data streams, one room, human decisions at the centre. (NASA)</figcaption></figure><div class="callout callout-key"><p class="callout-title">Three CDN libraries in one file · 一個文件中的三個CDN庫</p><p>This lesson loads THREE libraries: <code>chart.js</code> (data charts), <code>qrcode.min.js</code> (QR code), and uses the built-in Web Speech API for voice. Can you spot all three <code>&lt;script&gt;</code> tags in the code below?</p></div>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y7l11-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js and QRCode.js from CDN URLs is an example of which ICT concept?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — binary encoding of data.</button>
-<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
-<button class="opt-btn" data-opt="c" type="button">K2 — writing conditional statements.</button>
-<button class="opt-btn" data-opt="d" type="button">K16 — formatting text in a word processor.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Loading scripts from CDN URLs uses the internet (E1 Computer Networks) — the browser makes HTTP requests to remote servers to fetch library code." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Mission Control Dashboard</h2>
-<span class="tool-pill">🛠 Chart.js + QRCode.js + Web Speech API</span>
-<p class="activity-goal"><strong>Goal (10–15 min):</strong> build the dashboard, customise the data and mission URL, then demo it. · <strong>目標（10-15分鐘）：</strong>建立儀表板，自訂數據和任務URL，然後展示。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -153,73 +93,60 @@ new QRCode(document.getElementById('qr'), {
 });
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. The chart and QR code should both appear.</li><li>Edit the <code>temps</code> array to simulate a temperature spike at 12:00 (e.g., 28.0). What does the chart look like?</li><li>Change the QR code URL to link to the Tiangong space station page. Scan it with your phone.</li><li>Click <strong>Read Aloud</strong> — the browser announces the temperature.</li><li><strong>Extension:</strong> add a second dataset (e.g., humidity) with a different colour.</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y7l11-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js and QRCode.js from CDN URLs is an example of which ICT concept?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — binary encoding of data.</button>
-<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
-<button class="opt-btn" data-opt="c" type="button">K2 — writing conditional statements.</button>
-<button class="opt-btn" data-opt="d" type="button">K16 — formatting text in a word processor.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Loading scripts from CDN URLs uses the internet (E1 Computer Networks) — the browser makes HTTP requests to remote servers to fetch library code." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>tiangong-dashboard.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">One HTML file can load more than one tool. The chart reads numbers, the QR code stores a URL, and speechSynthesis reads text aloud.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">Which three things appeared on the starter dashboard?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A chart, a QR code, and a voice button</button>
+<button class="opt-btn" data-opt="b" type="button">Only a blank page</button>
+<button class="opt-btn" data-opt="c" type="button">Only a Teachable Machine trainer</button></div>
+  <div class="qblock-feedback" data-ok="The starter combines chart, QR, and speech." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="a" id="q-y7l11-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A dashboard combining charts, QR codes and voice requires skills from multiple ICT strands.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Data presentation (K16), event-driven programming (K2), I/O handling (K1) and network-loaded resources (E1) all appear in a combined dashboard project." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What did the starter chart show?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Cabin temperature numbers</button>
+<button class="opt-btn" data-opt="b" type="button">A photo of a rocket only</button>
+<button class="opt-btn" data-opt="c" type="button">The student's password</button></div>
+  <div class="qblock-feedback" data-ok="The chart plots the simulated temperature list." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Which part of the page draws the chart?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Chart.js</button>
+<button class="opt-btn" data-opt="b" type="button">The QR code only</button>
+<button class="opt-btn" data-opt="c" type="button">The file name</button></div>
+  <div class="qblock-feedback" data-ok="Chart.js turns the data arrays into the chart." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What should the QR code open if it stores the Tiangong URL?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The Tiangong page from that URL</button>
+<button class="opt-btn" data-opt="b" type="button">A random chart</button>
+<button class="opt-btn" data-opt="c" type="button">The Notepad app</button></div>
+  <div class="qblock-feedback" data-ok="The QR code stores the URL text." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y7l11-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Loading Chart.js and QRCode.js from CDN URLs is an example of which ICT concept?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">K1 — binary encoding of data.</button>
-<button class="opt-btn" data-opt="b" type="button">E1 — using computer networks to load remote resources.</button>
-<button class="opt-btn" data-opt="c" type="button">K2 — writing conditional statements.</button>
-<button class="opt-btn" data-opt="d" type="button">K16 — formatting text in a word processor.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Loading scripts from CDN URLs uses the internet (E1 Computer Networks) — the browser makes HTTP requests to remote servers to fetch library code." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="a" id="q-y7l11-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A dashboard combining charts, QR codes and voice requires skills from multiple ICT strands.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Data presentation (K16), event-driven programming (K2), I/O handling (K1) and network-loaded resources (E1) all appear in a combined dashboard project." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="ml5-load-your-model.html">Previous</a>
-    <a class="next" href="reflect-and-share.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A dashboard looks official. Which parts are live facts, and which parts are only a display of numbers you typed?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the starter dashboard as the control.</li><li>Change only one temperature number in the temps list.</li><li>Save and open again. Compare: the chart should change, and the QR code should stay the same.</li></ol>
+      <nav class="lesson-nav">
+    <a href="ml5-load-your-model.html">Previous</a>
+    <a href="reflect-and-share.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

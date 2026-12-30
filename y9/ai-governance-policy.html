@@ -3,98 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Governance Part 2: Policies, Privacy & Hong Kong Law — Year 9</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>AI Governance: Policies, Privacy, and Hong Kong Law — Year 9 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 9 · Space AI & Data Scientist</span>
-  <span class="lesson-title">AI Governance Part 2: Policies, Privacy & Hong Kong Law</span>
-  <span class="lesson-num">Lesson 7 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 9 · Payload</span>
+  <span class="lesson-title">AI Governance: Policies, Privacy, and Hong Kong Law</span>
+  <span class="lesson-num">7 / 12</span>
+  <a id="home-link" href="index.html">Year 9</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">PDPO, Copyright and AI</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>AI Governance Part 2: Policies, Privacy & Hong Kong Law</h2>
-<p class="lesson-sub">PDPO, copyright, real AI failures — and build your own space company AI policy</p>
-<span class="tool-pill">🛠 Pure HTML/JS policy document builder (no CDN)</span>
-
-<h3>Big Idea</h3>
-<p>AI governance needs both technical safeguards AND legal frameworks. In Hong Kong, the PDPO (Personal Data Privacy Ordinance) governs data collection and use. The Copyright Ordinance covers AI-generated content. Good governance = technical safeguards + legal compliance + human accountability + transparency.</p>
-<p><strong>EDB Strand:</strong> AI Literacy — Governance, IP & Integrity · K16 (Communication & Presentation)</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Explain what the PDPO requires for AI systems that process personal data in Hong Kong.</li><li>Analyse a real AI failure case and assign responsibility across developer, operator and user.</li><li>Draft a one-page AI policy that covers tools used, data privacy, human oversight and disclosure.</li><li>Explain why AI governance must be codified in policy, not just left to individual judgement.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-ai-governance-policy">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">AI governance needs both technical safeguards AND legal frameworks.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="PDPO">PDPO</button><button class="chip" type="button" data-word="approve">approve</button><button class="chip" type="button" data-word="disclosed">disclosed</button><button class="chip" type="button" data-word="hidden">hidden</button><button class="chip" type="button" data-word="deleted">deleted</button></div>
+    <div class="cloze-text">In Hong Kong, <button class="blank" type="button" data-answer="PDPO"></button> is the law that covers personal data, such as names, photos, or voice. A payload policy should say what data is used, and why it is needed. It should also say when a human must <button class="blank" type="button" data-answer="approve"></button> an AI action. AI use should be <button class="blank" type="button" data-answer="disclosed"></button>, so people know when a model or API is involved.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>PDPO, Copyright and AI in Hong Kong</h2>
-<div class="callout callout-info"><p class="callout-title">Quick Recap · 快速回顧</p><p>In L6 you explored personal ethics through the Moral Machine. Today we <strong>codify those ethics into law and company policy</strong> — the institutional layer that makes individual ethical intent enforceable across an organisation.</p></div><div class="callout callout-key"><p class="callout-title">PDPO Key Rules for AI · 個人資料私隱條例AI關鍵規則</p><ul>
-                <li><strong>Data minimisation:</strong> only collect personal data strictly necessary for the stated purpose.</li>
-                <li><strong>Purpose limitation:</strong> data collected for mission tracking must not be used for employee surveillance.</li>
-                <li><strong>Anonymisation:</strong> remove personally identifiable information before uploading to any public AI platform (OpenAI, Google, etc.).</li>
-                <li><strong>Retention:</strong> delete personal data when the original purpose has been fulfilled.</li>
-                <li><strong>Access:</strong> individuals have the right to access and correct their own data.</li>
-              </ul></div><p><strong>Copyright Ordinance and AI-generated content:</strong> AI-generated content may incorporate patterns from copyrighted works in its training data. Always declare AI use in published work and verify that AI outputs do not reproduce copyrightable material.</p><div class="table-wrap"><table class="data-table"><caption>Table 1. Three real AI failure cases and responsibility analysis.</caption><thead><tr><th scope="col">AI failure case</th><th scope="col">Year</th><th scope="col">What went wrong</th><th scope="col">Whose responsibility?</th></tr></thead><tbody><tr><td>Amazon hiring AI</td><td>2015</td><td>Systematically down-ranked women's CVs — trained on historically male-dominated hiring data</td><td>Developer (Amazon) for not testing for bias; Operator (HR) for deploying without review</td></tr>
-<tr><td>COMPAS recidivism system</td><td>2016</td><td>Predicted higher recidivism for Black defendants with equal actual recidivism rates as white defendants</td><td>Developer for algorithmic bias; Courts (operator) for using without understanding limitations</td></tr>
-<tr><td>Medical risk model (UK NHS)</td><td>2019</td><td>Under-predicted health risks for Black patients due to biased training data</td><td>Developer for data bias; NHS (operator) for deploying without demographic audit</td></tr></tbody></table></div><p>Good governance is not about distrusting AI. It is about creating accountability structures so that when AI makes a mistake — and all systems eventually do — there is a clear process for identifying what went wrong, who is responsible, and how to fix it.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="panel1-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Under Hong Kong's PDPO, what must a company do with personal data before uploading it to a public AI platform?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Nothing — once data is in the company's possession, it can be used for any purpose.</button>
-<button class="opt-btn" data-opt="b" type="button">Anonymise the data to remove personally identifiable information.</button>
-<button class="opt-btn" data-opt="c" type="button">Get a stamp of approval from the Privacy Commissioner's Office.</button>
-<button class="opt-btn" data-opt="d" type="button">Only upload data about non-Hong Kong residents.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! PDPO requires that personal data is used only for the purpose it was collected, and that privacy risks are minimised. Anonymising removes personal identifiers before any third-party AI processing — this protects both the individuals and the company." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Space Company AI Policy Builder</h2>
-<span class="tool-pill">🛠 Pure HTML/JS form → printable policy document (no CDN)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> fill in the policy form and generate a printable one-page AI governance document for 'Lunar Horizon Ltd' — a fictitious HK-based space company. · <strong>目標（10分鐘）：</strong>填寫政策表格，為「月球地平線有限公司」（一家虛構的香港太空公司）生成可列印的一頁AI治理文件。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -170,77 +102,60 @@ Signed: Chief Technology Officer, Lunar Horizon Limited`;
 }
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Fill in the form with realistic details for a space company and generate the policy.</li><li>In the PDPO section: why must the company anonymise payload data before uploading to an AI platform? Give a specific example of harm that could occur if they didn't.</li><li>Look at Section 4 (Human Oversight). Can you think of a task where AI should NEVER act without human approval? And one where automation without review is acceptable?</li><li>Compare your policy with a classmate's. What did they include that you missed? What is the most important difference between your two policies?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul>
-              <li>Always requires human approval: activating thrusters, changing orbital trajectory, medical recommendations, employment decisions, legal filings.</li>
-              <li>Automation acceptable: sorting incoming emails by topic, generating a first draft of a report, recommending a playlist, translating a routine document.</li>
-              <li>Payload data risk: customer manifests may contain commercially sensitive cargo information. Uploading to a public AI (OpenAI, Google) could violate confidentiality agreements and the PDPO 'purpose limitation' principle.</li>
-            </ul></div></details>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="panel2-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Under Hong Kong's PDPO, what must a company do with personal data before uploading it to a public AI platform?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Nothing — once data is in the company's possession, it can be used for any purpose.</button>
-<button class="opt-btn" data-opt="b" type="button">Anonymise the data to remove personally identifiable information.</button>
-<button class="opt-btn" data-opt="c" type="button">Get a stamp of approval from the Privacy Commissioner's Office.</button>
-<button class="opt-btn" data-opt="d" type="button">Only upload data about non-Hong Kong residents.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! PDPO requires that personal data is used only for the purpose it was collected, and that privacy risks are minimised. Anonymising removes personal identifiers before any third-party AI processing — this protects both the individuals and the company." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>payload-policy.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li><li>Press Generate Policy Document.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">In Hong Kong, PDPO covers personal data. A payload team policy should say what data is used, when a human must approve, and how AI use is disclosed.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What happened after you pressed Generate Policy Document?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A policy document appeared on the page</button>
+<button class="opt-btn" data-opt="b" type="button">The browser closed</button>
+<button class="opt-btn" data-opt="c" type="button">A webcam detector started</button></div>
+  <div class="qblock-feedback" data-ok="Generate writes the policy text onto the page." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="panel2-tf1">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — If an AI makes a harmful decision, only the AI developer bears responsibility — not the operator who deployed it or the user who triggered it.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Responsibility is shared across developers (who built and tested it), operators (who deployed it appropriately), and users (who triggered and should have verified the output). There is no single responsible party — this is why governance policies are needed." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Which topic appeared in the generated policy?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Personal data and human oversight</button>
+<button class="opt-btn" data-opt="b" type="button">A pizza recipe</button>
+<button class="opt-btn" data-opt="c" type="button">A Teachable Machine class list</button></div>
+  <div class="qblock-feedback" data-ok="The starter policy includes PDPO and human oversight sections." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What does PDPO mainly govern?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Personal data privacy in Hong Kong</button>
+<button class="opt-btn" data-opt="b" type="button">The colour of a chart</button>
+<button class="opt-btn" data-opt="c" type="button">The speed of a rover</button></div>
+  <div class="qblock-feedback" data-ok="PDPO is the Personal Data Privacy Ordinance." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Why anonymise payload or crew data before an AI tool uses it?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">To reduce harm if the data is exposed or reused</button>
+<button class="opt-btn" data-opt="b" type="button">To make the file open faster only</button>
+<button class="opt-btn" data-opt="c" type="button">To remove all HTML tags</button></div>
+  <div class="qblock-feedback" data-ok="Privacy protection is part of governance, not an optional extra." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="panel3-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Under Hong Kong's PDPO, what must a company do with personal data before uploading it to a public AI platform?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Nothing — once data is in the company's possession, it can be used for any purpose.</button>
-<button class="opt-btn" data-opt="b" type="button">Anonymise the data to remove personally identifiable information.</button>
-<button class="opt-btn" data-opt="c" type="button">Get a stamp of approval from the Privacy Commissioner's Office.</button>
-<button class="opt-btn" data-opt="d" type="button">Only upload data about non-Hong Kong residents.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! PDPO requires that personal data is used only for the purpose it was collected, and that privacy risks are minimised. Anonymising removes personal identifiers before any third-party AI processing — this protects both the individuals and the company." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="panel3-tf1">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — If an AI makes a harmful decision, only the AI developer bears responsibility — not the operator who deployed it or the user who triggered it.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Responsibility is shared across developers (who built and tested it), operators (who deployed it appropriately), and users (who triggered and should have verified the output). There is no single responsible party — this is why governance policies are needed." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="ai-governance-moral-machine.html">Previous</a>
-    <a class="next" href="future-of-work-space.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A policy document looks complete. What makes it real: the headings, or evidence that people actually follow it?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Generate the starter policy and keep it as the control.</li><li>Change only the personal-data rule in the form.</li><li>Generate again. Compare the personal-data section with the control.</li></ol>
+      <nav class="lesson-nav">
+    <a href="ai-governance-moral-machine.html">Previous</a>
+    <a href="future-of-work-space.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

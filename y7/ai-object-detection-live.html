@@ -3,91 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Sees Objects: Run COCO-SSD Live — Year 7</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>AI Sees Objects: Run COCO-SSD Live — Year 7 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="year-badge">Year 7 · China space</span>
   <span class="lesson-title">AI Sees Objects: Run COCO-SSD Live</span>
-  <span class="lesson-num">Lesson 7 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="lesson-num">7 / 12</span>
+  <a id="home-link" href="index.html">Year 7</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">Training vs Inference</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>AI Sees Objects: Run COCO-SSD Live</h2>
-<p class="lesson-sub">Run a real 80-class AI detector in your browser — and find out when it fails</p>
-<span class="tool-pill">🛠 TensorFlow.js + COCO-SSD (CDN, ~8MB download)</span>
-<p><a href="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
-<h3>Big Idea</h3>
-<p>Running a pre-trained model is called 'inference'. COCO-SSD was trained on 80 object classes. It can only return labels from its training set — it cannot recognise an object it has never seen. Confidence score shows how certain it is — it can still be wrong.</p>
-<p><strong>EDB Strand:</strong> K2 Programming Concepts · AI Literacy (Computer Vision)</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Explain the difference between training a model and running inference with it.</li><li>Run COCO-SSD in a browser and interpret labels and confidence scores.</li><li>Find at least one case where the AI makes a wrong prediction and explain why.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-ai-object-detection-live">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Running a pre-trained model is called 'inference'.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="inference">inference</button><button class="chip" type="button" data-word="training">training</button><button class="chip" type="button" data-word="confidence">confidence</button><button class="chip" type="button" data-word="filename">filename</button><button class="chip" type="button" data-word="CSS">CSS</button></div>
+    <div class="cloze-text">COCO-SSD does <button class="blank" type="button" data-answer="inference"></button>. That means it uses a model that was trained earlier, and it does not start a new training run on your webcam. It can only return labels that were in its <button class="blank" type="button" data-answer="training"></button> list. Next to a label you may see a percent. That percent is a <button class="blank" type="button" data-answer="confidence"></button> score. It says how sure the model is. It does not guarantee that the label is correct.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>Training vs Inference</h2>
-<div class="callout callout-key"><p class="callout-title">CDN recap · CDN回顧</p><p>Like Chart.js in L4, TF.js loads from a CDN URL. This time we load TWO script tags: TensorFlow.js (~1MB) and the COCO-SSD model definitions (~50KB). The actual model weights download automatically the first time the model loads — that is the ~8MB download you will see.</p></div><p><strong>Training</strong> happened months ago on Google's servers using 200,000+ labelled images. The result — the trained model weights — is stored as a file on a CDN.</p>
-<p><strong>Inference</strong> is what you are doing: loading those weights and running them on new images. The model was not changed — it just applies what it already learned.</p><p>COCO-SSD cannot learn new things from your webcam. It can only recognise the 80 classes it was trained on. Hold up something not in those 80 classes — a maths textbook, a calculator, a chopstick — and see what it guesses.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y7l7-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why can't COCO-SSD recognise an object it was not trained on?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">It needs faster internet to download more classes.</button>
-<button class="opt-btn" data-opt="b" type="button">It can only return labels that exist in its training data — it has no concept of unseen categories.</button>
-<button class="opt-btn" data-opt="c" type="button">It runs out of memory when detecting too many classes.</button>
-<button class="opt-btn" data-opt="d" type="button">New classes need to be added to the HTML file manually.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! An ML model can only return labels it was trained on. It has no concept of anything outside its training distribution. This is a fundamental limit of supervised ML." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Real-Time Object Detector</h2>
-<span class="tool-pill">🛠 TensorFlow.js + COCO-SSD (CDN, webcam required, ~8MB first run)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> run COCO-SSD in Chrome. Hold up objects and find what it gets wrong. · <strong>目標（10分鐘）：</strong>在Chrome中運行COCO-SSD。舉起物件，找出它出錯的地方。</p><p><em>Requires Chrome/Edge, webcam permission, internet (~8MB download once).</em></p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -143,73 +82,60 @@ async function detect(model) {
 run().catch(e =&gt; { status.textContent = 'Error: ' + e.message; });
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Save, open in Chrome/Edge, allow webcam access, wait ~10 s for the model to load.</li><li>Hold up: a water bottle, a phone, a bag. What labels and confidence scores do you get?</li><li>Try something NOT in the 80 classes (a calculator, chopsticks, a school badge). What does it call it?</li><li>Cover half an object with your hand — does confidence drop? Why?</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y7l7-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why can't COCO-SSD recognise an object it was not trained on?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">It needs faster internet to download more classes.</button>
-<button class="opt-btn" data-opt="b" type="button">It can only return labels that exist in its training data — it has no concept of unseen categories.</button>
-<button class="opt-btn" data-opt="c" type="button">It runs out of memory when detecting too many classes.</button>
-<button class="opt-btn" data-opt="d" type="button">New classes need to be added to the HTML file manually.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! An ML model can only return labels it was trained on. It has no concept of anything outside its training distribution. This is a fundamental limit of supervised ML." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>object-detector.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li><li>If the browser asks, allow the camera.</li><li>Point the camera at one object near you.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">COCO-SSD does inference: it uses a model trained earlier. It can only return labels from its training list. A high percent is a confidence score, not a guarantee.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What did the page say while the model was loading?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Loading model…</button>
+<button class="opt-btn" data-opt="b" type="button">Print this page</button>
+<button class="opt-btn" data-opt="c" type="button">Save as PDF</button></div>
+  <div class="qblock-feedback" data-ok="The starter shows a loading message before detection starts." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="q-y7l7-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A confidence score of 0.95 from COCO-SSD means the AI is 95% certain and cannot be wrong.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Confidence is a probability estimate, not a guarantee. The model can still be wrong — especially on unusual inputs outside its training distribution." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">When the model labelled an object, what else appeared with the label?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A percent score</button>
+<button class="opt-btn" data-opt="b" type="button">The HTML file name only</button>
+<button class="opt-btn" data-opt="c" type="button">A QR code</button></div>
+  <div class="qblock-feedback" data-ok="The page shows a label and a confidence percent." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Why can COCO-SSD fail on a Long March model or a school badge?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Those objects were not in its 80 training classes</button>
+<button class="opt-btn" data-opt="b" type="button">The webcam is always broken</button>
+<button class="opt-btn" data-opt="c" type="button">HTML cannot show video</button></div>
+  <div class="qblock-feedback" data-ok="The model can only name classes it was trained to name." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">A label says person 92%. What does 92% mean?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A confidence score from the model, not a proven fact</button>
+<button class="opt-btn" data-opt="b" type="button">The person is 92 cm tall</button>
+<button class="opt-btn" data-opt="c" type="button">The file is 92% downloaded</button></div>
+  <div class="qblock-feedback" data-ok="92% is the model's confidence score. It can still be wrong." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y7l7-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why can't COCO-SSD recognise an object it was not trained on?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">It needs faster internet to download more classes.</button>
-<button class="opt-btn" data-opt="b" type="button">It can only return labels that exist in its training data — it has no concept of unseen categories.</button>
-<button class="opt-btn" data-opt="c" type="button">It runs out of memory when detecting too many classes.</button>
-<button class="opt-btn" data-opt="d" type="button">New classes need to be added to the HTML file manually.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! An ML model can only return labels it was trained on. It has no concept of anything outside its training distribution. This is a fundamental limit of supervised ML." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="q-y7l7-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A confidence score of 0.95 from COCO-SSD means the AI is 95% certain and cannot be wrong.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Confidence is a probability estimate, not a guarantee. The model can still be wrong — especially on unusual inputs outside its training distribution." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="ai-computer-vision-concepts.html">Previous</a>
-    <a class="next" href="voice-speech-ai.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">The screen shows a box and a word. Does that mean the AI knows what the object is, or only that the pixels looked similar to past examples?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the first detection as the control.</li><li>Change only one thing: lighting, distance, or the object in view.</li><li>Compare the label and percent with the control. Write what changed.</li></ol>
+      <nav class="lesson-nav">
+    <a href="ai-computer-vision-concepts.html">Previous</a>
+    <a href="voice-speech-ai.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

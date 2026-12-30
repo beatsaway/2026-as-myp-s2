@@ -3,96 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reflect, Peer Review & Look Ahead to Year 9 — Year 8</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Reflect, Peer Review, and Look Ahead — Year 8 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
-  <span class="lesson-title">Reflect, Peer Review & Look Ahead to Year 9</span>
-  <span class="lesson-num">Lesson 12 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 8 · Rover</span>
+  <span class="lesson-title">Reflect, Peer Review, and Look Ahead</span>
+  <span class="lesson-num">12 / 12</span>
+  <a id="home-link" href="index.html">Year 8</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">Looking Ahead to Year </span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>Reflect, Peer Review & Look Ahead to Year 9</h2>
-<p class="lesson-sub">What you built, what AI can and cannot do, and what comes next</p>
-<span class="tool-pill">🛠 No new tools — peer review form + discussion</span>
-
-<h3>Big Idea</h3>
-<p>Critical reflection is part of the design cycle. Explaining limits and design choices demonstrates deeper learning than a polished app. Peer review builds evaluation skills that are as important as building skills.</p>
-<p><strong>EDB Strand:</strong> AI Literacy · K16 Communication</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Identify one specific limitation of an AI tool used this year.</li><li>Provide structured written feedback on a classmate's artifact.</li><li>Name at least two Y9 topics and explain why they build on Y8 skills.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-reflect-peer-review-y8">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Critical reflection is part of the design cycle.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="evidence">evidence</button><button class="chip" type="button" data-word="data">data</button><button class="chip" type="button" data-word="review">review</button><button class="chip" type="button" data-word="colour">colour</button><button class="chip" type="button" data-word="lunch">lunch</button></div>
+    <div class="cloze-text">Peer review needs <button class="blank" type="button" data-answer="evidence"></button>, such as a named file, a screenshot, or a result that another person can check. Useful feedback says what happened, not only that the work looks finished. Year 9 moves from rover control toward payload <button class="blank" type="button" data-answer="data"></button>. Naming a limitation is part of an honest <button class="blank" type="button" data-answer="review"></button>, because every tool has a case it handles poorly.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>Looking Ahead to Year 9</h2>
-<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>No new tools this lesson — but all tools from Y7 and Y8 are fair game in the reflection: Chart.js, Tesseract.js, TF.js COCO-SSD, MediaPipe, Web Speech API, ml5.js, Teachable Machine.</p></div><div class="callout callout-key"><p class="callout-title">Year 9 Preview · 九年級預覽</p><ul>
-                <li>🌍 <strong>Live Data APIs</strong> — fetch real-time ISS position data with the browser's built-in Fetch API.</li>
-                <li>🧠 <strong>Transformers.js</strong> — run a real language AI model (like a mini-ChatGPT) in your browser with no account needed.</li>
-                <li>✍️ <strong>Prompt Engineering</strong> — learn how to give AI instructions that produce good outputs.</li>
-                <li>⚖️ <strong>Moral Machine + AI Governance</strong> — visit moralmachine.net for real ethical dilemmas; study HK PDPO law.</li>
-                <li>🚀 <strong>3-Part Capstone</strong> — Plan your own space AI app → Build it → Present it to the class.</li>
-              </ul></div>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y8l12-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'precision/recall tradeoff' mean for the rover obstacle detector?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">High precision = fast detection; high recall = slow detection.</button>
-<button class="opt-btn" data-opt="b" type="button">High alert threshold = fewer false alarms but misses some real obstacles; low threshold = catches more but causes more false stops.</button>
-<button class="opt-btn" data-opt="c" type="button">Precision and recall can both be maximised simultaneously by using a better model.</button>
-<button class="opt-btn" data-opt="d" type="button">The tradeoff only applies to text classification, not computer vision.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Raising ALERT_THRESHOLD reduces false alarms (higher precision) but risks missing real obstacles (lower recall). Lowering it catches more real obstacles but generates more false stops. This fundamental tradeoff exists in all classification systems." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Peer Review Form</h2>
-<span class="tool-pill">🛠 Pure HTML reflection/peer-review form</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> open a classmate's L10 or L11 artifact, fill in the feedback form honestly, then share in a 5-minute class discussion. · <strong>目標（10分鐘）：</strong>開啟同學的L10或L11成品，誠實填寫反饋表，然後在5分鐘課堂討論中分享。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -154,73 +88,60 @@ function gen() {
 }
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Open a classmate's L10 (Smart Rover) or L11 (Dashboard) artifact — either their HTML file or a demo.</li><li>Fill in all 5 fields honestly. 'No limitations' is not an acceptable answer!</li><li>Press Generate Feedback and share your feedback with the classmate.</li><li>5-minute class discussion: which AI tool had the most surprising limitations?</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y8l12-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'precision/recall tradeoff' mean for the rover obstacle detector?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">High precision = fast detection; high recall = slow detection.</button>
-<button class="opt-btn" data-opt="b" type="button">High alert threshold = fewer false alarms but misses some real obstacles; low threshold = catches more but causes more false stops.</button>
-<button class="opt-btn" data-opt="c" type="button">Precision and recall can both be maximised simultaneously by using a better model.</button>
-<button class="opt-btn" data-opt="d" type="button">The tradeoff only applies to text classification, not computer vision.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Raising ALERT_THRESHOLD reduces false alarms (higher precision) but risks missing real obstacles (lower recall). Lowering it catches more real obstacles but generates more false stops. This fundamental tradeoff exists in all classification systems." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>year8-review.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">Peer review checks evidence: it runs, the rover context is clear, the tool is used correctly, and a limitation is named.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What did the form ask you to judge?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A classmate's artifact and the AI concept it shows</button>
+<button class="opt-btn" data-opt="b" type="button">A Moral Machine score only</button>
+<button class="opt-btn" data-opt="c" type="button">A CSS colour only</button></div>
+  <div class="qblock-feedback" data-ok="The form is a peer review of a rover artifact." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="q-y8l12-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Identifying and describing a limitation in your AI project shows weakness in your understanding.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Identifying limitations shows critical thinking and genuine mastery — it's a core EDB AI Literacy requirement. Only someone who deeply understands a tool knows exactly where it fails." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Which AI concept could you pick on the form?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer vision (COCO-SSD)</button>
+<button class="opt-btn" data-opt="b" type="button">A lunch menu</button>
+<button class="opt-btn" data-opt="c" type="button">A printer setting</button></div>
+  <div class="qblock-feedback" data-ok="The form lists Year 8 AI concepts, including COCO-SSD." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Useful feedback sounds like which sentence?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The threshold 0.9 missed the bottle twice.</button>
+<button class="opt-btn" data-opt="b" type="button">It was nice.</button>
+<button class="opt-btn" data-opt="c" type="button">I did not look.</button></div>
+  <div class="qblock-feedback" data-ok="Specific evidence helps the maker improve the rover page." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Year 9 will focus more on what?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Payload and experiment data</button>
+<button class="opt-btn" data-opt="b" type="button">Only drawing pixel rockets</button>
+<button class="opt-btn" data-opt="c" type="button">Deleting Year 8 files</button></div>
+  <div class="qblock-feedback" data-ok="Year 9 moves from rover systems to payload data work." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y8l12-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does 'precision/recall tradeoff' mean for the rover obstacle detector?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">High precision = fast detection; high recall = slow detection.</button>
-<button class="opt-btn" data-opt="b" type="button">High alert threshold = fewer false alarms but misses some real obstacles; low threshold = catches more but causes more false stops.</button>
-<button class="opt-btn" data-opt="c" type="button">Precision and recall can both be maximised simultaneously by using a better model.</button>
-<button class="opt-btn" data-opt="d" type="button">The tradeoff only applies to text classification, not computer vision.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Raising ALERT_THRESHOLD reduces false alarms (higher precision) but risks missing real obstacles (lower recall). Lowering it catches more real obstacles but generates more false stops. This fundamental tradeoff exists in all classification systems." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="q-y8l12-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Identifying and describing a limitation in your AI project shows weakness in your understanding.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Identifying limitations shows critical thinking and genuine mastery — it's a core EDB AI Literacy requirement. Only someone who deeply understands a tool knows exactly where it fails." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="rover-mission-dashboard.html">Previous</a>
-    
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A classmate says the rover AI works. What evidence would you need before you agree?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Open one rover file and keep your first impression as the control.</li><li>Change only the test condition: try one harder case, such as a weaker light or a non-class object.</li><li>Compare with the control, then write one evidence-based limitation.</li></ol>
+      <nav class="lesson-nav">
+    <a href="rover-mission-dashboard.html">Previous</a>
+    <a href="index.html">Year 8 lessons</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

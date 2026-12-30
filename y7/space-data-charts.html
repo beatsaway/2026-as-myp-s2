@@ -3,90 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Space Data: Chart.js Bar Chart — Year 7</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Space Data: Chart.js Bar Chart — Year 7 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 7 · Space Data Analyst</span>
+  <span class="year-badge">Year 7 · China space</span>
   <span class="lesson-title">Space Data: Chart.js Bar Chart</span>
-  <span class="lesson-num">Lesson 4 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="lesson-num">4 / 12</span>
+  <a id="home-link" href="index.html">Year 7</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">What Is a CDN? How Doe</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>Space Data: Chart.js Bar Chart</h2>
-<p class="lesson-sub">Load your first CDN library and turn the satellite table into an animated chart</p>
-<span class="tool-pill">🛠 Chart.js v4 via CDN</span>
-<p><a href="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
-<h3>Big Idea</h3>
-<p>A CDN (Content Delivery Network) is a network of fast servers around the world. Instead of downloading Chart.js and saving it in your folder, you write its URL in a &lt;script&gt; tag and the browser fetches it instantly. This is how almost all modern web tools work.</p>
-<p><strong>EDB Strand:</strong> K16 Information Processing & Presentation · E1 Computer Networks</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Explain what a CDN is and how a <script src='URL'> tag loads a library.</li><li>Use Chart.js to create an animated bar chart from satellite altitude data.</li><li>Identify one pattern the chart reveals that the table does not.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-space-data-charts">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">A CDN (Content Delivery Network) is a network of fast servers around the world.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="heights">heights</button><button class="chip" type="button" data-word="altitudes">altitudes</button><button class="chip" type="button" data-word="taller">taller</button><button class="chip" type="button" data-word="password">password</button><button class="chip" type="button" data-word="filename">filename</button></div>
+    <div class="cloze-text">A bar chart turns a list of numbers into visible <button class="blank" type="button" data-answer="heights"></button>, so you can compare the values without reading every number. In this lesson, Chart.js reads the <button class="blank" type="button" data-answer="altitudes"></button> array stored in the file. A larger altitude number makes a <button class="blank" type="button" data-answer="taller"></button> bar. The chart does not invent the heights. It draws the numbers that are already in that array.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>What Is a CDN? How Does It Work?</h2>
-<p>When your browser loads a webpage, it can also load extra code from other servers. A <strong>CDN (Content Delivery Network)</strong> is a system of servers placed around the world. When you request <code>chart.js</code> from jsDelivr's CDN, the nearest server sends the file back — usually in under 100 milliseconds.</p><div class="callout callout-key"><p class="callout-title">How the CDN script tag works · CDN script標籤的工作原理</p><p>When the browser reads: <br><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;</code><br>It makes an HTTP GET request to that URL, downloads the JavaScript file (~50KB), and runs it. After that, Chart.js functions are available on your page. This is <strong>E1 (Computer Networks)</strong> in action — your page uses the internet to load a tool.</p></div><p>Loading libraries from CDN URLs is how the entire modern web works — React, Vue, Bootstrap, TensorFlow.js, MediaPipe — all available as CDN script tags. You will use this pattern in almost every lesson this year.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y7l4-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does CDN stand for?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Data Network</button>
-<button class="opt-btn" data-opt="b" type="button">Content Delivery Network</button>
-<button class="opt-btn" data-opt="c" type="button">Cascading Design Node</button>
-<button class="opt-btn" data-opt="d" type="button">Central Download Node</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CDN = Content Delivery Network. A system of servers around the world that deliver files (libraries, images, videos) quickly to users wherever they are." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Animated Satellite Altitude Bar Chart</h2>
-<span class="tool-pill">🛠 Chart.js v4 (CDN — needs internet)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> build the chart from the satellite data in L3. Try pie and line chart types too. · <strong>目標（10分鐘）：</strong>用L3的衛星數據建立圖表。也試試圓餅圖和折線圖類型。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -130,73 +70,60 @@ new Chart(document.getElementById('myChart'), {
 });
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. The chart animates on load — which satellite is by far the highest?</li><li>Change <code>type: 'bar'</code> to <code>type: 'pie'</code>. What does the pie chart show better? What does it hide?</li><li>Add a 6th entry: the Moon (average distance 384 400 km). What happens to the other bars? Why is this a problem?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul><li>GEO (35,786 km) is about 92× higher than the ISS. The delay in phone calls via GEO satellites is caused by this distance.</li><li>Adding the Moon collapses all satellites to near zero — a scale problem. This is why choosing the right chart for your data matters.</li></ul></div></details>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y7l4-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does CDN stand for?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Data Network</button>
-<button class="opt-btn" data-opt="b" type="button">Content Delivery Network</button>
-<button class="opt-btn" data-opt="c" type="button">Cascading Design Node</button>
-<button class="opt-btn" data-opt="d" type="button">Central Download Node</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CDN = Content Delivery Network. A system of servers around the world that deliver files (libraries, images, videos) quickly to users wherever they are." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>satellite-chart.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">The page still starts as HTML. Chart.js reads the arrays labels and altitudes, then draws bars. Fengyun is high because 35786 is much larger than 390.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">Which bar was tallest on the starter chart?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Fengyun (GEO)</button>
+<button class="opt-btn" data-opt="b" type="button">Tiangong (LEO)</button>
+<button class="opt-btn" data-opt="c" type="button">Hubble (LEO)</button></div>
+  <div class="qblock-feedback" data-ok="Fengyun is 35786 km, much higher than Tiangong at 390 km." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="q-y7l4-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — You need to download Chart.js to your computer before you can use it in a webpage.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CDN allows you to load Chart.js directly from a URL in a script tag. No download or installation needed — the browser fetches it over the internet." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Where did the bar heights come from?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The altitudes numbers in the file</button>
+<button class="opt-btn" data-opt="b" type="button">The page background colour</button>
+<button class="opt-btn" data-opt="c" type="button">The browser name</button></div>
+  <div class="qblock-feedback" data-ok="Chart.js draws each bar from the altitudes array." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Where do the bar heights come from?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The altitudes array in the file</button>
+<button class="opt-btn" data-opt="b" type="button">The colour of the page</button>
+<button class="opt-btn" data-opt="c" type="button">The browser tab title</button></div>
+  <div class="qblock-feedback" data-ok="Chart.js draws each bar from the numbers in altitudes." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="b">
+  <p class="qblock-question">Tiangong is 390 km and Fengyun is 35786 km. What should the chart show?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Two bars of equal height</button>
+<button class="opt-btn" data-opt="b" type="button">A much taller bar for Fengyun</button>
+<button class="opt-btn" data-opt="c" type="button">No bars, only a paragraph</button></div>
+  <div class="qblock-feedback" data-ok="A bar chart uses height to show size. 35786 is much larger than 390." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y7l4-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does CDN stand for?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Computer Data Network</button>
-<button class="opt-btn" data-opt="b" type="button">Content Delivery Network</button>
-<button class="opt-btn" data-opt="c" type="button">Cascading Design Node</button>
-<button class="opt-btn" data-opt="d" type="button">Central Download Node</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CDN = Content Delivery Network. A system of servers around the world that deliver files (libraries, images, videos) quickly to users wherever they are." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="q-y7l4-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — You need to download Chart.js to your computer before you can use it in a webpage.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! CDN allows you to load Chart.js directly from a URL in a script tag. No download or installation needed — the browser fetches it over the internet." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="space-data-tables.html">Previous</a>
-    <a class="next" href="qr-codes-data-encoding.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A chart can hide or reveal a pattern. If a bar looks huge, is the chart telling the truth, or only showing the numbers you typed?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the starter bar chart as the control.</li><li>Change only type: 'bar' to type: 'line'. Leave the numbers unchanged.</li><li>Save and open again. Compare: the same altitudes should appear, but the drawing type should change.</li></ol>
+      <nav class="lesson-nav">
+    <a href="space-data-tables.html">Previous</a>
+    <a href="qr-codes-data-encoding.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

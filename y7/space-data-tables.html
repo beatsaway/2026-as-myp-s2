@@ -3,92 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Space Data: Tables & Organisation — Year 7</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Space Data: Tables and Organisation — Year 7 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 7 · Space Data Analyst</span>
-  <span class="lesson-title">Space Data: Tables & Organisation</span>
-  <span class="lesson-num">Lesson 3 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 7 · China space</span>
+  <span class="lesson-title">Space Data: Tables and Organisation</span>
+  <span class="lesson-num">3 / 12</span>
+  <a id="home-link" href="index.html">Year 7</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">HTML Table Structure</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>Space Data: Tables & Organisation</h2>
-<p class="lesson-sub">Organise satellite data into an HTML table — the foundation of databases and AI datasets</p>
-<span class="tool-pill">🛠 Pure HTML + CSS (no CDN)</span>
-
-<h3>Big Idea</h3>
-<p>Data must be organised before it can be useful. A table gives every piece of data a row (one record) and a column (one type of measurement). This exact structure is used in spreadsheets, databases, and AI training datasets.</p>
-<p><strong>EDB Strand:</strong> K16 Information Processing & Presentation</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Explain what a 'record' and 'field' are in a data table.</li><li>Build an HTML table with headers, rows and styled cells.</li><li>Explain why organising data well is important for AI.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-space-data-tables">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Data must be organised before it can be useful.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="rows">rows</button><button class="chip" type="button" data-word="&lt;tr&gt;"><code>&lt;tr&gt;</code></button><button class="chip" type="button" data-word="record">record</button><button class="chip" type="button" data-word="video">video</button><button class="chip" type="button" data-word="password">password</button></div>
+    <div class="cloze-text">A table organises data so each fact has a place. The facts sit in <button class="blank" type="button" data-answer="rows"></button> and columns, and each small box is a cell. In HTML, <button class="blank" type="button" data-answer="&lt;tr&gt;"></button> starts one table row. One complete row about one satellite, with its orbit, altitude, and purpose, is one <button class="blank" type="button" data-answer="record"></button>. If you add a new satellite, you add a new row. You do not need a new page.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>HTML Table Structure</h2>
-<p>An HTML table uses four main tags:</p><ul><li><code>&lt;table&gt;</code> — the whole table</li><li><code>&lt;tr&gt;</code> — a table row</li><li><code>&lt;th&gt;</code> — a header cell (bold, centred by default)</li><li><code>&lt;td&gt;</code> — a data cell</li></ul><div class="callout callout-key"><p class="callout-title">Data concepts · 數據概念</p><p><strong>Record</strong> (行/記錄): one complete set of data about one thing — e.g., all data about one satellite.<br>
-<strong>Field</strong> (欄位): one type of measurement across all records — e.g., the altitude column.<br>
-Every AI training dataset is a table of records and fields.</p></div>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y7l3-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> In a data table, what is a 'record'?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">One type of measurement across all entries (e.g., the altitude column).</button>
-<button class="opt-btn" data-opt="b" type="button">One complete set of data about one thing (e.g., all data about one satellite).</button>
-<button class="opt-btn" data-opt="c" type="button">The header row at the top of the table.</button>
-<button class="opt-btn" data-opt="d" type="button">A backup copy of the whole table.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! A record is one row — all the information about one item. A field is one column — one type of measurement. These concepts are used in databases and AI datasets." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Satellite Data Table</h2>
-<span class="tool-pill">🛠 Pure HTML + CSS</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> build the satellite table, style it with CSS, then add a 6th satellite of your choice. · <strong>目標（10分鐘）：</strong>建立衛星表格，用CSS設計樣式，然後添加你選擇的第6顆衛星。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -115,73 +53,60 @@ Every AI training dataset is a table of records and fields.</p></div>
   &lt;tr&gt;&lt;td&gt;GPS Block III&lt;/td&gt;&lt;td&gt;MEO&lt;/td&gt;&lt;td&gt;20 200&lt;/td&gt;&lt;td&gt;Navigation&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Save and open in Chrome. The table should show with alternating grey rows.</li><li>Add a 6th row for a satellite of your choice (try searching 'satellite altitude' for a real one).</li><li>Change <code>tr:nth-child(even)</code> to <code>tr:nth-child(odd)</code> — which rows are highlighted now?</li><li>Add a 5th column called <strong>Speed (km/s)</strong> and fill in approximate values.</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y7l3-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> In a data table, what is a 'record'?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">One type of measurement across all entries (e.g., the altitude column).</button>
-<button class="opt-btn" data-opt="b" type="button">One complete set of data about one thing (e.g., all data about one satellite).</button>
-<button class="opt-btn" data-opt="c" type="button">The header row at the top of the table.</button>
-<button class="opt-btn" data-opt="d" type="button">A backup copy of the whole table.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! A record is one row — all the information about one item. A field is one column — one type of measurement. These concepts are used in databases and AI datasets." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>satellite-table.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">Each <code>&lt;tr&gt;...&lt;/tr&gt;</code> is one row. Each <code>&lt;td&gt;...&lt;/td&gt;</code> is one cell. The Tiangong row is one record: name, orbit, altitude, purpose.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">How many satellite data rows were in the starter table, not counting the header?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">5</button>
+<button class="opt-btn" data-opt="b" type="button">1</button>
+<button class="opt-btn" data-opt="c" type="button">20</button></div>
+  <div class="qblock-feedback" data-ok="The starter lists Tiangong, BeiDou-3, Fengyun-4A, Hubble, and GPS Block III." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="a" id="q-y7l3-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — AI training datasets are structured like tables — rows are examples, columns are attributes.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Every supervised ML dataset is essentially a table: each row is a training example, each column is a feature or label. Good data organisation is the foundation of AI." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Which starter satellite was in low Earth orbit?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Tiangong (CSS)</button>
+<button class="opt-btn" data-opt="b" type="button">Fengyun-4A</button>
+<button class="opt-btn" data-opt="c" type="button">BeiDou-3</button></div>
+  <div class="qblock-feedback" data-ok="Tiangong is listed as LEO. Fengyun-4A is GEO." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="b">
+  <p class="qblock-question">Which HTML makes one data cell?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button"><code>&lt;tr&gt;Tiangong (CSS)&lt;/tr&gt;</code></button>
+<button class="opt-btn" data-opt="b" type="button"><code>&lt;td&gt;Tiangong (CSS)&lt;/td&gt;</code></button>
+<button class="opt-btn" data-opt="c" type="button"><code>&lt;h1&gt;Tiangong (CSS)&lt;/h1&gt;</code></button></div>
+  <div class="qblock-feedback" data-ok="&lt;td&gt; is a table cell. &lt;tr&gt; is the whole row." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="b">
+  <p class="qblock-question">In this table, what is one record?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The altitude column only</button>
+<button class="opt-btn" data-opt="b" type="button">All the cells about one satellite, such as Tiangong</button>
+<button class="opt-btn" data-opt="c" type="button">The page title</button></div>
+  <div class="qblock-feedback" data-ok="A record is one complete row about one thing." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y7l3-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> In a data table, what is a 'record'?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">One type of measurement across all entries (e.g., the altitude column).</button>
-<button class="opt-btn" data-opt="b" type="button">One complete set of data about one thing (e.g., all data about one satellite).</button>
-<button class="opt-btn" data-opt="c" type="button">The header row at the top of the table.</button>
-<button class="opt-btn" data-opt="d" type="button">A backup copy of the whole table.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! A record is one row — all the information about one item. A field is one column — one type of measurement. These concepts are used in databases and AI datasets." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="a" id="q-y7l3-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — AI training datasets are structured like tables — rows are examples, columns are attributes.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Every supervised ML dataset is essentially a table: each row is a training example, each column is a feature or label. Good data organisation is the foundation of AI." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="css-style-space-page.html">Previous</a>
-    <a class="next" href="space-data-charts.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A table looks neat, so it feels trustworthy. What must you still check before you believe a number such as 390?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep the starter table as the control.</li><li>Add only one new <code>&lt;tr&gt;</code> for Shenzhou or another real satellite, with Orbit, Altitude (km), and Purpose.</li><li>Save and open again. Compare: one new row should appear, and the old rows should stay the same.</li></ol>
+      <nav class="lesson-nav">
+    <a href="css-style-space-page.html">Previous</a>
+    <a href="space-data-charts.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

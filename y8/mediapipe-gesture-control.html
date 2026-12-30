@@ -3,91 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MediaPipe Gesture-Controlled Spacecraft Throttle — Year 8</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>MediaPipe Gesture-Controlled Rover Drive — Year 8 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
-  <span class="lesson-title">MediaPipe Gesture-Controlled Spacecraft Throttle</span>
-  <span class="lesson-num">Lesson 2 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 8 · Rover</span>
+  <span class="lesson-title">MediaPipe Gesture-Controlled Rover Drive</span>
+  <span class="lesson-num">2 / 12</span>
+  <a id="home-link" href="index.html">Year 8</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">ES Module Imports vs S</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>MediaPipe Gesture-Controlled Spacecraft Throttle</h2>
-<p class="lesson-sub">Thumbs up = more thrust · Fist = less thrust · Run it live in your browser</p>
-<span class="tool-pill">🛠 MediaPipe Hand Landmarker via CDN (@mediapipe/tasks-vision@0.10.21)</span>
-<p><a href="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
-<h3>Big Idea</h3>
-<p>ES module imports (type='module') are another way to load CDN code. MediaPipe's model downloads once (~5MB) and then runs entirely in your browser — no cloud, no privacy concern for the camera feed.</p>
-<p><strong>EDB Strand:</strong> K2 Programming Concepts · AI Literacy (CV, Inference)</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Load a CDN library using ES module import syntax.</li><li>Run MediaPipe hand landmarker on a live webcam feed.</li><li>Implement the gesture logic rules designed in L1.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-mediapipe-gesture-control">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">ES module imports (type='module') are another way to load CDN code.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="points">points</button><button class="chip" type="button" data-word="IF-THEN">IF-THEN</button><button class="chip" type="button" data-word="faster">faster</button><button class="chip" type="button" data-word="slower">slower</button><button class="chip" type="button" data-word="colours">colours</button></div>
+    <div class="cloze-text">The page first reads hand <button class="blank" type="button" data-answer="points"></button> from the camera. Then it applies <button class="blank" type="button" data-answer="IF-THEN"></button> rules to those points. If the rule detects a thumbs-up, the rover drive value becomes <button class="blank" type="button" data-answer="faster"></button>. A fist uses a different rule and makes the rover slower. The gesture name is a decision made by the rule, after the points have been measured.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>ES Module Imports vs Script Tags</h2>
-<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>In Y7 you used <code>&lt;script src="https://cdn.jsdelivr.net/..."&gt;&lt;/script&gt;</code> to load Chart.js and COCO-SSD. MediaPipe uses a newer approach: <code>&lt;script type="module"&gt;</code> + <code>import { Thing } from 'https://...'</code>. Same idea — loading code from a CDN URL — but with ES module syntax that lets you pick exactly which parts to import.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. Two ways to load a CDN library.</caption><thead><tr><th scope="col">Method</th><th scope="col">Syntax</th><th scope="col">Requires type='module'?</th><th scope="col">Example libraries</th></tr></thead><tbody><tr><td>Script tag</td><td><code>&lt;script src="url"&gt;</code></td><td>No</td><td>Chart.js, COCO-SSD, ml5.js</td></tr>
-<tr><td>ES module import</td><td><code>import { X } from 'url'</code></td><td>Yes</td><td>MediaPipe, Transformers.js</td></tr></tbody></table></div><p>Both methods need internet on first run. After that, the browser caches the library file. MediaPipe's model (~5MB) downloads once and then works offline.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y8l2-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why does MediaPipe need internet on first run?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">To stream the webcam video to Google's servers for processing.</button>
-<button class="opt-btn" data-opt="b" type="button">To download the hand landmark model weights (~5MB) from CDN.</button>
-<button class="opt-btn" data-opt="c" type="button">To verify that the user has a webcam connected.</button>
-<button class="opt-btn" data-opt="d" type="button">To translate landmark coordinates into gesture names.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe downloads ~5MB of model weights from CDN on first run, then caches them. After that it works offline. The camera feed never leaves your device." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Gesture Spacecraft Throttle</h2>
-<span class="tool-pill">🛠 MediaPipe Hand Landmarker (CDN, ~5MB, requires Chrome/Edge + webcam)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> run the throttle controller, test your gesture rules, then try extending them. · <strong>目標（10分鐘）：</strong>運行推力控制器，測試你的手勢規則，然後嘗試擴展它們。</p><p><em>Requires Chrome/Edge, webcam permission, internet (~5MB model download once).</em></p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -106,8 +45,8 @@
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;h2&gt;🚀 Gesture Throttle Control&lt;/h2&gt;
-&lt;p&gt;👍 Thumbs up = Thrust UP &nbsp; ✊ Fist = Thrust DOWN &nbsp; ✋ Open = Hold&lt;/p&gt;
+&lt;h2&gt;Rover Gesture Drive Control&lt;/h2&gt;
+&lt;p&gt;Thumbs up = rover faster &amp;nbsp; Fist = rover slower &amp;nbsp; Open hand = hold&lt;/p&gt;
 &lt;div id="container"&gt;
   &lt;video id="v" width="480" height="360" autoplay muted playsinline&gt;&lt;/video&gt;
   &lt;canvas id="c" width="480" height="360"&gt;&lt;/canvas&gt;
@@ -143,10 +82,10 @@ status.textContent = "✅ Ready — show a gesture!";
 
 function gesture(lm) {
   // Thumbs up: thumb tip above its knuckle, other fingers bent down
-  const thumbUp = lm[4].y &lt; lm[3].y && lm[4].y &lt; lm[2].y;
+  const thumbUp = lm[4].y &lt; lm[3].y &amp;&amp; lm[4].y &lt; lm[2].y;
   const indexDown  = lm[8].y  &gt; lm[6].y;
   const middleDown = lm[12].y &gt; lm[10].y;
-  if (thumbUp && indexDown && middleDown) return "THRUST+";
+  if (thumbUp &amp;&amp; indexDown &amp;&amp; middleDown) return "THRUST+";
   // Fist: all fingertips below their base knuckles
   const allDown = [8,12,16,20].every(i =&gt; lm[i].y &gt; lm[i-2].y);
   if (allDown) return "THRUST-";
@@ -175,73 +114,60 @@ function loop() {
 loop();
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Save, open in Chrome/Edge, allow webcam. Wait ~10s for the model to download.</li><li>Show thumbs up — does thrust go up? Show a fist — does it go down?</li><li>Compare to your L1 paper rules: did your logic work correctly?</li><li>Challenge: edit the code to add a 'peace sign' gesture (index + middle extended, others bent) that resets thrust to 50%.</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y8l2-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why does MediaPipe need internet on first run?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">To stream the webcam video to Google's servers for processing.</button>
-<button class="opt-btn" data-opt="b" type="button">To download the hand landmark model weights (~5MB) from CDN.</button>
-<button class="opt-btn" data-opt="c" type="button">To verify that the user has a webcam connected.</button>
-<button class="opt-btn" data-opt="d" type="button">To translate landmark coordinates into gesture names.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe downloads ~5MB of model weights from CDN on first run, then caches them. After that it works offline. The camera feed never leaves your device." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>rover-gesture.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li><li>If the browser asks, allow the camera.</li><li>Show a thumbs-up, then a fist.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">The page loads the hand model, reads the 21 points, then applies IF-THEN rules. Thumbs-up raises the value. A fist lowers it.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What happened to the rover speed bar when you showed a thumbs-up?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">It went up, so the rover became faster</button>
+<button class="opt-btn" data-opt="b" type="button">The browser closed</button>
+<button class="opt-btn" data-opt="c" type="button">A QR code appeared</button></div>
+  <div class="qblock-feedback" data-ok="The starter maps thumbs-up to a higher drive value." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="q-y8l2-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — MediaPipe detects gestures by streaming your camera feed to a cloud AI server.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe runs entirely in the browser — only the model download requires internet. The camera feed stays on your device." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What happened when you made a fist?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">The speed bar went down</button>
+<button class="opt-btn" data-opt="b" type="button">The file was deleted</button>
+<button class="opt-btn" data-opt="c" type="button">The chart turned into a table</button></div>
+  <div class="qblock-feedback" data-ok="A fist lowers the drive value." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">In this starter, thumbs-up is used to do what?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Make the rover faster</button>
+<button class="opt-btn" data-opt="b" type="button">Close the browser</button>
+<button class="opt-btn" data-opt="c" type="button">Draw a QR code</button></div>
+  <div class="qblock-feedback" data-ok="The gesture rule maps thumbs-up to a higher drive value." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Why does the page need internet the first time?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">To download the hand landmark model</button>
+<button class="opt-btn" data-opt="b" type="button">To send your hand photos to a classmate</button>
+<button class="opt-btn" data-opt="c" type="button">To change the HTML file name</button></div>
+  <div class="qblock-feedback" data-ok="The model file is downloaded once, then the points are computed in the browser." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y8l2-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why does MediaPipe need internet on first run?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">To stream the webcam video to Google's servers for processing.</button>
-<button class="opt-btn" data-opt="b" type="button">To download the hand landmark model weights (~5MB) from CDN.</button>
-<button class="opt-btn" data-opt="c" type="button">To verify that the user has a webcam connected.</button>
-<button class="opt-btn" data-opt="d" type="button">To translate landmark coordinates into gesture names.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe downloads ~5MB of model weights from CDN on first run, then caches them. After that it works offline. The camera feed never leaves your device." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="q-y8l2-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — MediaPipe detects gestures by streaming your camera feed to a cloud AI server.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe runs entirely in the browser — only the model download requires internet. The camera feed stays on your device." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="mediapipe-concepts.html">Previous</a>
-    <a class="next" href="ocr-concepts.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">The rover bar moved after your gesture. Did the computer understand your intention, or only follow an IF-THEN rule on numbers?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep a still open hand as the control.</li><li>Change only the gesture to thumbs-up, then back to the control.</li><li>Compare the speed bar. Write whether only the gesture change moved it.</li></ol>
+      <nav class="lesson-nav">
+    <a href="mediapipe-concepts.html">Previous</a>
+    <a href="ocr-concepts.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

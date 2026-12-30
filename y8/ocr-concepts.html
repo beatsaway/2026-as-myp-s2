@@ -3,94 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OCR Part 1: How AI Reads Text — Year 8</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>OCR Part 1: How AI Reads Text — Year 8 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="year-badge">Year 8 · Rover</span>
   <span class="lesson-title">OCR Part 1: How AI Reads Text</span>
-  <span class="lesson-num">Lesson 3 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="lesson-num">3 / 12</span>
+  <a id="home-link" href="index.html">Year 8</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">OCR Accuracy by Image </span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>OCR Part 1: How AI Reads Text</h2>
-<p class="lesson-sub">Printed text: &gt;99% · Handwriting: 70-85% · Low contrast: much lower</p>
-<span class="tool-pill">🛠 Tesseract.js v5 via CDN</span>
-<p><a href="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" target="_blank" rel="noopener">CDN / Tool link ↗</a></p>
-<h3>Big Idea</h3>
-<p>OCR uses a neural network trained on millions of character images to match pixel patterns to letters. It runs entirely in your browser via WebAssembly (WASM) — no server needed. Understanding where it fails is as important as knowing where it succeeds.</p>
-<p><strong>EDB Strand:</strong> K16 Information Processing · AI Literacy (Failure Modes)</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Explain how OCR converts pixel patterns to text.</li><li>Predict OCR accuracy for different image types.</li><li>Run Tesseract.js on 3 images and compare results to predictions.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-ocr-concepts">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">OCR uses a neural network trained on millions of character images to match pixel patterns to letters.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="characters">characters</button><button class="chip" type="button" data-word="guess">guess</button><button class="chip" type="button" data-word="check">check</button><button class="chip" type="button" data-word="rocket">rocket</button><button class="chip" type="button" data-word="colour">colour</button></div>
+    <div class="cloze-text">OCR looks at an image and matches pixel patterns to <button class="blank" type="button" data-answer="characters"></button>, such as letters and digits. Clean printed text is usually easier to match than handwriting or a photo of a screen. The output is a <button class="blank" type="button" data-answer="guess"></button> from those shapes, not a guaranteed copy of the original. A rover team should <button class="blank" type="button" data-answer="check"></button> the extracted text against the image before using it.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>OCR Accuracy by Image Type</h2>
-<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>In Y7 you loaded Chart.js, QRCode.js and ml5.js using <code>&lt;script src="cdn-url"&gt;</code> tags. Tesseract.js uses the same pattern. Add <code>&lt;script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"&gt;&lt;/script&gt;</code> and the <code>Tesseract</code> object becomes available.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. Tesseract.js accuracy by image type.</caption><thead><tr><th scope="col">Image type</th><th scope="col">Expected OCR accuracy</th><th scope="col">Common failure reason</th></tr></thead><tbody><tr><td>Clean printed text (PDF scan)</td><td>>99%</td><td>Almost no errors</td></tr>
-<tr><td>Photo of a printed sign</td><td>90–97%</td><td>Perspective distortion, shadows</td></tr>
-<tr><td>Handwritten text</td><td>70–85%</td><td>Individual letter variation</td></tr>
-<tr><td>Low-contrast text (grey on grey)</td><td>30–70%</td><td>Poor pixel contrast for edge detection</td></tr>
-<tr><td>Stylised fonts / logos</td><td>40–80%</td><td>Characters not in training set</td></tr></tbody></table></div><p>Understanding failure modes is essential for safe AI use. If you use OCR on a medicine dosage label or a legal document, 1% error rate means roughly 1 wrong character per 100 — potentially dangerous.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y8l3-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why might OCR misread handwritten '1 mg' in a medical dosage instruction?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">The font size is too small for Tesseract to process.</button>
-<button class="opt-btn" data-opt="b" type="button">Handwriting varies between people — '1' may look like 'l' or '7' depending on the writer.</button>
-<button class="opt-btn" data-opt="c" type="button">Tesseract.js cannot read English words.</button>
-<button class="opt-btn" data-opt="d" type="button">The image file size is too large.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Handwriting varies enormously between individuals. '1', 'l' and '7' can look nearly identical in some handwriting styles — a critical safety issue in medical or legal contexts." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>OCR Image Type Test</h2>
-<span class="tool-pill">🛠 Tesseract.js v5 (CDN — runs locally via WASM, no server)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> run OCR on 3 different images and record your findings. · <strong>目標（10分鐘）：</strong>在3張不同圖像上運行OCR並記錄你的發現。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -131,73 +67,60 @@ document.getElementById('file').onchange = async (e) =&gt; {
 };
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Save, open in Chrome, choose a photo of printed text (a book page, a poster). Record the confidence score.</li><li>Test a photo of handwriting. How much lower is the confidence?</li><li>Find a low-contrast image (pale text on pale background, or a screenshot of grey text). Record the result.</li><li>On paper: which image type performed worst? Why do you think OCR struggles with it?</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y8l3-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why might OCR misread handwritten '1 mg' in a medical dosage instruction?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">The font size is too small for Tesseract to process.</button>
-<button class="opt-btn" data-opt="b" type="button">Handwriting varies between people — '1' may look like 'l' or '7' depending on the writer.</button>
-<button class="opt-btn" data-opt="c" type="button">Tesseract.js cannot read English words.</button>
-<button class="opt-btn" data-opt="d" type="button">The image file size is too large.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Handwriting varies enormously between individuals. '1', 'l' and '7' can look nearly identical in some handwriting styles — a critical safety issue in medical or legal contexts." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>ocr-test.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">OCR matches pixel patterns to characters. Clean print is usually accurate. Handwriting, blur, and low contrast cause errors.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">What did the page ask you to select?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">An image file</button>
+<button class="opt-btn" data-opt="b" type="button">A Teachable Machine class</button>
+<button class="opt-btn" data-opt="c" type="button">A Moral Machine scenario</button></div>
+  <div class="qblock-feedback" data-ok="The OCR tool starts by asking for an image." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="b" id="q-y8l3-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Tesseract.js sends your images to a remote server for OCR processing.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Tesseract.js runs entirely in the browser via WebAssembly (WASM). Images never leave your device — a significant privacy advantage over cloud OCR services." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What was in the extracted-text box before you chose a file?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">A placeholder such as Extracted text will appear here…</button>
+<button class="opt-btn" data-opt="b" type="button">A full rover mission log</button>
+<button class="opt-btn" data-opt="c" type="button">The CSS colour #0f172a</button></div>
+  <div class="qblock-feedback" data-ok="The box starts empty of real OCR output." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Why can OCR misread a handwritten rover note?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Letter shapes vary, so the pixel pattern may match the wrong character</button>
+<button class="opt-btn" data-opt="b" type="button">OCR only works on videos</button>
+<button class="opt-btn" data-opt="c" type="button">HTML cannot open images</button></div>
+  <div class="qblock-feedback" data-ok="OCR guesses characters from shapes. Unclear shapes cause wrong guesses." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">After OCR prints text, what should a rover team do?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Check the text against the original image</button>
+<button class="opt-btn" data-opt="b" type="button">Delete the image at once</button>
+<button class="opt-btn" data-opt="c" type="button">Assume every character is correct</button></div>
+  <div class="qblock-feedback" data-ok="Verify before trusting OCR output." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y8l3-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Why might OCR misread handwritten '1 mg' in a medical dosage instruction?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">The font size is too small for Tesseract to process.</button>
-<button class="opt-btn" data-opt="b" type="button">Handwriting varies between people — '1' may look like 'l' or '7' depending on the writer.</button>
-<button class="opt-btn" data-opt="c" type="button">Tesseract.js cannot read English words.</button>
-<button class="opt-btn" data-opt="d" type="button">The image file size is too large.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Handwriting varies enormously between individuals. '1', 'l' and '7' can look nearly identical in some handwriting styles — a critical safety issue in medical or legal contexts." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="q-y8l3-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Tesseract.js sends your images to a remote server for OCR processing.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! Tesseract.js runs entirely in the browser via WebAssembly (WASM). Images never leave your device — a significant privacy advantage over cloud OCR services." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="mediapipe-gesture-control.html">Previous</a>
-    <a class="next" href="ocr-mission-documents.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">OCR produced a sentence. Is that sentence knowledge from the document, or a guess made from pixels?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Run OCR on one clean printed image. Keep that result as the control.</li><li>Change only the image: use handwriting or a photo of a screen.</li><li>Compare the two outputs with the original images.</li></ol>
+      <nav class="lesson-nav">
+    <a href="mediapipe-gesture-control.html">Previous</a>
+    <a href="ocr-mission-documents.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

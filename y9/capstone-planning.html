@@ -3,96 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>project Planning: Design Your Space AI App — Year 9</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>Project Planning: Payload Experiment App — Year 9 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 9 · Space AI & Data Scientist</span>
-  <span class="lesson-title">project Planning: Design Your Space AI App</span>
-  <span class="lesson-num">Lesson 9 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="year-badge">Year 9 · Payload</span>
+  <span class="lesson-title">Project Planning: Payload Experiment App</span>
+  <span class="lesson-num">9 / 12</span>
+  <a id="home-link" href="index.html">Year 9</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">Why Plan? Starter Idea</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>project Planning: Design Your Space AI App</h2>
-<p class="lesson-sub">Good planning prevents bad code — define what it does, who it's for, which tool, and what could go wrong</p>
-<span class="tool-pill">🛠 Pure HTML planning form (no CDN needed)</span>
-
-<h3>Big Idea</h3>
-<p>Good planning prevents bad code. Before building, define: What does it do? Who is it for? Which tool? What data? What could go wrong? A project plan is itself a form of technical communication — a K16 skill. Time spent planning reduces time spent debugging.</p>
-<p><strong>EDB Strand:</strong> K16 Information Processing & Presentation · K2 Programming · AI Literacy</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Complete a structured project plan that defines tool, data, limitation and improvement.</li><li>Select an appropriate tool from Y7–Y9 and justify the choice for your specific project.</li><li>Identify one specific limitation of your planned project before you start building.</li><li>Explain why a project plan is itself an example of K16 (information processing and presentation) skill.</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-capstone-planning">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">Good planning prevents bad code.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="tool">tool</button><button class="chip" type="button" data-word="limitation">limitation</button><button class="chip" type="button" data-word="app">app</button><button class="chip" type="button" data-word="poster">poster</button><button class="chip" type="button" data-word="password">password</button></div>
+    <div class="cloze-text">A plan names the user, the purpose, the <button class="blank" type="button" data-answer="tool"></button>, the data, and one <button class="blank" type="button" data-answer="limitation"></button>. The tool is the software the finished page will use. The limitation says what the app cannot yet do. A plan is useful before coding starts. A plan is not yet a working <button class="blank" type="button" data-answer="app"></button>, because nobody has run the finished page.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>Why Plan? Starter Ideas and Tool Reference</h2>
-<div class="callout callout-info"><p class="callout-title">Quick Recap · 快速回顧</p><p>You have used all the tools over Y7–Y9. This lesson helps you <strong>choose one</strong> and plan something that matters to you — something you can build in one lesson and present with confidence.</p></div><p>Here are five starter ideas — but your own idea is encouraged:</p><ul><li><strong>Live ISS Mission Dashboard:</strong> Fetch API (Y9 L1-L2) + Chart.js — display real position, altitude trend over 10 readings, verification flags. Aerospace: mission control simulation.</li><li><strong>Space Gesture Controller:</strong> MediaPipe (Y8 L1) — multiple gestures each controlling a different 'spacecraft system'. Aerospace: hands-free control in a pressurised suit.</li><li><strong>Mission Log Classifier:</strong> Transformers.js (Y9 L4) — zero-shot classify mission log entries into categories. Aerospace: automated triage of mission reports.</li><li><strong>Space Safety Scanner:</strong> COCO-SSD (Y7 L3) + spoken anomaly alerts (Y7 L4 Speech API) — detect objects in a webcam view and announce 'hazard detected'. Aerospace: EVA safety check.</li><li><strong>Galaxy Explorer QR Trail:</strong> QRCode.js (Y7 L2) — generate QR codes for 5 space facts, arrange as a classroom scavenger hunt. Aerospace: interactive space exhibition.</li></ul><div class="table-wrap"><table class="data-table"><caption>Table 1. CDN quick reference — all tools from Y7–Y9.</caption><thead><tr><th scope="col">Tool</th><th scope="col">CDN script tag (copy this)</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Chart.js</td><td><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"&gt;&lt;/script&gt;</code></td><td>Animated charts from data arrays</td></tr>
-<tr><td>QRCode.js</td><td><code>&lt;script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"&gt;&lt;/script&gt;</code></td><td>Generate QR codes from text</td></tr>
-<tr><td>TensorFlow.js COCO-SSD</td><td><code>&lt;script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"&gt;&lt;/script&gt; + COCO-SSD</code></td><td>Real-time object detection</td></tr>
-<tr><td>MediaPipe Hand Landmarker</td><td>CDN ES module (see Y8 L1 code)</td><td>21 hand landmark points at 30fps</td></tr>
-<tr><td>Transformers.js</td><td><code>&lt;script type="module"&gt; import {pipeline} from "cdn..."&lt;/script&gt;</code></td><td>Zero-shot text classification</td></tr>
-<tr><td>Web Speech API</td><td>Built-in (no CDN needed)</td><td>Speech synthesis (text-to-speech)</td></tr>
-<tr><td>Fetch API</td><td>Built-in (no CDN needed)</td><td>HTTP requests to live APIs</td></tr></tbody></table></div><p>The EDB says: 'process matters more than product.' Your teacher is more interested in whether you understand WHY you made each choice than in whether your app looks impressive.</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="panel1-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> According to the EDB AI framework, what is the MOST important quality in a capstone AI project?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Visual design — the app must look polished and professional.</button>
-<button class="opt-btn" data-opt="b" type="button">The process and design thinking — understanding why each choice was made and honestly acknowledging limitations.</button>
-<button class="opt-btn" data-opt="c" type="button">Complexity — the more features and tools used, the better.</button>
-<button class="opt-btn" data-opt="d" type="button">Model accuracy — the AI must achieve above 90% accuracy on the task.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! The EDB framework explicitly says 'process matters more than product.' Understanding why you made each choice, and honestly acknowledging limitations, demonstrates deeper learning than a complex or polished app." data-err="Not quite — try another option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Complete Your Project Plan</h2>
-<span class="tool-pill">🛠 Pure HTML planning form → printable project brief (no CDN)</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> fill in the full project planning form, generate your printed brief, and show it to your teacher before the next lesson. · <strong>目標（10分鐘）：</strong>填寫完整的項目規劃表格，生成你的印刷簡介，並在下一課之前展示給老師看。</p><pre><code>&lt;!DOCTYPE html&gt;
+    </section>
+    <section class="part" data-part="try">
+      <div class="code-wrap"><button class="btn-copy" type="button">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
 &lt;meta charset="utf-8"&gt;
@@ -118,7 +52,7 @@
 &lt;label&gt;Your name / class: &lt;input id="name" value=""&gt;&lt;/label&gt;
 &lt;label&gt;Project name: &lt;input id="pname" value="My Space AI App"&gt;&lt;/label&gt;
 &lt;label&gt;What does it do? (1–2 sentences — be specific)
-  &lt;textarea id="what" rows="2" placeholder="e.g. A live ISS tracker that fetches position every 5s, runs verification checks, and reads the altitude aloud if it goes out of range."&gt;&lt;/textarea&gt;&lt;/label&gt;
+  &lt;textarea id="what" rows="2" placeholder="e.g. A live payload telemetry card that fetches station data every 5s, runs verification checks, and reads the altitude aloud if it goes out of range."&gt;&lt;/textarea&gt;&lt;/label&gt;
 &lt;label&gt;Main tool from Y7–Y9 (choose one):
   &lt;select id="tool"&gt;
     &lt;option&gt;Chart.js — data charts&lt;/option&gt;
@@ -158,77 +92,60 @@ function generate(){
 }
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre><ol><li>Fill in every field. If you can't complete a field, it means you need more planning — don't start coding yet.</li><li>Show your completed plan to a classmate. Can they understand what your app does in 10 seconds? If not, revise the description.</li><li>Look at the 'hardest part' field. Break that into the smallest possible first step — just getting one thing working. Write that step on a Post-it.</li><li>Why is writing a project plan itself an example of K16 (information processing and presentation)?</li></ol><details class="think-box"><summary>Show hint · 顯示提示</summary><div class="think-body"><ul>
-              <li>K16 covers presenting information clearly and accurately to a specific audience. A project plan is technical communication directed at your teacher and future self.</li>
-              <li>The hardest part is usually the connection between two systems (API → chart, gesture → action). Start with each system separately, test it works, then connect them.</li>
-              <li>A good limitation is specific: not 'it might not work' but 'the COCO-SSD model cannot detect objects smaller than 50px in a 640x480 image.'</li>
-            </ul></div></details>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="panel2-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> According to the EDB AI framework, what is the MOST important quality in a capstone AI project?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Visual design — the app must look polished and professional.</button>
-<button class="opt-btn" data-opt="b" type="button">The process and design thinking — understanding why each choice was made and honestly acknowledging limitations.</button>
-<button class="opt-btn" data-opt="c" type="button">Complexity — the more features and tools used, the better.</button>
-<button class="opt-btn" data-opt="d" type="button">Model accuracy — the AI must achieve above 90% accuracy on the task.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! The EDB framework explicitly says 'process matters more than product.' Understanding why you made each choice, and honestly acknowledging limitations, demonstrates deeper learning than a complex or polished app." data-err="Not quite — try another option."></div>
+&lt;/html&gt;</code></pre></div><ol><li>Copy the code.</li><li>Paste it into Notepad, TextEdit, or another plain-text editor.</li><li>Save the file as <code>payload-plan.html</code>.</li><li>Double-click the file, or drag it into Chrome, Edge, Firefox, or Safari.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">A plan names the user, the payload or experiment purpose, the tool, the data, and one limitation before coding starts.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">Which fields appeared on the planner?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Name, project name, purpose, and tool</button>
+<button class="opt-btn" data-opt="b" type="button">Only a webcam</button>
+<button class="opt-btn" data-opt="c" type="button">Only a QR scanner</button></div>
+  <div class="qblock-feedback" data-ok="The planner asks for the project basics." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="qblock" data-correct="a" id="panel2-tf1">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A project plan is itself an example of K16 (Information Processing and Presentation) skill.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! K16 covers organising and presenting information clearly and accurately. A project plan processes your design thinking and presents it in a structured format — that is exactly what K16 is about." data-err="Not quite — try the other option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What could you choose in the tool menu?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Year 7–9 tools such as Chart.js</button>
+<button class="opt-btn" data-opt="b" type="button">A lunch order</button>
+<button class="opt-btn" data-opt="c" type="button">A printer driver only</button></div>
+  <div class="qblock-feedback" data-ok="The tool menu lists course tools, including Chart.js." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What should a plan include besides the tool name?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Who it is for, what data it uses, and what could go wrong</button>
+<button class="opt-btn" data-opt="b" type="button">Only a colour theme</button>
+<button class="opt-btn" data-opt="c" type="button">Only the file name</button></div>
+  <div class="qblock-feedback" data-ok="Planning is technical communication, not decoration." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Why name a limitation before building?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">It keeps the project honest and testable</button>
+<button class="opt-btn" data-opt="b" type="button">It deletes the plan</button>
+<button class="opt-btn" data-opt="c" type="button">It hides missing data</button></div>
+  <div class="qblock-feedback" data-ok="A known limitation can be checked later." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="panel3-q0">
-  <p class="qblock-question"><span class="qnum">Q1.</span> According to the EDB AI framework, what is the MOST important quality in a capstone AI project?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">Visual design — the app must look polished and professional.</button>
-<button class="opt-btn" data-opt="b" type="button">The process and design thinking — understanding why each choice was made and honestly acknowledging limitations.</button>
-<button class="opt-btn" data-opt="c" type="button">Complexity — the more features and tools used, the better.</button>
-<button class="opt-btn" data-opt="d" type="button">Model accuracy — the AI must achieve above 90% accuracy on the task.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! The EDB framework explicitly says 'process matters more than product.' Understanding why you made each choice, and honestly acknowledging limitations, demonstrates deeper learning than a complex or polished app." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="a" id="panel3-tf1">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — A project plan is itself an example of K16 (Information Processing and Presentation) skill.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! K16 covers organising and presenting information clearly and accurately. A project plan processes your design thinking and presents it in a structured format — that is exactly what K16 is about." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
-    <a class="prev" href="future-of-work-space.html">Previous</a>
-    <a class="next" href="capstone-build.html">Next Lesson</a>
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A plan is not yet a working app. What kind of knowledge is a plan: a prediction, a promise, or evidence?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Print a first brief and keep it as the control.</li><li>Change only the limitation, or only the tool.</li><li>Print again. Compare the new brief with the control.</li></ol>
+      <nav class="lesson-nav">
+    <a href="future-of-work-space.html">Previous</a>
+    <a href="capstone-build.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>

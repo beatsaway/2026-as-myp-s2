@@ -3,162 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MediaPipe: How Hand Landmark AI Works — Year 8</title>
-<link rel="stylesheet" href="../../assets/v5.css">
+<title>MediaPipe: How Hand Landmark AI Works — Year 8 v6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v6.css">
 </head>
-<body>
-
+<body class="lesson-app">
 <header id="lesson-header">
-  <span class="year-badge">Year 8 · Space Systems AI Engineer</span>
+  <span class="year-badge">Year 8 · Rover</span>
   <span class="lesson-title">MediaPipe: How Hand Landmark AI Works</span>
-  <span class="lesson-num">Lesson 1 / 12</span>
-  <a id="home-link" href="../../index.html">⌂ Home</a>
+  <span class="lesson-num">1 / 12</span>
+  <a id="home-link" href="index.html">Year 8</a>
 </header>
-
-<nav id="tab-bar" aria-label="Lesson sections">
-<button class="tab-btn" id="btn-tab-overview" data-panel="0">
-  <span class="tab-icon">🎯</span>
-  <span class="tab-label">Overview</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-sec-0" disabled data-panel="1">
-  <span class="tab-icon">📖</span>
-  <span class="tab-label">Hand Landmarks: 21 Poi</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-activity" disabled data-panel="2">
-  <span class="tab-icon">⚡</span>
-  <span class="tab-label">Activity</span>
-  <span class="tab-check">✓</span>
-</button>
-<button class="tab-btn" id="btn-tab-quiz" disabled data-panel="3">
-  <span class="tab-icon">✅</span>
-  <span class="tab-label">Quiz</span>
-  <span class="tab-check">✓</span>
-</button>
-</nav>
-
-<main id="content-area" role="main">
-<div class="tab-panel active" id="tab-overview">
-<h2>MediaPipe: How Hand Landmark AI Works</h2>
-<p class="lesson-sub">21 coordinate pairs, 30× per second — no training needed</p>
-<span class="tool-pill">🛠 None this lesson (conceptual reading + paper worksheet)</span>
-
-<h3>Big Idea</h3>
-<p>MediaPipe runs a pre-trained neural network that locates 21 landmarks on a hand, each with x, y, z coordinates, up to 30 times per second. You write gesture logic on top of those coordinates — no model training needed. This is 'inference with pre-trained models.'</p>
-<p><strong>EDB Strand:</strong> AI Literacy — How AI Works · K2 Programming Concepts</p>
-<h3>What you will be able to do</h3>
-<ul class="objectives-list">
-<li>Explain what MediaPipe landmark coordinates represent.</li><li>Write plain-English IF-THEN gesture rules using landmark indices.</li><li>Distinguish between inference (using a model) and training (building a model).</li>
-</ul>
-<div class="quiz-section">
-<p class="quiz-section-title">Check your understanding before we start</p>
-<div class="qblock" data-correct="a" id="ov-mediapipe-concepts">
-  <p class="qblock-question"><span class="qnum">Q1.</span> Which statement best describes the main focus of this lesson?</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">MediaPipe runs a pre-trained neural network that locates 21 landmarks on a hand, each with x, y, z coordinates, up to 30 times per second.</button>
-    <button class="opt-btn" data-opt="b" type="button">Training a new neural network model from scratch using thousands of labelled images.</button>
-    <button class="opt-btn" data-opt="c" type="button">Installing a desktop application and running it offline without a browser.</button>
+<main id="content-area">
+  <div class="stage">
+    <section class="part" data-part="intro">
+      <div class="cloze">
+    <div class="cloze-bank"><button class="chip" type="button" data-word="21">21</button><button class="chip" type="button" data-word="numbers">numbers</button><button class="chip" type="button" data-word="IF-THEN">IF-THEN</button><button class="chip" type="button" data-word="3">3</button><button class="chip" type="button" data-word="photos">photos</button></div>
+    <div class="cloze-text">MediaPipe does not first write the word thumbs-up. It returns <button class="blank" type="button" data-answer="21"></button> hand points, from the wrist out to the fingertips. Each point has coordinates, so a rover rule can use those <button class="blank" type="button" data-answer="numbers"></button>. The model gives the point positions. Your <button class="blank" type="button" data-answer="IF-THEN"></button> rule gives the meaning. For example: if the thumb tip is above the wrist, treat the pose as a thumbs-up.</div>
+    <p class="cloze-status"></p>
   </div>
-  <div class="qblock-feedback" data-ok="✓ Correct — that is exactly what this lesson is about." data-err="Not quite — re-read the Big Idea above, then try again."></div>
+    </section>
+    <section class="part" data-part="try">
+      <ol><li>Hold your hand in front of you, palm facing you.</li><li>Find the wrist, thumb tip, and index finger tip.</li><li>On paper, mark points 0, 4, and 8.</li><li>Raise a thumbs-up. Notice that point 4 moves above point 0.</li></ol>
+    </section>
+    <section class="part" data-part="check">
+      <div class="note">MediaPipe returns 21 points, each with x, y, z. A rover rule can say: if thumb tip y is above wrist y, treat it as faster. The model gives numbers. Your IF-THEN rule gives the meaning.</div>
+      <div class="qblock" data-correct="a">
+  <p class="qblock-question">When you made a thumbs-up, which point went higher?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Thumb tip 4, above wrist 0</button>
+<button class="opt-btn" data-opt="b" type="button">Wrist 0, above the thumb tip</button>
+<button class="opt-btn" data-opt="c" type="button">Neither point moved</button></div>
+  <div class="qblock-feedback" data-ok="In a thumbs-up, point 4 rises above point 0." data-err="Not quite. Look at the page or the code again."></div>
 </div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">Does a landmark model need the word thumbs-up to return points?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">No. It returns point positions. The word comes from a rule.</button>
+<button class="opt-btn" data-opt="b" type="button">Yes. It prints the word before any numbers.</button>
+<button class="opt-btn" data-opt="c" type="button">It only works if a QR code is visible.</button></div>
+  <div class="qblock-feedback" data-ok="The model outputs coordinates. Gesture names are added later." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">What does MediaPipe return for a detected hand?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">21 landmark coordinates</button>
+<button class="opt-btn" data-opt="b" type="button">A finished rover photo</button>
+<button class="opt-btn" data-opt="c" type="button">The word thumbs-up only</button></div>
+  <div class="qblock-feedback" data-ok="The model outputs points. Gesture names come from rules on those points." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-
-<div class="tab-panel" id="tab-sec-0">
-<h2>Hand Landmarks: 21 Points, 3 Coordinates Each</h2>
-<div class="callout callout-key"><p class="callout-title">Quick Recap · 快速回顧</p><p>In Y7 you used CDN script tags (<code>&lt;script src="url"&gt;</code>) to load Chart.js, COCO-SSD, and ml5.js. In Y8 we continue using CDN, but MediaPipe uses <strong>ES module imports</strong> (<code>&lt;script type="module"&gt;</code> + <code>import ... from 'url'</code>). Both methods load code from a CDN URL — the syntax is different but the concept is identical.</p></div><div class="table-wrap"><table class="data-table"><caption>Table 1. Key MediaPipe hand landmark indices (0–20 total).</caption><thead><tr><th scope="col">Index</th><th scope="col">Landmark</th><th scope="col">Useful for detecting…</th></tr></thead><tbody><tr><td>0</td><td>Wrist</td><td>Hand base position</td></tr>
-<tr><td>4</td><td>Thumb tip</td><td>Thumbs up / down</td></tr>
-<tr><td>5</td><td>Index finger base</td><td>Finger extension baseline</td></tr>
-<tr><td>8</td><td>Index finger tip</td><td>Pointing, peace sign</td></tr>
-<tr><td>12</td><td>Middle finger tip</td><td>Middle finger extension</td></tr>
-<tr><td>16</td><td>Ring finger tip</td><td>Ring finger extension</td></tr>
-<tr><td>20</td><td>Pinky tip</td><td>Pinky extension</td></tr></tbody></table></div><p>Coordinates are normalised: x=0 is left edge, x=1 is right edge. y=0 is top, y=1 is bottom. So if landmark[4].y < landmark[3].y, the thumb tip is ABOVE its knuckle — a thumbs-up!</p>
-<div class="quiz-section">
-<p class="quiz-section-title">Quick check</p>
-<div class="qblock" data-correct="b" id="q-y8l1-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does MediaPipe return when it detects a hand?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">A JPEG crop of the detected hand region.</button>
-<button class="opt-btn" data-opt="b" type="button">21 x,y,z coordinate pairs — one for each hand landmark.</button>
-<button class="opt-btn" data-opt="c" type="button">A single gesture label like 'thumbs up' or 'fist'.</button>
-<button class="opt-btn" data-opt="d" type="button">The area of the hand in square pixels.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe outputs 21 landmark coordinates. Your code then applies rules to those numbers to decide what gesture it is." data-err="Not quite — try another option."></div>
+<div class="qblock" data-correct="a">
+  <p class="qblock-question">If landmark 4 has a smaller y than landmark 0, where is the thumb tip?</p>
+  <div class="options"><button class="opt-btn" data-opt="a" type="button">Above the wrist, because y=0 is the top of the image</button>
+<button class="opt-btn" data-opt="b" type="button">Always below the wrist</button>
+<button class="opt-btn" data-opt="c" type="button">Outside the camera</button></div>
+  <div class="qblock-feedback" data-ok="In image coordinates, smaller y means higher on the screen." data-err="Not quite. Look at the page or the code again."></div>
 </div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-activity">
-<h2>Gesture Logic Worksheet</h2>
-<span class="tool-pill">🛠 Paper / text editor — no code this lesson</span>
-<p class="activity-goal"><strong>Goal (10 min):</strong> using the landmark table above, write plain-English IF-THEN rules for three gestures. · <strong>目標（10分鐘）：</strong>使用上方的關鍵點表，用簡單英語為三個手勢寫出IF-THEN規則。</p><ol><li>Draw your hand and label landmark points 0, 4, 8, 12, 16, 20.</li><li><strong>Thumbs up:</strong> Write an IF-THEN rule. Hint: thumb tip (4) must be above wrist (0), and other fingers must be bent (their tip y > their base y).</li><li><strong>Closed fist:</strong> Write an IF-THEN rule. Hint: ALL fingertips [8,12,16,20] must have y > their base knuckles [5,9,13,17].</li><li><strong>Pointing up:</strong> Write an IF-THEN rule. Hint: index tip (8) is above index base (5), but middle (12), ring (16) and pinky (20) tips are below their bases.</li><li>Exchange your rules with a classmate — do they agree? In L2 you will code these rules.</li></ol>
-<div class="quiz-section">
-<p class="quiz-section-title">Before moving on — check what you learned</p>
-<div class="qblock" data-correct="b" id="q-y8l1-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does MediaPipe return when it detects a hand?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">A JPEG crop of the detected hand region.</button>
-<button class="opt-btn" data-opt="b" type="button">21 x,y,z coordinate pairs — one for each hand landmark.</button>
-<button class="opt-btn" data-opt="c" type="button">A single gesture label like 'thumbs up' or 'fist'.</button>
-<button class="opt-btn" data-opt="d" type="button">The area of the hand in square pixels.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe outputs 21 landmark coordinates. Your code then applies rules to those numbers to decide what gesture it is." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="q-y8l1-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Using MediaPipe requires you to train your own neural network on hand gesture images.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe uses Google's pre-trained model — you only write the gesture-logic rules on top of its landmark outputs. No training needed." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next" disabled>Next →</button></div>
-</div>
-
-<div class="tab-panel" id="tab-quiz">
-<h2>Lesson Quiz</h2>
-<p>Answer both questions correctly to complete this lesson.</p>
-<div class="quiz-section">
-<div class="qblock" data-correct="b" id="q-y8l1-mc">
-  <p class="qblock-question"><span class="qnum">Q1.</span> What does MediaPipe return when it detects a hand?</p>
-  <div class="options"><button class="opt-btn" data-opt="a" type="button">A JPEG crop of the detected hand region.</button>
-<button class="opt-btn" data-opt="b" type="button">21 x,y,z coordinate pairs — one for each hand landmark.</button>
-<button class="opt-btn" data-opt="c" type="button">A single gesture label like 'thumbs up' or 'fist'.</button>
-<button class="opt-btn" data-opt="d" type="button">The area of the hand in square pixels.</button></div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe outputs 21 landmark coordinates. Your code then applies rules to those numbers to decide what gesture it is." data-err="Not quite — try another option."></div>
-</div>
-<div class="qblock" data-correct="b" id="q-y8l1-tf">
-  <p class="qblock-question"><span class="qnum">Q2.</span> True or False? — Using MediaPipe requires you to train your own neural network on hand gesture images.</p>
-  <div class="options">
-    <button class="opt-btn" data-opt="a" type="button">True</button>
-    <button class="opt-btn" data-opt="b" type="button">False</button>
-  </div>
-  <div class="qblock-feedback" data-ok="✓ Correct! MediaPipe uses Google's pre-trained model — you only write the gesture-logic rules on top of its landmark outputs. No training needed." data-err="Not quite — try the other option."></div>
-</div>
-</div>
-<div class="next-wrap"><button class="btn-next done-btn" disabled>🎉 Complete</button></div>
-</div>
-
-<div class="tab-panel" id="tab-nav-hidden" style="display:none">
-  <nav class="lesson-nav">
+    </section>
+    <section class="part" data-part="tok">
+      <div class="ask-item">
+        <label for="tok-q">A thumbs-up is a human sign. The computer only has coordinates. Who decides that those coordinates mean 'go faster'?</label>
+        <textarea id="tok-q" required minlength="8"></textarea>
+      </div>
+    </section>
+    <section class="part" data-part="task">
+      
+      <ol><li>Keep a closed fist as the control pose.</li><li>Change only the thumb, and make a thumbs-up.</li><li>Compare point 4 with the control. Write whether point 4 moved above point 0.</li></ol>
+      <nav class="lesson-nav">
     
-    <a class="next" href="mediapipe-gesture-control.html">Next Lesson</a>
+    <a href="mediapipe-gesture-control.html">Next lesson</a>
   </nav>
-</div>
+    </section>
+  </div>
 </main>
-
-<script src="../../assets/v5.js"></script>
-<script>
-// attach lesson nav after last panel completes
-document.querySelectorAll('.btn-next.done-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nav = document.querySelector('.lesson-nav');
-    if (nav) {
-      nav.closest('div').style.display = '';
-      nav.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, { once: true });
-});
-</script>
+<footer class="dock">
+  <button class="btn-back" type="button">Back</button>
+  <div class="progress-wrap"><span class="progress-label"></span><div class="progress-track"><div class="progress-fill"></div></div></div>
+  <button class="btn-go" type="button">Continue</button>
+</footer>
+<script src="../assets/v6.js"></script>
 </body>
 </html>
